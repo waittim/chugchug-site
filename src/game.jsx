@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { ArrowLeft, ChevronDown, X } from 'lucide-react';
+import { ArrowLeft, ChevronDown, ListOrdered } from 'lucide-react';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import AmbientLights from './components/AmbientLights.jsx';
 import StoreButton from './components/StoreButton.jsx';
+import AppStoreQRCode from './components/AppStoreQRCode.jsx';
 import InAppGuideModal from './components/InAppGuideModal.jsx';
 import { SUPPORT_EMAIL } from './contact.js';
 import { GUIDES, GUIDE_UI, guideContent, guidePage } from './content/guides.js';
@@ -14,62 +15,126 @@ import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inApp
 import './nunito-font.css';
 import './index.css';
 
+const DATE_LOCALE = { en: 'en-US', zh: 'zh-CN', 'zh-Hant': 'zh-TW' };
+// Phones skip the hero picture (the same screen is in the steps), so it never downloads there.
+const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const DESKTOP_MEDIA = '(min-width: 761px)';
+
 const slugFromPath = () => {
   if (typeof window === 'undefined') return null;
   const match = window.location.pathname.match(/\/games\/([a-z0-9-]+)\/?$/);
   return match && GUIDES[match[1]] ? match[1] : null;
 };
 
-const Blocks = ({ blocks }) => blocks.map((block, index) => {
+const formatDate = (iso, lang) =>
+  new Intl.DateTimeFormat(DATE_LOCALE[lang] || 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${iso}T00:00:00Z`));
+
+// "大话骰规则：怎么玩…" → gold game name + rest on the first line, the question below.
+// The separator stays in the text for search engines and screen readers.
+const splitTitle = (title, name) => {
+  const match = title.match(/^(.+?)(：|: )(.+)$/);
+  const main = match ? match[1] : title;
+  const accent = main.startsWith(name) ? name : '';
+  return { accent, rest: main.slice(accent.length), separator: match?.[2] ?? '', sub: match?.[3] ?? '' };
+};
+
+// "用吨吨吨玩大话骰：…" → the app's name in the brand gold, the rest unchanged.
+const withBrand = (text, name) => {
+  const at = text.indexOf(name);
+  if (at < 0) return text;
+  return [text.slice(0, at), <span key="brand" className="guide-brand">{name}</span>, text.slice(at + name.length)];
+};
+
+const Blocks = ({ blocks, exampleLink }) => blocks.map((block, index) => {
   if (block.ol) return <ol key={index}>{block.ol.map((item) => <li key={item}>{item}</li>)}</ol>;
   if (block.ul) return <ul key={index}>{block.ul.map((item) => <li key={item}>{item}</li>)}</ul>;
-  if (block.example) return <p key={index} className="guide-example">{block.example}</p>;
+  if (block.example) {
+    return (
+      <p key={index} className="guide-example">
+        {block.example}
+        {block.shot && exampleLink && (
+          <>
+            {' '}
+            <a href={`#step-${block.shot}`}>
+              {exampleLink}
+              <span aria-hidden="true"> ↓</span>
+            </a>
+          </>
+        )}
+      </p>
+    );
+  }
   return <p key={index}>{block.p}</p>;
 });
 
-const Section = ({ section }) => (
-  <article id={section.id} className="privacy-card">
+const Section = ({ section, exampleLink }) => (
+  <section id={section.id} className="guide-section">
     <h2>{section.title}</h2>
-    <Blocks blocks={section.blocks} />
-  </article>
+    <Blocks blocks={section.blocks} exampleLink={exampleLink} />
+  </section>
 );
 
-const Shot = ({ base, shot, alt, eager = false }) => (
+const Shot = ({ base, shot, alt, hero = false }) => (
   <picture>
-    <source srcSet={`${base}${shot}.webp`} type="image/webp" />
+    <source media={hero ? DESKTOP_MEDIA : undefined} srcSet={`${base}${shot}.webp`} type="image/webp" />
+    {hero && <source media={DESKTOP_MEDIA} srcSet={`${base}${shot}.jpg`} />}
     <img
-      src={`${base}${shot}.jpg`}
+      src={hero ? BLANK_IMAGE : `${base}${shot}.jpg`}
       alt={alt}
       width="480"
       height="1041"
-      loading={eager ? 'eager' : 'lazy'}
+      loading={hero ? 'eager' : 'lazy'}
       decoding="async"
-      {...(eager ? { fetchpriority: 'high' } : {})}
+      {...(hero ? { fetchpriority: 'high' } : {})}
     />
   </picture>
 );
 
-// Phone-only download bar: shows once the hero button has scrolled away and hides
-// again when the closing call to action comes into view.
-function useStickyBar(heroRef, endRef) {
-  const [heroGone, setHeroGone] = useState(false);
-  const [endReached, setEndReached] = useState(false);
+// Which section is being read (for the contents highlight), and whether the
+// contents list has scrolled away (for the phone "contents" button).
+function useReadingPosition(ids, tocRef) {
+  const [activeId, setActiveId] = useState(null);
+  const [tocGone, setTocGone] = useState(false);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver((entries) => {
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const reading = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const above = entry.boundingClientRect.top < 0;
-        if (entry.target === heroRef.current) setHeroGone(!entry.isIntersecting && above);
-        if (entry.target === endRef.current) setEndReached(entry.isIntersecting || above);
+        if (entry.isIntersecting) setActiveId(entry.target.id);
       });
-    });
-    if (heroRef.current) observer.observe(heroRef.current);
-    if (endRef.current) observer.observe(endRef.current);
-    return () => observer.disconnect();
-  }, [heroRef, endRef]);
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach((section) => reading.observe(section));
+    return () => reading.disconnect();
+  }, [ids]);
 
-  return heroGone && !endReached;
+  // A scroll check, not an observer: jumping straight past the list (an anchor
+  // link) never crosses the viewport edge, so an observer would not fire.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (tocRef.current) setTocGone(tocRef.current.getBoundingClientRect().bottom < 0);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [tocRef]);
+
+  return { activeId, tocGone };
 }
 
 const GuidePage = ({ initialLang, initialSlug } = {}) => {
@@ -77,29 +142,30 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
   const [slug] = useState(() => initialSlug || slugFromPath() || Object.keys(GUIDES)[0]);
   const [showInAppGuide, setShowInAppGuide] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
-  const [barDismissed, setBarDismissed] = useState(false);
-  const heroActionsRef = useRef(null);
-  const endCtaRef = useRef(null);
-  const barVisible = useStickyBar(heroActionsRef, endCtaRef) && !barDismissed;
+  const tocRef = useRef(null);
 
   const guide = GUIDES[slug];
   const ui = GUIDE_UI[lang] || GUIDE_UI.en;
+  const home = HOME_COPY[lang] ?? HOME_COPY.en;
   const content = guideContent(slug, lang);
   const brand = lang === 'zh' ? '吨吨吨 · ChugChug' : 'ChugChug';
   const appName = lang === 'zh' ? '吨吨吨' : 'ChugChug';
   const homePath = getLocalizedPath('', lang);
   const shotBase = `${import.meta.env.BASE_URL}screenshot/guides/${slug}/${guide.shotDir[lang] || 'en'}/`;
-  const [firstSection, ...restSections] = content.sections;
-  const contents = [firstSection, content.app, ...restSections, { id: 'faq', title: ui.faq_title }];
   const steps = content.app.steps;
   const heroStep = steps.find((step) => step.shot === guide.heroShot) || steps[steps.length - 1];
+  const title = splitTitle(content.h1, content.name);
+  // Rules first; how to play it in the app comes after the tips, then the FAQ.
+  const contents = [...content.sections, content.app, { id: 'faq', title: ui.faq_title }];
+  const [contentIds] = useState(() => contents.map((item) => item.id));
+  const { activeId, tocGone } = useReadingPosition(contentIds, tocRef);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
     document.title = content.meta.title;
   }, [content]);
 
-  // placement says which button was used: hero, steps, end or sticky.
+  // placement says which button was used: hero or end.
   const downloadHandler = (placement) => (event) => {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'app_store_click', {
@@ -124,6 +190,12 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
     <StoreButton label={ui.store_label} lead={ui.store_lead} onClick={downloadHandler(placement)} />
   );
 
+  const openContents = () => {
+    setTocOpen(true);
+    tocRef.current?.scrollIntoView({ block: 'start' });
+    tocRef.current?.querySelector('a')?.focus({ preventScroll: true });
+  };
+
   return (
     <div className="privacy-shell guide-shell">
       <a href="#guide-content" className="skip-link">
@@ -145,13 +217,25 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
             <nav className="guide-breadcrumb" aria-label={ui.a11y_breadcrumb}>
               <a href={homePath}>{ui.breadcrumb_home}</a>
               <span aria-hidden="true">/</span>
-              <span>{ui.kicker}</span>
+              <span aria-current="page">{ui.kicker}</span>
             </nav>
-            <h1>{content.h1}</h1>
-            <p className="guide-updated">
-              {ui.updated} <time dateTime={guide.updated}>{guide.updated}</time>
-            </p>
+            <h1 className="guide-title">
+              <span className="guide-title__main">
+                {title.accent && <span className="guide-title__accent">{title.accent}</span>}
+                {title.rest}
+              </span>
+              {title.sub && (
+                <>
+                  <span className="guide-sr">{title.separator}</span>
+                  <span className="guide-title__sub">{title.sub}</span>
+                </>
+              )}
+            </h1>
+            <span className="hero-rule" aria-hidden="true" />
             <p className="guide-lead">{content.lead}</p>
+            <p className="guide-updated">
+              {ui.updated} <time dateTime={guide.updated}>{formatDate(guide.updated, lang)}</time>
+            </p>
             <div className="guide-hero__cta">
               <p className="guide-hook">
                 <strong>{content.hook}</strong>{' '}
@@ -160,7 +244,7 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
                   <span aria-hidden="true"> ↓</span>
                 </a>
               </p>
-              <div className="guide-hero__actions" ref={heroActionsRef}>
+              <div className="guide-hero__actions">
                 {storeButton('hero')}
                 <p>{ui.free_note}</p>
               </div>
@@ -168,10 +252,13 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
           </div>
 
           <figure className="guide-hero__shot">
-            <Shot base={shotBase} shot={heroStep.shot} alt={`${content.name}: ${heroStep.title}`} eager />
+            <Shot base={shotBase} shot={heroStep.shot} alt={`${content.name}: ${heroStep.title}`} hero />
           </figure>
+        </header>
 
-          <dl className="guide-facts" aria-label={ui.facts_label}>
+        <section className="guide-facts" aria-labelledby="guide-facts-title">
+          <h2 id="guide-facts-title" className="guide-sr">{ui.facts_label}</h2>
+          <dl>
             {content.facts.map(([term, value]) => (
               <div key={term}>
                 <dt>{term}</dt>
@@ -179,74 +266,94 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
               </div>
             ))}
           </dl>
-        </header>
+        </section>
 
-        <nav className={`guide-toc${tocOpen ? ' is-open' : ''}`} aria-label={ui.contents}>
-          <p className="guide-toc__label">{ui.contents}</p>
-          <button
-            type="button"
-            className="guide-toc__toggle"
-            aria-expanded={tocOpen}
-            aria-controls="guide-toc-list"
-            onClick={() => setTocOpen((open) => !open)}
+        <div className="guide-layout">
+          <nav
+            ref={tocRef}
+            className={`guide-toc${tocOpen ? ' is-open' : ''}`}
+            aria-label={ui.contents}
           >
-            <span>{ui.contents}</span>
-            <ChevronDown size={18} aria-hidden="true" />
-          </button>
-          <ol id="guide-toc-list">
-            {contents.map((item) => (
-              <li key={item.id}>
-                <a href={`#${item.id}`} onClick={() => setTocOpen(false)}>{item.title}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="guide-body">
-          <Section section={firstSection} />
-
-          <article id={content.app.id} className="privacy-card guide-app">
-            <h2>{content.app.title}</h2>
-            <p>{content.app.intro}</p>
-            <p className="guide-steps__hint" aria-hidden="true">
-              {ui.swipe_hint.replace('{n}', String(steps.length))}
-            </p>
-            <ol className="guide-steps">
-              {steps.map((step, index) => (
-                <li className="guide-step" key={step.shot}>
-                  <div className="guide-step__shot">
-                    <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} />
-                  </div>
-                  <div className="guide-step__copy">
-                    <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.body}</p>
-                  </div>
+            <p className="guide-toc__label">{ui.contents}</p>
+            <button
+              type="button"
+              className="guide-toc__toggle"
+              aria-expanded={tocOpen}
+              aria-controls="guide-toc-list"
+              onClick={() => setTocOpen((open) => !open)}
+            >
+              <span>{ui.contents}</span>
+              <ChevronDown size={18} aria-hidden="true" />
+            </button>
+            <ol id="guide-toc-list">
+              {contents.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    aria-current={activeId === item.id ? 'location' : undefined}
+                    onClick={() => setTocOpen(false)}
+                  >
+                    {item.title}
+                  </a>
                 </li>
               ))}
             </ol>
-            <p className="guide-note">{content.app.note}</p>
-            <div className="guide-app__cta">{storeButton('steps')}</div>
-          </article>
+          </nav>
 
-          {restSections.map((section) => <Section key={section.id} section={section} />)}
-
-          <article id="faq" className="privacy-card guide-faq">
-            <h2>{ui.faq_title}</h2>
-            {content.faq.map(([question, answer]) => (
-              <div className="guide-faq__item" key={question}>
-                <h3>{question}</h3>
-                <p>{answer}</p>
-              </div>
+          <div className="guide-body">
+            {content.sections.map((section) => (
+              <Section key={section.id} section={section} exampleLink={ui.example_shot} />
             ))}
-          </article>
+
+            <section id={content.app.id} className="guide-section guide-app">
+              <h2>{withBrand(content.app.title, appName)}</h2>
+              <p>{content.app.intro}</p>
+              <p className="guide-steps__hint" aria-hidden="true">
+                {ui.swipe_hint.replace('{n}', String(steps.length))}
+              </p>
+              {/* Focusable so keyboard users can scroll the swipe row on phones. */}
+              <ol className="guide-steps" tabIndex={0} aria-label={ui.steps_label}>
+                {steps.map((step, index) => (
+                  <li className="guide-step" id={`step-${step.shot}`} key={step.shot}>
+                    <div className="guide-step__shot">
+                      <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} />
+                    </div>
+                    <div className="guide-step__copy">
+                      <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="guide-note">{content.app.note}</p>
+            </section>
+
+            <section id="faq" className="guide-section guide-faq">
+              <h2>{ui.faq_title}</h2>
+              {content.faq.map(([question, answer]) => (
+                <div className="guide-faq__item" key={question}>
+                  <h3>{question}</h3>
+                  <p>{answer}</p>
+                </div>
+              ))}
+            </section>
+          </div>
         </div>
 
-        <section className="guide-cta" aria-labelledby="guide-cta-title" ref={endCtaRef}>
+        <section className="guide-cta download-card" aria-labelledby="guide-cta-title">
           <h2 id="guide-cta-title">{content.cta.title}</h2>
-          <p>{content.cta.body}</p>
-          {storeButton('end')}
-          <p className="guide-cta__note">{ui.free_note}</p>
+          <p className="download-card__lead">{content.cta.body}</p>
+          <div className="download-actions">
+            {storeButton('end')}
+            <AppStoreQRCode label={home.qr_prompt} />
+          </div>
+          <ul className="download-facts">
+            <li>{home.free_download}</li>
+            <li>{home.feat_ios}</li>
+            <li>{home.feat_ads}</li>
+            <li>{home.feat_no_account}</li>
+          </ul>
         </section>
       </main>
 
@@ -263,31 +370,17 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
         ]}
       />
 
-      {barVisible && (
-        <aside className="guide-sticky" aria-label={ui.store_label}>
-          <img src={`${import.meta.env.BASE_URL}apple-touch-icon.png`} alt="" width="40" height="40" />
-          <div className="guide-sticky__text">
-            <strong>{appName}</strong>
-            <span>{content.sticky}</span>
-          </div>
-          <a href={APP_STORE_URL} className="guide-sticky__get" onClick={downloadHandler('sticky')}>
-            {ui.get}
-          </a>
-          <button
-            type="button"
-            className="guide-sticky__close"
-            aria-label={ui.close}
-            onClick={() => setBarDismissed(true)}
-          >
-            <X size={16} aria-hidden="true" />
-          </button>
-        </aside>
+      {tocGone && (
+        <button type="button" className="guide-toc-jump glass-pill" onClick={openContents}>
+          <ListOrdered size={17} aria-hidden="true" />
+          <span>{ui.contents}</span>
+        </button>
       )}
 
       <InAppGuideModal
         isOpen={showInAppGuide}
         onClose={() => setShowInAppGuide(false)}
-        currentText={HOME_COPY[lang] ?? HOME_COPY.en}
+        currentText={home}
       />
     </div>
   );

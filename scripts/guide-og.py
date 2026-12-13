@@ -1,10 +1,14 @@
 """Share images (1200x630) for the game rule guides, one per language.
 
-Usage (macOS, needs Pillow and the system Avenir Next / Hiragino Sans GB fonts):
+Usage (macOS, needs Pillow and the system SF Rounded / Avenir Next / Hiragino Sans GB fonts):
     python3 scripts/guide-og.py
 
 Reads the guide screenshots in public/screenshot/guides/<slug>/<lang>/ and writes
 public/og/guides/<slug>-<lang>.jpg. Add an entry to GUIDES for each new guide.
+
+Layout: the text sits in the centre 600px, so chat apps that crop the card to a
+square still show the whole title. Phones lean in from both edges.
+Keep `hook` identical to the page's hook in src/content/guides.js.
 """
 from pathlib import Path
 
@@ -12,11 +16,13 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1200, 630
+TEXT_WIDTH = 600
 CANVAS = (13, 12, 16)
 PAPER = (244, 241, 235)
-MUTED = (175, 170, 162)
+SUB = (214, 209, 200)
 GOLD = (242, 207, 121)
 
+ROUNDED = '/System/Library/Fonts/SFNSRounded.ttf'
 LATIN = '/System/Library/Fonts/Avenir Next.ttc'
 CJK = '/System/Library/Fonts/Hiragino Sans GB.ttc'
 
@@ -25,30 +31,37 @@ GUIDES = {
         'shots': ('ready', 'revealed'),
         'en': {
             'brand': 'CHUGCHUG',
-            'title': 'Perudo Rules',
+            'accent': 'Perudo',
+            'title': ' Rules',
             'sub': "How to play Liar's Dice",
-            'hook': 'No dice or cups? Just your phones.',
+            'hook': 'No dice or cups? One phone each is all you need.',
         },
         'zh': {
             'brand': '吨吨吨 · CHUGCHUG',
-            'title': '大话骰规则',
+            'accent': '大话骰',
+            'title': '规则',
             'sub': '怎么玩、怎么报点、怎么开',
-            'hook': '没带骰盅？每人一部手机就能开局',
+            'hook': '没带骰盅？每人一部手机就能开局。',
         },
         'zh-Hant': {
             'brand': 'CHUGCHUG',
-            'title': '吹牛骰子規則',
+            'accent': '吹牛骰子',
+            'title': '規則',
             'sub': '怎麼玩、怎麼喊、怎麼開',
-            'hook': '沒帶骰盅？每人一支手機就能開局',
+            'hook': '沒帶骰盅？每人一支手機就能開局。',
         },
     },
 }
 
 
-def font(lang, weight, size):
+def font(lang, role, size):
     if lang == 'en':
-        return ImageFont.truetype(LATIN, size, index={'bold': 8, 'medium': 5}[weight])
-    return ImageFont.truetype(CJK, size, index={'bold': 2, 'medium': 0}[weight])
+        if role == 'title':
+            face = ImageFont.truetype(ROUNDED, size)
+            face.set_variation_by_name('Heavy')
+            return face
+        return ImageFont.truetype(LATIN, size, index={'bold': 0, 'medium': 5}[role])
+    return ImageFont.truetype(CJK, size, index=2 if role in ('title', 'bold') else 0)
 
 
 def glow(base, center, radius, color, alpha):
@@ -64,62 +77,80 @@ def phone(path, height, angle):
     shot = Image.open(path).convert('RGBA')
     width = round(shot.width * height / shot.height)
     shot = shot.resize((width, height), Image.LANCZOS)
+    radius = round(width * 0.13)
     mask = Image.new('L', shot.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), radius=round(width * 0.13), fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, width - 1, height - 1), radius=radius, fill=255)
     shot.putalpha(mask)
-    border = Image.new('RGBA', shot.size, (0, 0, 0, 0))
-    ImageDraw.Draw(border).rounded_rectangle(
-        (0, 0, width - 1, height - 1), radius=round(width * 0.13), outline=(255, 255, 255, 40), width=2
+    edge = Image.new('RGBA', shot.size, (0, 0, 0, 0))
+    ImageDraw.Draw(edge).rounded_rectangle(
+        (0, 0, width - 1, height - 1), radius=radius, outline=(255, 255, 255, 40), width=2
     )
-    shot = Image.alpha_composite(shot, border)
-    return shot.rotate(angle, resample=Image.BICUBIC, expand=True)
+    return Image.alpha_composite(shot, edge).rotate(angle, resample=Image.BICUBIC, expand=True)
 
 
-def shadow_under(base, sprite, xy, blur=28, alpha=150):
+def place(base, sprite, xy):
     shade = Image.new('RGBA', base.size, (0, 0, 0, 0))
-    silhouette = Image.new('RGBA', sprite.size, (0, 0, 0, alpha))
-    shade.paste(silhouette, (xy[0] + 6, xy[1] + 22), sprite.split()[3])
-    return Image.alpha_composite(base, shade.filter(ImageFilter.GaussianBlur(blur)))
+    shade.paste(Image.new('RGBA', sprite.size, (0, 0, 0, 160)), (xy[0], xy[1] + 24), sprite.split()[3])
+    base = Image.alpha_composite(base, shade.filter(ImageFilter.GaussianBlur(26)))
+    base.alpha_composite(sprite, xy)
+    return base
 
 
-def fit(draw, text, lang, weight, size, max_width):
-    while size > 20:
-        face = font(lang, weight, size)
+def fit(draw, text, lang, role, size, max_width):
+    while size > 18:
+        face = font(lang, role, size)
         if draw.textlength(text, font=face) <= max_width:
             return face
         size -= 2
-    return font(lang, weight, size)
+    return face
+
+
+def wrap(draw, text, face, max_width):
+    """Two lines at most: after a question mark if there is one, else the most even split."""
+    if draw.textlength(text, font=face) <= max_width:
+        return [text]
+    for mark in ('? ', '？'):
+        if mark in text:
+            head, tail = text.split(mark, 1)
+            return [head + mark.strip(), tail]
+    breaks = [i + 1 for i, ch in enumerate(text) if ch in ' ，。？、'] or [len(text) // 2]
+    best = min(breaks, key=lambda i: abs(draw.textlength(text[:i], font=face) - draw.textlength(text[i:], font=face)))
+    return [text[:best].strip(), text[best:].strip()]
+
+
+def centred(draw, y, text, face, fill):
+    width = draw.textlength(text, font=face)
+    draw.text(((W - width) / 2, y), text, font=face, fill=fill)
 
 
 def render(slug, lang, copy, shots):
     image = Image.new('RGBA', (W, H), (*CANVAS, 255))
-    image = glow(image, (170, 90), 360, (238, 182, 77), 70)
-    image = glow(image, (1080, 600), 300, (150, 80, 160), 55)
-    image = glow(image, (900, 330), 260, (238, 182, 77), 45)
+    image = glow(image, (1040, 70), 340, (238, 182, 77), 62)
+    image = glow(image, (150, 600), 320, (216, 139, 197), 44)
 
     base = ROOT / 'public' / 'screenshot' / 'guides' / slug / lang
-    back = phone(base / f'{shots[0]}.jpg', 470, 7)
-    front = phone(base / f'{shots[1]}.jpg', 520, -5)
-    back_xy = (W - back.width - 250, 92)
-    front_xy = (W - front.width - 52, 58)
-    image = shadow_under(image, back, back_xy)
-    image.alpha_composite(back, back_xy)
-    image = shadow_under(image, front, front_xy)
-    image.alpha_composite(front, front_xy)
+    left = phone(base / f'{shots[0]}.jpg', 470, 9)
+    right = phone(base / f'{shots[1]}.jpg', 500, -9)
+    image = place(image, left, (-38, 110))
+    image = place(image, right, (W - right.width + 38, 80))
 
     draw = ImageDraw.Draw(image)
-    left, text_width = 72, 560
-    draw.text((left, 118), copy['brand'], font=font(lang, 'bold', 22), fill=GOLD)
-    title = fit(draw, copy['title'], lang, 'bold', 92 if lang == 'en' else 96, text_width)
-    draw.text((left, 160), copy['title'], font=title, fill=PAPER)
-    sub = fit(draw, copy['sub'], lang, 'medium', 38, text_width)
-    draw.text((left, 290), copy['sub'], font=sub, fill=MUTED)
+    hook_face = font(lang, 'bold', 30)
+    hook_lines = wrap(draw, copy['hook'], hook_face, TEXT_WIDTH - 40)
+    top = 132 if len(hook_lines) > 1 else 154  # keep the block vertically centred
+    centred(draw, top, copy['brand'], font(lang, 'bold', 22), GOLD)
 
-    hook_face = fit(draw, copy['hook'], lang, 'bold', 28, text_width - 48)
-    hook_w = draw.textlength(copy['hook'], font=hook_face)
-    box = (left, 400, left + hook_w + 48, 466)
-    draw.rounded_rectangle(box, radius=33, fill=(*GOLD, 255))
-    draw.text((left + 24, 433), copy['hook'], font=hook_face, fill=(27, 22, 11), anchor='lm')
+    title_face = fit(draw, copy['accent'] + copy['title'], lang, 'title', 104, TEXT_WIDTH)
+    accent_w = draw.textlength(copy['accent'], font=title_face)
+    total_w = accent_w + draw.textlength(copy['title'], font=title_face)
+    x = (W - total_w) / 2
+    draw.text((x, top + 40), copy['accent'], font=title_face, fill=GOLD)
+    draw.text((x + accent_w, top + 40), copy['title'], font=title_face, fill=PAPER)
+
+    centred(draw, top + 186, copy['sub'], fit(draw, copy['sub'], lang, 'medium', 38, TEXT_WIDTH), SUB)
+
+    for i, line in enumerate(hook_lines):
+        centred(draw, top + 278 + i * 44, line, hook_face, GOLD)
 
     out = ROOT / 'public' / 'og' / 'guides' / f'{slug}-{lang}.jpg'
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -86,7 +86,7 @@ const InAppGuideModal = ({ isOpen, onClose, currentText }) => {
         <button
           type="button"
           className="inapp-close-btn"
-          aria-label="Close"
+          aria-label={currentText.inapp_close_label ?? 'Close'}
           onClick={onClose}
         >
           <X size={18} />

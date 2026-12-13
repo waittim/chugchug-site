@@ -1218,7 +1218,7 @@ const App = ({ initialLang } = {}) => {
                 .replace('{duration}', String(duration));
               const joiner = lang === 'en' ? ', ' : '，';
               const cardLabel = hintText ? `${baseLabel}${joiner}${hintText}` : baseLabel;
-              return (
+              const card = (
                 <GameCard
                   key={game.id}
                   game={game}
@@ -1234,18 +1234,22 @@ const App = ({ initialLang } = {}) => {
                   reduceMotion={reduceMotion}
                 />
               );
+              if (!GUIDE_SLUGS.includes(game.id)) return card;
+              // A link can't sit inside the card's <button>, so it is a sibling laid over the
+              // card's rules side: shown once the card is turned over, hidden while dragging.
+              return (
+                <div key={game.id} className={`game-card-slot${isFlipped ? ' is-flipped' : ''}`}>
+                  {card}
+                  <a className="game-card__guide" href={getLocalizedPath(guidePage(game.id), lang)}>
+                    <span className="visually-hidden">{name} </span>
+                    {currentText.card_guide_link}
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                </div>
+              );
             })}
           </div>
 
-          <p className="games-guides">
-            <span>{currentText.guides_label}</span>
-            {GUIDE_SLUGS.map((slug) => (
-              <a key={slug} href={getLocalizedPath(guidePage(slug), lang)}>
-                {GAMES.find((game) => game.id === slug)?.name[lang] ?? slug}
-                <span aria-hidden="true"> →</span>
-              </a>
-            ))}
-          </p>
         </section>
 
         <section id="download" ref={downloadRef} className={`download-section ${downloadInView ? 'is-in-view' : ''}`}>

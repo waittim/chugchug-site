@@ -48,7 +48,7 @@ html[data-page="privacy"] {
 }
 
 .privacy-main {
-  width: min(calc(100% - 40px), 1120px);
+  width: min(calc(100% - 2 * var(--page-gutter)), 1120px);
   margin: 0 auto;
   padding: clamp(150px, 16vw, 210px) 0 120px;
 }
@@ -180,7 +180,6 @@ html[data-page="privacy"] {
   }
 
   .privacy-main {
-    width: min(calc(100% - 32px), 1120px);
     padding: 130px 0 80px;
   }
 

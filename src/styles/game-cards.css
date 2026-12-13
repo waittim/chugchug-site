@@ -1,7 +1,7 @@
 .games-section {
   scroll-snap-align: start;
   scroll-snap-stop: normal;
-  padding: clamp(96px, 12vw, 160px) 1.5rem clamp(72px, 8vw, 120px);
+  padding: clamp(96px, 12vw, 160px) var(--page-gutter) clamp(72px, 8vw, 120px);
   box-sizing: border-box;
 }
 
@@ -74,6 +74,65 @@
 @media (hover: hover) and (pointer: fine) {
   .game-card:hover:not(.is-pressed):not(.is-dragging) .game-card__face {
     border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Cards with a full rules page: once the card shows its rules side, a gold link to
+   the full guide sits on the bottom row, opposite the "tap to go back" hint, the way
+   the duration sits opposite "tap for rules" on the front. */
+.game-card-slot {
+  grid-column: span 2;
+  position: relative;
+  display: grid;
+}
+
+.game-card-slot > .game-card {
+  grid-column: auto;
+}
+
+.game-card__guide {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1;
+  border-radius: var(--radius-control);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 100ms ease-out, visibility 0s linear 100ms;
+}
+
+/* Shown only after the card has finished turning to its rules side. */
+.game-card-slot.is-flipped:not(:has(.game-card.is-dragging)) .game-card__guide {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 160ms ease-out 300ms, visibility 0s linear 300ms;
+}
+
+/* 44px-tall tap target around the one-line link. */
+.game-card__guide::before {
+  content: '';
+  position: absolute;
+  inset: -15px -12px;
+}
+
+.game-card__guide:hover {
+  text-decoration: underline;
+}
+
+.game-card__guide:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card__guide,
+  .game-card-slot.is-flipped:not(:has(.game-card.is-dragging)) .game-card__guide {
+    transition: none;
   }
 }
 
@@ -401,7 +460,8 @@
     gap: 20px;
   }
 
-  .game-card {
+  .game-card,
+  .game-card-slot {
     grid-column: span 1;
   }
 
@@ -424,6 +484,7 @@
   }
 
   .game-card,
+  .game-card-slot,
   .game-card--featured {
     grid-column: span 1;
   }
@@ -466,6 +527,11 @@
     left: 16px;
     right: auto;
     bottom: 12px;
+  }
+
+  .game-card__guide {
+    right: 16px;
+    bottom: 16px;
   }
 
   .game-card__rules {

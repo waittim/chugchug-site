@@ -1,7 +1,7 @@
 // Long-form game guides served at /games/<slug>/ (and /zh/…, /zh-Hant/…).
 // Plain data, so the prerender script can import it in Node.
 //
-// Section blocks: { p }, { ol: [] }, { ul: [] }, { example }.
+// Section blocks: { p }, { ol: [] }, { ul: [] }, { example, shot? } (shot links to that app step).
 // App steps reference screenshots in public/screenshot/guides/<slug>/<dir>/<shot>.{webp,jpg},
 // captured from the app's own Perudo fixtures.
 
@@ -20,10 +20,10 @@ export const GUIDE_UI = {
     faq_title: 'FAQ',
     see_how: 'See how it works',
     swipe_hint: 'Swipe to see all {n} steps →',
-    get: 'Get',
-    close: 'Close',
+    example_shot: 'See this round in the app',
+    steps_label: 'Steps in the ChugChug app',
     store_lead: 'Download on the',
-    store_label: 'Download ChugChug on the App Store',
+    store_label: 'Download on the App Store: ChugChug',
     free_note: 'Free on iPhone and iPad · No ads · No account',
     footer_privacy: 'Privacy Policy',
     footer_contact: 'Contact',
@@ -44,8 +44,8 @@ export const GUIDE_UI = {
     faq_title: '常见问题',
     see_how: '看看怎么玩',
     swipe_hint: '左右滑动查看全部 {n} 步 →',
-    get: '获取',
-    close: '关闭',
+    example_shot: '看这一局的截图',
+    steps_label: '在吨吨吨里的操作步骤',
     store_lead: '前往',
     store_label: '前往 App Store 下载吨吨吨',
     free_note: 'iPhone / iPad 免费下载 · 无广告 · 无需注册',
@@ -68,8 +68,8 @@ export const GUIDE_UI = {
     faq_title: '常見問題',
     see_how: '看看怎麼玩',
     swipe_hint: '左右滑動查看全部 {n} 步 →',
-    get: '取得',
-    close: '關閉',
+    example_shot: '看這一局的截圖',
+    steps_label: '在 ChugChug 裡的操作步驟',
     store_lead: '前往',
     store_label: '前往 App Store 下載 ChugChug',
     free_note: 'iPhone / iPad 免費下載 · 無廣告 · 免註冊',
@@ -103,7 +103,6 @@ const PERUDO = {
     lead:
       "Perudo, also known as Liar's Dice or Dudo, is a bluffing dice game. Everyone rolls five dice in secret, then players take turns bidding on how many of one face are on the whole table. Bid boldly, and know when to call.",
     hook: 'No dice or cups? One phone each is all you need.',
-    sticky: 'Play Perudo on your phones · Free',
     facts: [
       ['Players', '2–6 (in the app)'],
       ['You need', '5 dice and a cup each, or one phone each'],
@@ -126,7 +125,8 @@ const PERUDO = {
           },
           {
             example:
-              'Example from the screenshots below: three players, 15 dice. You hold 4, 4, 1, 6, 2. Someone bids "six 4s" and you call. The table shows five 4s plus two 1s. With wild ones that makes seven, so the bid stands and the caller loses. If your group plays without wild ones, there are only five and the bidder loses.',
+              'Example: three players, 15 dice. You hold 4, 4, 1, 6, 2. Someone bids "six 4s" and you call. The table shows five 4s plus two 1s. With wild ones that makes seven, so the bid stands and the caller loses. If your group plays without wild ones, there are only five and the bidder loses.',
+            shot: 'revealed',
           },
         ],
       },
@@ -244,7 +244,6 @@ const PERUDO = {
     lead:
       '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数一共有几颗。敢吹，也要敢开。',
     hook: '没带骰盅？每人一部手机就能开局。',
-    sticky: '用手机玩大话骰 · 免费',
     facts: [
       ['人数', '2–6 人（App 联机）'],
       ['道具', '每人 5 颗骰子和一个骰盅，或每人一部手机'],
@@ -267,7 +266,8 @@ const PERUDO = {
           },
           {
             example:
-              '用下面截图里这一局举例：3 个人一共 15 颗骰子，你手上是 4、4、1、6、2。有人报到“6 个 4”，你不信，开骰。全场有 5 颗 4，再加上 2 颗万能的 1，一共 7 颗，“6 个 4”成立，开的人输。如果你们约定 1 不是万能，就只有 5 颗，报点的人输。',
+              '举个例子：3 个人一共 15 颗骰子，你手上是 4、4、1、6、2。有人报到“6 个 4”，你不信，开骰。全场有 5 颗 4，再加上 2 颗万能的 1，一共 7 颗，“6 个 4”成立，开的人输。如果你们约定 1 不是万能，就只有 5 颗，报点的人输。',
+            shot: 'revealed',
           },
         ],
       },
@@ -375,7 +375,7 @@ const PERUDO = {
   'zh-Hant': {
     name: '吹牛骰子',
     meta: {
-      title: '吹牛骰子規則教學：怎麼玩、怎麼喊、怎麼開 | ChugChug',
+      title: '吹牛骰子（大話骰）規則教學：怎麼玩、怎麼喊、怎麼開 | ChugChug',
       description:
         '吹牛骰子（大話骰）完整規則：每人 5 顆骰子，輪流喊點，不信就開。附喊點規則、1 點萬用的玩法、實用技巧，以及用 ChugChug App 不帶骰盅也能開局的方法。',
       ogDescription: '吹牛骰子完整規則、喊點技巧，以及只用手機就能開局的方法。',
@@ -384,7 +384,6 @@ const PERUDO = {
     lead:
       '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數一共有幾顆。敢吹，也要敢開。',
     hook: '沒帶骰盅？每人一支手機就能開局。',
-    sticky: '用手機玩吹牛骰子 · 免費',
     facts: [
       ['人數', '2–6 人（App 連線）'],
       ['道具', '每人 5 顆骰子和一個骰盅，或每人一支手機'],
@@ -407,7 +406,8 @@ const PERUDO = {
           },
           {
             example:
-              '用下方截圖裡這一局舉例：3 個人一共 15 顆骰子，你手上是 4、4、1、6、2。有人喊到「6 個 4」，你不信，開骰。全場有 5 顆 4，再加上 2 顆萬用的 1，一共 7 顆，「6 個 4」成立，開的人輸。如果你們約定 1 不是萬用，就只有 5 顆，喊點的人輸。',
+              '舉個例子：3 個人一共 15 顆骰子，你手上是 4、4、1、6、2。有人喊到「6 個 4」，你不信，開骰。全場有 5 顆 4，再加上 2 顆萬用的 1，一共 7 顆，「6 個 4」成立，開的人輸。如果你們約定 1 不是萬用，就只有 5 顆，喊點的人輸。',
+            shot: 'revealed',
           },
         ],
       },

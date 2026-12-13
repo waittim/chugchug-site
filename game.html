@@ -18,11 +18,11 @@
           try { localStorage.setItem('preferred_lang', queryLang); } catch (e) {}
           var target = prefix(queryLang) + page;
           if (path !== target) {
-            location.replace(target);
+            location.replace(target + location.hash);
             return;
           }
           if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', target);
+            window.history.replaceState(null, '', target + location.hash);
           }
           return;
         }
@@ -39,13 +39,13 @@
         if (saved) {
           var savedDest = prefix(saved);
           if (savedDest === '/') return;
-          location.replace(savedDest + page);
+          location.replace(savedDest + page + location.hash);
           return;
         }
         var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
         var dest = prefix(nav);
         if (dest === '/') return;
-        location.replace(dest + page);
+        location.replace(dest + page + location.hash);
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />

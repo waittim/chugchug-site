@@ -66,6 +66,14 @@ body {
   --cta-hover: #f3e2b8;
   --cta-ink: #171512;
   --touch-min: 44px;
+  /* Page side margin, shared by every page: 16px on phones, growing to 40px on
+     tablets and up, and never inside the notch or rounded corners when an iPhone
+     is turned sideways (the pages use viewport-fit=cover). */
+  --page-gutter: max(
+    clamp(16px, 4vw, 40px),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
   --touch-circle: 48px;
   --rounded-phone: clamp(32px, 4vw, 44px);
   --cta-height: 60px;

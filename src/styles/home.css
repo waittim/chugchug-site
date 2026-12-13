@@ -47,7 +47,7 @@
 .hero-copy {
   position: relative;
   z-index: 1;
-  width: min(calc(100% - 40px), 980px);
+  width: min(calc(100% - 2 * var(--page-gutter)), 980px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -395,7 +395,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px 10px;
-  width: min(calc(100% - 32px), 920px);
+  width: min(calc(100% - 2 * var(--page-gutter)), 920px);
   margin: 6px auto 0;
 }
 
@@ -550,18 +550,14 @@
 .experience-section {
   min-height: 100dvh;
   box-sizing: border-box;
-  padding: clamp(96px, 12vw, 160px) clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(96px, 12vw, 160px) var(--page-gutter);
   display: flex;
   align-items: center;
 }
 
-.section-stack {
-  width: min(calc(100% - 32px), 1120px);
-  margin: 0 auto;
-}
-
 .experience-layout {
-  width: min(100%, 1200px);
+  /* Same 1180px frame as the header and the game grid, so their edges line up. */
+  width: min(100%, 1180px);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -670,7 +666,7 @@
 
 .download-section {
   min-height: 100dvh;
-  padding: clamp(96px, 12vw, 160px) 20px;
+  padding: clamp(96px, 12vw, 160px) var(--page-gutter);
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -1256,7 +1252,7 @@
   }
 
   .experience-section {
-    padding: 5.5rem 1.25rem 4.5rem;
+    padding: 5.5rem var(--page-gutter) 4.5rem;
   }
 
   .experience-layout {
@@ -1318,7 +1314,7 @@
   }
 
   .download-section {
-    padding: 64px 20px;
+    padding: 64px var(--page-gutter);
   }
 
   .download-card h2 {
