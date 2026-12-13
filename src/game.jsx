@@ -162,7 +162,10 @@ const GuidePage = ({ initialLang, slug, guide }) => {
   const appName = lang === 'zh' ? '吨吨吨' : 'ChugChug';
   const homePath = getLocalizedPath('', lang);
   const shotBase = `${import.meta.env.BASE_URL}screenshot/guides/${slug}/${guide.shotDir[lang] || 'en'}/`;
-  const steps = content.app.steps;
+  // A game with two ways to play (one shared phone, or one phone each) lists its steps in
+  // groups; any other game has a single, untitled list.
+  const stepGroups = content.app.groups || [{ steps: content.app.steps }];
+  const steps = stepGroups.flatMap((group) => group.steps);
   const heroStep = steps.find((step) => step.shot === guide.heroShot) || steps[steps.length - 1];
   const title = splitTitle(content.h1, content.name);
   // Rules first; how to play it in the app comes after the tips, then the FAQ.
@@ -318,24 +321,34 @@ const GuidePage = ({ initialLang, slug, guide }) => {
             <section id={content.app.id} className="guide-section guide-app">
               <h2>{withBrand(content.app.title, appName)}</h2>
               <p>{content.app.intro}</p>
-              <p className="guide-steps__hint" aria-hidden="true">
-                {ui.swipe_hint.replace('{n}', String(steps.length))}
-              </p>
-              {/* Focusable so keyboard users can scroll the swipe row on phones. */}
-              <ol className="guide-steps" tabIndex={0} aria-label={ui.steps_label}>
-                {steps.map((step, index) => (
-                  <li className="guide-step" id={`step-${step.shot}`} key={step.shot}>
-                    <div className="guide-step__shot">
-                      <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} landscape={guide.landscape} />
-                    </div>
-                    <div className="guide-step__copy">
-                      <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
-                      <h3>{step.title}</h3>
-                      <p>{step.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              {stepGroups.map((group) => {
+                // Under a group title the step titles drop a level, to keep the outline.
+                const StepHeading = group.title ? 'h4' : 'h3';
+                return (
+                  <div className="guide-app__group" key={group.steps[0].shot}>
+                    {group.title && <h3 className="guide-app__group-title">{group.title}</h3>}
+                    {group.intro && <p>{group.intro}</p>}
+                    <p className="guide-steps__hint" aria-hidden="true">
+                      {ui.swipe_hint.replace('{n}', String(group.steps.length))}
+                    </p>
+                    {/* Focusable so keyboard users can scroll the swipe row on phones. */}
+                    <ol className="guide-steps" tabIndex={0} aria-label={group.title || ui.steps_label}>
+                      {group.steps.map((step, index) => (
+                        <li className="guide-step" id={`step-${step.shot}`} key={step.shot}>
+                          <div className="guide-step__shot">
+                            <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} landscape={guide.landscape} />
+                          </div>
+                          <div className="guide-step__copy">
+                            <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
+                            <StepHeading>{step.title}</StepHeading>
+                            <p>{step.body}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                );
+              })}
               <p className="guide-note">{content.app.note}</p>
             </section>
 

@@ -411,7 +411,8 @@ html[data-page="guide"] {
   font-weight: 800;
 }
 
-.guide-step h3 {
+.guide-step h3,
+.guide-step h4 {
   margin: 0 0 6px;
   color: var(--paper);
   font-size: 16px;
@@ -424,6 +425,30 @@ html[data-page="guide"] {
   margin: 0;
   font-size: 14px;
   line-height: 1.65;
+}
+
+/* Two ways to play: each group gets a small title, under a rule after the first. */
+
+.guide-app__group + .guide-app__group {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-section h3.guide-app__group-title {
+  margin: 30px 0 8px;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.guide-app__group + .guide-app__group .guide-app__group-title {
+  margin-top: 0;
+}
+
+.guide-app__group > p {
+  max-width: var(--guide-measure);
 }
 
 /* Landscape games: the app turns its UI sideways, so their screens are wide. The hero

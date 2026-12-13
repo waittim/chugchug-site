@@ -94,7 +94,7 @@ export default {
         blocks: [
           {
             ul: [
-              'The King\'s hidden number: make one more number than there are other players, and give the extra one face down to the King. The King may name their own number without knowing it, and end up following their own order. ChugChug\'s Nearby mode plays this way.',
+              'The King\'s hidden number: make one more number than there are other players, and give the extra one face down to the King. The King may name their own number without knowing it, and end up following their own order. Both of ChugChug\'s modes play this way.',
               'Fingers on a phone: everyone puts a finger on one screen, a random finger is crowned King, and the numbers are given out afterwards. This is ChugChug\'s Local mode.',
               'Chopsticks: the classic Japanese version marks the King and the numbers on the ends of chopsticks and draws them from a cup.',
               'Order list: when the King runs out of ideas, they draw an order from a list prepared in advance.',
@@ -107,17 +107,31 @@ export default {
       id: 'in-the-app',
       title: "Play King's Game in ChugChug: no cards, no peeking",
       intro:
-        'In Nearby mode, everyone picks a face-down card on their own iPhone or iPad, and nobody can see anyone else\'s. Orders are still given out loud. Nearby devices connect over the local network, so no internet is needed.',
-      steps: [
-        { shot: 'choose', title: 'Pick a face-down card', body: 'Start a nearby room for King\'s Game, and friends join with the room code. Each round, everyone picks one face-down card. Your choice is final for the round. 2–12 players.' },
-        { shot: 'command', title: 'Hold to peek: the K is the King', body: 'Hold your card to peek and release to hide it. Whoever sees the K is the King. The King\'s own number stays face down, hidden even from the King. The King gives the order out loud, then taps Order Given once everyone has picked.' },
-        { shot: 'reveal', title: 'Reveal everyone\'s number', body: 'Every phone shows who holds which number, with the King\'s hidden number laid over the K. Carry out the order, then the host taps Next Round to deal again.' },
+        'ChugChug has two ways to play. In Local mode everyone shares one phone, so only one person needs the app. In Nearby mode everyone picks a face-down card on their own iPhone or iPad. Either way the King also has a hidden number, and orders are given out loud.',
+      groups: [
+        {
+          title: 'One phone: Local mode',
+          steps: [
+            { shot: 'local-mode', title: 'Choose Local', body: 'Tap King\'s Game on the home screen and choose Local. 2–12 players share one phone, and only one of you needs the app.' },
+            { shot: 'local-king', title: 'Fingers down: the crown picks the King', body: 'Everyone puts a finger on the screen and holds still. When the countdown ends, the crown lands on one finger: that player is the King. Everyone has a number, the King included, but nobody can see it yet. The King gives the order out loud.' },
+            { shot: 'local-reveal', title: 'Reveal the numbers', body: 'Tap Reveal Numbers and each circle shows its number. Here the King was number 2, so an order for 2 lands on the King. Carry out the order, then tap Restart for the next round.' },
+          ],
+        },
+        {
+          title: 'One phone each: Nearby mode',
+          intro: 'Nearby devices connect over the local network, so no internet is needed.',
+          steps: [
+            { shot: 'choose', title: 'Pick a face-down card', body: 'Start a nearby room for King\'s Game, and friends join with the room code. Each round, everyone picks one face-down card. Your choice is final for the round. 2–12 players.' },
+            { shot: 'command', title: 'Hold to peek: the K is the King', body: 'Hold your card to peek and release to hide it. Whoever sees the K is the King. The King\'s own number stays face down, hidden even from the King. The King gives the order out loud, then taps Order Given once everyone has picked.' },
+            { shot: 'reveal', title: 'Reveal everyone\'s number', body: 'Every phone shows who holds which number, with the King\'s hidden number laid over the K. Carry out the order, then the host taps Next Round to deal again.' },
+          ],
+        },
       ],
-      note: 'Only one phone? Choose Local: everyone puts a finger on the screen, and when the countdown ends the crowned finger is the King. After the order, tap Reveal Numbers to see who had which number. For bigger groups, add players with buttons instead of fingers.',
+      note: 'In Local mode nobody knows their number until the reveal, so where the order lands is pure luck. In Nearby mode you can peek at your own card, as in the classic game.',
     },
     faq: [
       ["How many people do you need for King's Game?", 'Three or more, and it is liveliest with five or more. ChugChug supports 2 to 12 players.'],
-      ['Can the King be part of their own order?', 'In the classic game, no: the King has no number. In ChugChug\'s Nearby mode the King also gets a hidden number, so they can end up following their own order.'],
+      ['Can the King be part of their own order?', 'In the classic game, no: the King has no number. In ChugChug, in both Local and Nearby mode, the King also gets a hidden number, so they can end up following their own order.'],
       ['What if someone refuses an order?', 'Agree on a substitute forfeit before you start, and let anyone pass on an order that makes them uncomfortable.'],
       ["What do you need to play King's Game?", 'A King card and some number cards, numbered chopsticks or paper slips. Or just ChugChug: one phone for everyone, or one each.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
@@ -214,7 +228,7 @@ export default {
         blocks: [
           {
             ul: [
-              '国王也有暗号：号码签比其他人多准备一张，多出来的那张背面朝上留给国王。国王可能不知不觉点到自己，只好亲自执行。吨吨吨的附近联机就是这样玩的。',
+              '国王也有暗号：号码签比其他人多准备一张，多出来的那张背面朝上留给国王。国王可能不知不觉点到自己，只好亲自执行。吨吨吨的本机和附近联机都是这样玩的。',
               '手指选国王：所有人把手指放在同一部手机上，随机选出一根手指当国王，下完命令再揭晓号码。吨吨吨的“本机”模式就是这样。',
               '筷子签：日本的经典玩法，在筷子一端写上国王和数字，插在杯子里大家一起抽。',
               '命令清单：国王想不出命令时，从事先准备好的清单里抽一条。',
@@ -227,17 +241,31 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩国王游戏：不用扑克牌，也没法偷看',
       intro:
-        '附近联机时，每人在自己的 iPhone 或 iPad 上选一张盖着的牌，谁也看不到别人的号码。命令照样当面说。附近的设备通过本地网络连接，不需要互联网。',
-      steps: [
-        { shot: 'choose', title: '选一张盖着的牌', body: '为国王游戏开一个附近联机房间，朋友输入房间密码加入。每轮开始，每人选一张盖着的牌，选定后本轮不能更换。支持 2–12 人。' },
-        { shot: 'command', title: '按住看牌，抽到 K 的是国王', body: '按住自己的牌偷看，松开就盖回去。看到 K 的人就是国王。国王自己的号码也盖着，连国王都看不到。国王口头下命令，等所有人都选好牌后，点“已下达命令”。' },
-        { shot: 'reveal', title: '揭晓所有人的号码', body: '每部手机都会亮出谁是几号，国王的暗号叠在 K 上面。照命令执行，然后房主点“下一轮”重新发牌。' },
+        '吨吨吨有两种玩法：“本机”大家共用一部手机，只要一个人装了 App 就能玩；“附近联机”每人在自己的 iPhone 或 iPad 上选一张盖着的牌。两种玩法里，国王都有一个连自己都不知道的号码，命令照样当面说。',
+      groups: [
+        {
+          title: '一部手机：本机模式',
+          steps: [
+            { shot: 'local-mode', title: '选“本机”', body: '在首页点“国王游戏”，选“本机”。2–12 人共用一部手机，只要一个人装了 App。' },
+            { shot: 'local-king', title: '手指按住，皇冠选出国王', body: '所有人把一根手指按在屏幕上，保持不动。倒计时结束，皇冠落在谁的手指上，谁就是国王。每个人都有号码，国王也有，但这时谁都看不到。国王口头下命令。' },
+            { shot: 'local-reveal', title: '揭晓号码', body: '点“确认命令后揭晓序号”，每个圆圈里都会出现号码。这一局国王是 2 号，点到 2 号就得亲自执行。照命令执行，再点“重新开始”进入下一轮。' },
+          ],
+        },
+        {
+          title: '每人一部手机：附近联机',
+          intro: '附近的设备通过本地网络连接，不需要互联网。',
+          steps: [
+            { shot: 'choose', title: '选一张盖着的牌', body: '为国王游戏开一个附近联机房间，朋友输入房间密码加入。每轮开始，每人选一张盖着的牌，选定后本轮不能更换。支持 2–12 人。' },
+            { shot: 'command', title: '按住看牌，抽到 K 的是国王', body: '按住自己的牌偷看，松开就盖回去。看到 K 的人就是国王。国王自己的号码也盖着，连国王都看不到。国王口头下命令，等所有人都选好牌后，点“已下达命令”。' },
+            { shot: 'reveal', title: '揭晓所有人的号码', body: '每部手机都会亮出谁是几号，国王的暗号叠在 K 上面。照命令执行，然后房主点“下一轮”重新发牌。' },
+          ],
+        },
       ],
-      note: '只有一部手机？选“本机”：所有人把手指放在屏幕上，倒计时结束时戴皇冠的手指就是国王。国王下完命令，点“确认命令后揭晓序号”看谁是几号。人多时也可以改用按钮添加玩家。',
+      note: '本机模式里，揭晓之前谁都不知道自己的号码，命令落到谁头上全凭运气；附近联机则可以偷看自己的牌，和传统玩法一样。',
     },
     faq: [
       ['国王游戏几个人玩合适？', '3 个人以上就能玩，5 个人以上最热闹。吨吨吨支持 2–12 人。'],
-      ['国王会被自己的命令点到吗？', '经典玩法里不会，国王没有号码。吨吨吨的附近联机里，国王也有一个连自己都看不到的号码，所以可能要亲自执行自己的命令。'],
+      ['国王会被自己的命令点到吗？', '经典玩法里不会，国王没有号码。吨吨吨的本机和附近联机里，国王也有一个连自己都看不到的号码，所以可能要亲自执行自己的命令。'],
       ['有人不愿意执行命令怎么办？', '开局前约好替代惩罚，谁觉得不舒服都可以跳过。'],
       ['玩国王游戏要准备什么？', '一张 K 和几张数字牌，或者写了号码的筷子、纸条。也可以只用吨吨吨：大家共用一部手机，或者每人一部。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
@@ -334,7 +362,7 @@ export default {
         blocks: [
           {
             ul: [
-              '國王也有暗號：號碼籤比其他人多準備一張，多出來的那張背面朝上留給國王。國王可能不知不覺點到自己，只好親自執行。ChugChug 的附近連線就是這樣玩的。',
+              '國王也有暗號：號碼籤比其他人多準備一張，多出來的那張背面朝上留給國王。國王可能不知不覺點到自己，只好親自執行。ChugChug 的本機和附近連線都是這樣玩的。',
               '手指選國王：所有人把手指放在同一支手機上，隨機選出一根手指當國王，下完命令再揭曉號碼。ChugChug 的「本機」模式就是這樣。',
               '筷子籤：日本的經典玩法，在筷子一端寫上國王和數字，插在杯子裡大家一起抽。',
               '命令清單：國王想不出命令時，從事先準備好的清單裡抽一條。',
@@ -347,17 +375,31 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩國王遊戲：不用撲克牌，也沒辦法偷看',
       intro:
-        '附近連線時，每人在自己的 iPhone 或 iPad 上選一張蓋著的牌，誰也看不到別人的號碼。命令照樣當面說。附近的裝置透過區域網路連線，不需要網際網路。',
-      steps: [
-        { shot: 'choose', title: '選一張蓋著的牌', body: '為國王遊戲開一個附近連線房間，朋友輸入房間密碼加入。每輪開始，每人選一張蓋著的牌，選定後本輪不能更換。支援 2–12 人。' },
-        { shot: 'command', title: '按住看牌，抽到 K 的是國王', body: '按住自己的牌偷看，放開就蓋回去。看到 K 的人就是國王。國王自己的號碼也蓋著，連國王都看不到。國王口頭下命令，等所有人都選好牌後，點「已下達命令」。' },
-        { shot: 'reveal', title: '揭曉所有人的號碼', body: '每支手機都會亮出誰是幾號，國王的暗號疊在 K 上面。照命令執行，然後房主點「下一輪」重新發牌。' },
+        'ChugChug 有兩種玩法：「本機」大家共用一支手機，只要一個人裝了 App 就能玩；「附近連線」每人在自己的 iPhone 或 iPad 上選一張蓋著的牌。兩種玩法裡，國王都有一個連自己都不知道的號碼，命令照樣當面說。',
+      groups: [
+        {
+          title: '一支手機：本機模式',
+          steps: [
+            { shot: 'local-mode', title: '選「本機」', body: '在首頁點「國王遊戲」，選「本機」。2–12 人共用一支手機，只要一個人裝了 App。' },
+            { shot: 'local-king', title: '手指按住，皇冠選出國王', body: '所有人把一根手指按在螢幕上，保持不動。倒數結束，皇冠落在誰的手指上，誰就是國王。每個人都有號碼，國王也有，但這時誰都看不到。國王口頭下命令。' },
+            { shot: 'local-reveal', title: '揭曉號碼', body: '點「確認命令後揭曉序號」，每個圓圈裡都會出現號碼。這一局國王是 2 號，點到 2 號就得親自執行。照命令執行，再點「重新開始」進入下一輪。' },
+          ],
+        },
+        {
+          title: '每人一支手機：附近連線',
+          intro: '附近的裝置透過區域網路連線，不需要網際網路。',
+          steps: [
+            { shot: 'choose', title: '選一張蓋著的牌', body: '為國王遊戲開一個附近連線房間，朋友輸入房間密碼加入。每輪開始，每人選一張蓋著的牌，選定後本輪不能更換。支援 2–12 人。' },
+            { shot: 'command', title: '按住看牌，抽到 K 的是國王', body: '按住自己的牌偷看，放開就蓋回去。看到 K 的人就是國王。國王自己的號碼也蓋著，連國王都看不到。國王口頭下命令，等所有人都選好牌後，點「已下達命令」。' },
+            { shot: 'reveal', title: '揭曉所有人的號碼', body: '每支手機都會亮出誰是幾號，國王的暗號疊在 K 上面。照命令執行，然後房主點「下一輪」重新發牌。' },
+          ],
+        },
       ],
-      note: '只有一支手機？選「本機」：所有人把手指放在螢幕上，倒數結束時戴皇冠的手指就是國王。國王下完命令，點「確認命令後揭曉序號」看誰是幾號。人多時也可以改用按鈕加入玩家。',
+      note: '本機模式裡，揭曉之前誰都不知道自己的號碼，命令落到誰頭上全憑運氣；附近連線則可以偷看自己的牌，和傳統玩法一樣。',
     },
     faq: [
       ['國王遊戲幾個人玩合適？', '3 個人以上就能玩，5 個人以上最熱鬧。ChugChug 支援 2–12 人。'],
-      ['國王會被自己的命令點到嗎？', '經典玩法裡不會，國王沒有號碼。ChugChug 的附近連線裡，國王也有一個連自己都看不到的號碼，所以可能要親自執行自己的命令。'],
+      ['國王會被自己的命令點到嗎？', '經典玩法裡不會，國王沒有號碼。ChugChug 的本機和附近連線裡，國王也有一個連自己都看不到的號碼，所以可能要親自執行自己的命令。'],
       ['有人不願意執行命令怎麼辦？', '開局前約好替代懲罰，誰覺得不舒服都可以跳過。'],
       ['玩國王遊戲要準備什麼？', '一張 K 和幾張數字牌，或寫了號碼的筷子、紙條。也可以只用 ChugChug：大家共用一支手機，或每人一支。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
