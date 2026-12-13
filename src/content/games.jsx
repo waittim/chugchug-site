@@ -16,22 +16,6 @@ import {
 
 export const GAMES = [
   {
-    id: 'dice',
-    name: { zh: '骰子', 'zh-Hant': '骰子', en: 'Dice' },
-    tagline: {
-      zh: '按住摇骰，决定点数、顺序或惩罚',
-      'zh-Hant': '按住搖骰，決定點數、順序或懲罰',
-      en: 'Hold to roll for a number, an order, or a penalty',
-    },
-    icon: <Dices size={32} />,
-    duration: '∞',
-    rules: {
-      zh: '按住按钮或摇动手机摇骰。\n用来决定点数或顺序（按你们玩法）。\n每轮结束后，输的人喝一口或接受惩罚。',
-      'zh-Hant': '按住按鈕或搖動手機搖骰。\n用來決定點數或順序（按你們玩法）。\n每輪結束後，輸的人喝一口或接受懲罰。',
-      en: 'Hold the button or shake the phone to roll.\nUse the result for a number or an order (house rules).\nEnd of round: loser drinks or takes a challenge.',
-    },
-  },
-  {
     id: 'undercover',
     name: { zh: '谁是卧底', 'zh-Hant': '誰是臥底', en: 'Undercover' },
     tagline: {
@@ -53,14 +37,14 @@ export const GAMES = [
     tagline: {
       zh: '经典标准扑克，随抽随玩自定义规则',
       'zh-Hant': '經典標準撲克，隨抽隨玩自定義規則',
-      en: 'Universal standard deck ready for any drinking rules',
+      en: 'A standard deck for your own card games',
     },
     icon: <Spade size={32} />,
     duration: '∞',
     rules: {
-      zh: '点击抽牌。\n按牌面执行你们的规则（例如：A=指定喝，K=罚酒等）。',
-      'zh-Hant': '點擊抽牌。\n按牌面執行你們的規則（例如：A=指定喝，K=罰酒等）。',
-      en: 'Tap to draw.\nFollow your card rules (e.g., A=pick, K=penalty).',
+      zh: '点击抽牌。\n按牌面执行你们的规则（例如，抽到 A 的人可指定下一位抽牌者）。',
+      'zh-Hant': '點擊抽牌。\n按牌面執行你們的規則（例如，抽到 A 的人可指定下一位抽牌者）。',
+      en: 'Tap to draw.\nFollow your house rules. For example, an ace can let you choose who draws next.',
     },
   },
   {
@@ -81,7 +65,7 @@ export const GAMES = [
   },
   {
     id: 'six',
-    name: { zh: '六一', 'zh-Hant': '六一', en: 'Six Ones' },
+    name: { zh: '六一', 'zh-Hant': '六一', en: 'Six-Out One-Pass' },
     tagline: {
       zh: '掷六消除掷一转让，紧张刺激的比拼',
       'zh-Hant': '擲六消除擲一轉讓，緊張刺激的比拼',
@@ -138,9 +122,9 @@ export const GAMES = [
     icon: <Heart size={32} />,
     duration: '∞',
     rules: {
-      zh: '轮到你：选 真心话 / 大冒险。\n拒绝回答或完成：喝一口。\n可选不同等级。',
-      'zh-Hant': '輪到你：選 真心話 / 大冒險。\n拒絕回答或完成：喝一口。\n可選不同等級。',
-      en: 'On your turn: choose Truth or Dare.\nRefuse to answer or complete = drink.\nOptional different levels.',
+      zh: '轮到你：选 真心话 / 大冒险。\n可以跳过不想回答的问题或不想做的挑战。\n可选不同等级。',
+      'zh-Hant': '輪到你：選 真心話 / 大冒險。\n可以跳過不想回答的問題或不想做的挑戰。\n可選不同等級。',
+      en: 'On your turn: choose Truth or Dare.\nYou can pass on any question or challenge.\nOptional different levels.',
     },
   },
   {
@@ -154,25 +138,25 @@ export const GAMES = [
     icon: <Fingerprint size={32} />,
     duration: '1m',
     rules: {
-      zh: '点击开始随机点名。\n被选中的人执行：喝/讲故事/做任务（任选）。',
-      'zh-Hant': '點擊開始隨機點名。\n被選中的人執行：喝/講故事/做任務（任選）。',
-      en: 'Tap to randomly pick someone.\nChosen player: drink / story / task (your choice).',
+      zh: '点击开始随机点名。\n被选中的人执行：讲故事或做任务（任选）。',
+      'zh-Hant': '點擊開始隨機點名。\n被選中的人執行：講故事或做任務（任選）。',
+      en: 'Tap to randomly pick someone.\nChoose what the selected player does, such as telling a story or taking a challenge.',
     },
   },
   {
     id: 'king',
     name: { zh: '国王游戏', 'zh-Hant': '國王遊戲', en: "King's Game" },
     tagline: {
-      zh: '抽中王冠号令全场，绝对服从的国王密令',
-      'zh-Hant': '抽中王冠號令全場，絕對服從的國王密令',
-      en: 'The King commands, everyone else must obey',
+      zh: '国王为指定号码出题，揭晓后才知道选中了谁',
+      'zh-Hant': '國王為指定號碼出題，揭曉後才知道選中了誰',
+      en: 'The King picks numbers and gives a challenge',
     },
     icon: <Crown size={32} />,
     duration: '2m',
     rules: {
-      zh: '抽到国王的人下命令。\n被点到的人必须执行。\n拒绝：喝两口或加罚。',
-      'zh-Hant': '抽到國王的人下命令。\n被點到的人必須執行。\n拒絕：喝兩口或加罰。',
-      en: 'The King gives a command.\nChosen player must obey.\nRefuse = 2 sips or penalty.',
+      zh: '国王指定号码并出题。\n揭晓各自的号码后，由被点到的玩家决定是否接受挑战。',
+      'zh-Hant': '國王指定號碼並出題。\n揭曉各自的號碼後，由被點到的玩家決定是否接受挑戰。',
+      en: 'The King chooses numbers and gives a challenge.\nReveal the numbers so those players can decide whether to take it on.',
     },
   },
   {
@@ -186,9 +170,9 @@ export const GAMES = [
     icon: <Type size={32} />,
     duration: '5m',
     rules: {
-      zh: '选择类别并开始计时。\n表演/描述但不能说出关键词。\n猜中得分；失败喝一口。',
-      'zh-Hant': '選擇類別並開始計時。\n表演/描述但不能說出關鍵詞。\n猜中得分；失敗喝一口。',
-      en: 'Pick a category and start timer.\nAct/describe without saying the word.\nCorrect = point; fail = drink.',
+      zh: '选择类别并开始计时。\n表演/描述但不能说出关键词。\n在计时结束前尽量多猜对词语。',
+      'zh-Hant': '選擇類別並開始計時。\n表演/描述但不能說出關鍵詞。\n在計時結束前盡量多猜對詞語。',
+      en: 'Pick a category and start timer.\nAct/describe without saying the word.\nGuess as many words as you can before time runs out.',
     },
   },
   {
@@ -202,9 +186,9 @@ export const GAMES = [
     icon: <AlertTriangle size={32} />,
     duration: '∞',
     rules: {
-      zh: '读出题目“最可能…”。\n大家同时指向一个人。\n票最多的和指自己的人喝一口。',
-      'zh-Hant': '讀出題目「最可能…」。\n大家同時指向一個人。\n票最多的和指自己的人喝一口。',
-      en: 'Read a “Most likely to…” prompt.\nEveryone points at once.\nMost votes and self-pointers drink.',
+      zh: '读出题目“最可能…”。\n倒数结束后，大家同时指向一位其他玩家。\n得票最多的玩家和没有指人的玩家接受事先约定的惩罚。',
+      'zh-Hant': '讀出題目「最可能…」。\n倒數結束後，大家同時指向一位其他玩家。\n得票最多的玩家和沒有指人的玩家接受事先約定的懲罰。',
+      en: 'Read a “Most likely to…” prompt.\nCount down, then point at another player at the same time.\nPlayers with the most votes and anyone who did not point take the agreed penalty.',
     },
   },
   {

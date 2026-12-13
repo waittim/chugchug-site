@@ -45,12 +45,12 @@ const DOWNLOAD_ANCHOR = '#download';
 const SCREEN_WIDTH = 750;
 const SCREEN_HEIGHT = 1630;
 
-const FEATURED_IDS = new Set(['dice', 'truth']);
+const FEATURED_IDS = new Set(['truth']);
 
-/** Homepage marquee: menu + every available game screenshot */
+/** Homepage marquee: menu, dice roller, and game screenshots. */
 const SCREENSHOT_REEL = [
-  { file: 'menu', gameId: null, featured: true },
-  { file: 'dice', gameId: 'dice' },
+  { file: 'menu', altKey: 'a11y_screen_menu', featured: true },
+  { file: 'dice', altKey: 'a11y_screen_dice' },
   { file: 'undercover', gameId: 'undercover' },
   { file: 'truthordare', gameId: 'truth' },
   { file: 'buzzcards', gameId: 'buzzcards' },
@@ -1094,12 +1094,9 @@ const App = ({ initialLang } = {}) => {
         src: `${folder}${file}`,
         srcWebp: `${folder}${webp}`,
         featured: Boolean(entry.featured),
-        alt: entry.featured
-          ? currentText.a11y_screen_menu
-          : (currentText.a11y_screen_game || '{name}').replace(
-              '{name}',
-              gameName || entry.file,
-            ),
+        alt: entry.altKey
+          ? currentText[entry.altKey]
+          : currentText.a11y_screen_game.replace('{name}', gameName || entry.file),
       };
     });
   }, [baseUrl, currentText, isChinese, lang]);
@@ -1179,7 +1176,10 @@ const App = ({ initialLang } = {}) => {
               />
               <span className="hero-rule" aria-hidden="true" />
             </div>
-            <p className="hero-subtitle">{currentText.hero_subtitle}</p>
+            <h1 className="hero-subtitle">
+              <span className="visually-hidden">{currentText.hero_heading_brand}</span>
+              {currentText.hero_subtitle}
+            </h1>
             <StoreButton
               label={currentText.btn_download}
               lead={currentText.store_badge_lead}
@@ -1204,11 +1204,10 @@ const App = ({ initialLang } = {}) => {
               <p>{currentText.highlights_intro}</p>
             </header>
             <ul className="feature-list">
-              {currentText.highlights.map(([title, body, label]) => (
+              {currentText.highlights.map(([title, body]) => (
                 <li className="feature-row" key={title}>
                   <h3>{title}</h3>
                   <p>{body}</p>
-                  {label ? <span className="feature-row__label">{label}</span> : null}
                 </li>
               ))}
             </ul>
@@ -1260,11 +1259,7 @@ const App = ({ initialLang } = {}) => {
         <section id="download" ref={downloadRef} className={`download-section ${downloadInView ? 'is-in-view' : ''}`}>
           <div className="download-card">
             <h2>{currentText.cta_title}</h2>
-            <p className="download-card__lead">
-              {lang.startsWith('zh')
-                ? `${currentText.cta_lead}。${currentText.cta_badge}。`
-                : `${currentText.cta_lead}. ${currentText.cta_badge}.`}
-            </p>
+            <p className="download-card__lead">{currentText.cta_lead}</p>
             <div className="download-actions">
               <StoreButton
                 label={currentText.btn_download}
@@ -1277,7 +1272,7 @@ const App = ({ initialLang } = {}) => {
               <li>{currentText.free_download}</li>
               <li>{currentText.feat_ios}</li>
               <li>{currentText.feat_ads}</li>
-              <li>{currentText.feat_drunk}</li>
+              <li>{currentText.feat_no_account}</li>
             </ul>
           </div>
         </section>

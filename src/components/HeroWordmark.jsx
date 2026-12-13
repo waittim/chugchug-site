@@ -42,8 +42,9 @@ export default function HeroWordmark({ words, compact = false, label = 'ChugChug
     </span>
   );
 
+  // The page's h1 is the hero subtitle; this wordmark is a decorative button.
   return (
-    <h1
+    <div
       key={clinkCount}
       className={`hero-title hero-title--toast ${compact ? '' : 'hero-title--stack'} hero-title--interactive`}
       onClick={handleReplayClink}
@@ -59,6 +60,6 @@ export default function HeroWordmark({ words, compact = false, label = 'ChugChug
       title={label}
     >
       {wordmarkContent}
-    </h1>
+    </div>
   );
 }

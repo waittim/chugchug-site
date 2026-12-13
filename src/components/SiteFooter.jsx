@@ -35,10 +35,17 @@ const SiteFooter = ({
           className={lang === code ? 'is-active' : ''}
           aria-current={lang === code ? 'page' : undefined}
           lang={code === 'zh' ? 'zh-Hans' : code}
-          onClick={() => {
+          hrefLang={code === 'zh' ? 'zh-Hans' : code}
+          onClick={(event) => {
             try {
               localStorage.setItem('preferred_lang', code);
-            } catch (_) {}
+            } catch (_) {
+              // Storage blocked: ask the redirect script to keep English via the query.
+              if (code === 'en') {
+                event.preventDefault();
+                window.location.href = `${languageHref(code)}?lang=en`;
+              }
+            }
           }}
         >
           {label}

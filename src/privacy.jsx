@@ -64,6 +64,7 @@ const PrivacyPage = ({ initialLang } = {}) => {
                 <li>{current.s1l5}</li>
               </ul>
               <p>{current.s1c}</p>
+              <p>{current.s1d}</p>
             </article>
 
             <article id="permissions" className="privacy-card">
@@ -72,6 +73,7 @@ const PrivacyPage = ({ initialLang } = {}) => {
               <ul>
                 <li>{current.s2l1}</li>
                 <li>{current.s2l2}</li>
+                <li>{current.s2l3}</li>
               </ul>
               <p>{current.s2c}</p>
               <ul>

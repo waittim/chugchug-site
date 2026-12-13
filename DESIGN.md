@@ -1,6 +1,6 @@
 ---
 name: ChugChug
-description: Dark marketing site for an iOS party drinking-game app
+description: Dark marketing site for an offline party game app for iOS
 colors:
   canvas: "#0D0C10"
   canvas-deep: "#0a090d"

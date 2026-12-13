@@ -1,32 +1,31 @@
 # ChugChug
 
-> ChugChug（吨吨吨） is an iOS-only party drinking-game app. Rules and props are built in. It plays offline, has no ads, and does not require an account.
+> ChugChug (吨吨吨) brings 14 offline party games to iPhone and iPad, with TV casting and local multiplayer for selected games. Rules and props are built in. The app has no ads and requires no account.
 
 App Store: https://apps.apple.com/us/app/chugchug-party-game/id6758532049
 
-The app is iOS only. There is no Android version.
+Supported multiplayer games connect nearby devices over the local network without internet access.
 
 ## Pages
 
-- [English home](https://chugchug.app/): product overview, screenshots, and the 15 games.
+- [English home](https://chugchug.app/): product overview, screenshots, and the game catalog.
 - [简体中文](https://chugchug.app/zh/): 吨吨吨首页。
 - [繁體中文](https://chugchug.app/zh-Hant/): 繁體中文首頁。
-- [Privacy policy](https://chugchug.app/privacy.html): local play, no account, no personal data collection.
+- [Privacy policy](https://chugchug.app/privacy.html): local network use for nearby play and no developer data collection from the app.
 - [隐私政策](https://chugchug.app/zh/privacy.html)
 - [隱私政策](https://chugchug.app/zh-Hant/privacy.html)
 
 ## Games
 
-- Dice: Hold to roll for a number, an order, or a penalty
 - Undercover: Deception and deduction to hunt down the outsider
-- Playing Cards: Universal standard deck ready for any drinking rules
+- Playing Cards: A standard deck for your own card games
 - Chug Cards: Rapid-fire cards with instant social penalties
-- Six Ones: Fast roll-off: clear your dice or pass them on
+- Six-Out One-Pass: Fast roll-off: clear your dice or pass them on
 - Lucky: Press, roll, match poker dice, and turn the tables
 - Perudo: Roll, bid in turn, and decide when to call the bluff
 - Truth or Dare: Spicy confessions and daring feats to break the ice
 - Finger Picker: Multi-touch finger picker to select the next player
-- King's Game: The King commands, everyone else must obey
+- King's Game: The King picks numbers and gives a challenge
 - Heads Up: Timed acting and hilarious high-energy guessing
 - Most Likely To: Count down and point: most votes takes the penalty
 - Wavelength: Tune into the exact same mental frequency

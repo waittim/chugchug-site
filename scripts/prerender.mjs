@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,27 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
+
+// Source files whose changes count as a content change for each page's sitemap <lastmod>.
+const PAGE_SOURCES = {
+  home: ['index.html', 'src/AppGlass.jsx', 'src/content/home.js', 'src/content/games.jsx', 'src/seo.js', 'public/screenshot'],
+  privacy: ['privacy.html', 'src/privacy.jsx', 'src/content/privacy.js', 'src/seo.js'],
+};
+
+// Date of the last commit touching these paths. Needs full git history (the deploy
+// workflow checks out with fetch-depth: 0); falls back to the build date.
+function lastChanged(paths, fallback) {
+  try {
+    const date = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 function escapeAttr(value) {
   return String(value)
@@ -130,7 +152,11 @@ try {
     }
   }
 
-  const lastmod = new Date().toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0, 10);
+  const lastmod = {
+    home: lastChanged(PAGE_SOURCES.home, today),
+    privacy: lastChanged(PAGE_SOURCES.privacy, today),
+  };
   await writeFile(resolve(dist, 'sitemap.xml'), buildSitemap(lastmod));
   await writeFile(resolve(dist, 'llms.txt'), buildLlmsText(catalogs));
   console.log('Prerendered home and privacy pages for en, zh, and zh-Hant.');

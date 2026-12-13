@@ -106,13 +106,10 @@ export const getLocalizedPath = (page = '', lang = DEFAULT_LANG) => {
   return `${baseUrl}${prefix}${cleanPage}`;
 };
 
-export const getLanguageHref = (page = '', lang = DEFAULT_LANG) => {
-  const baseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
-  const prefix = LOCALE_PREFIX[lang] ?? '';
-  const cleanPage = page.startsWith('/') ? page.slice(1) : page;
-  const suffix = lang === 'en' ? '?lang=en' : '';
-  return `${baseUrl}${prefix}${cleanPage}${suffix}`;
-};
+// Plain localized URL, so crawlers see the canonical address. The switcher saves the
+// choice before navigating; that keeps the redirect script on / from bouncing
+// Chinese-language browsers back to /zh/.
+export const getLanguageHref = (page = '', lang = DEFAULT_LANG) => getLocalizedPath(page, lang);
 
 export const initDocumentLang = () => {
   if (typeof window === 'undefined' || typeof document === 'undefined') {

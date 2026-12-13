@@ -10,37 +10,37 @@ export const LOCALES = [
 
 export const HOME_META = {
   en: {
-    title: 'ChugChug - Party Drinking Game App',
-    description: 'ChugChug is an all-in-one party drinking game app with Truth or Dare, Dice, Kings, Roulette and more. iOS only.',
-    ogDescription: 'All-in-one party drinking game app with Truth or Dare, Dice, Kings, Roulette and more.',
+    title: 'ChugChug - Offline Party Games App for iPhone & iPad',
+    description: 'ChugChug brings 14 offline party games to iPhone and iPad, with local multiplayer for selected games and TV casting.',
+    ogDescription: '14 offline party games, local multiplayer for selected games, and TV casting.',
   },
   zh: {
-    title: '吨吨吨 - 派对游戏 App',
-    description: '吨吨吨（ChugChug）是一款 iOS 派对喝酒游戏 App。不带道具，也能玩到散场。15 款游戏，离线可玩，无广告。',
-    ogDescription: '不带道具，也能玩到散场。15 款派对游戏，离线可玩，仅 iOS。',
+    title: '吨吨吨 - 聚会派对游戏 App（iPhone / iPad）',
+    description: '吨吨吨（ChugChug）为 iPhone 和 iPad 提供 14 款离线聚会游戏，支持电视投屏，部分玩法支持附近联机。',
+    ogDescription: '14 款离线聚会游戏，支持电视投屏，部分玩法支持附近联机。',
   },
   'zh-Hant': {
-    title: 'ChugChug - 派對遊戲 App',
-    description: 'ChugChug（噸噸噸）是一款 iOS 派對喝酒遊戲 App。不帶道具，也能玩到散場。15 款遊戲，離線可玩，無廣告。',
-    ogDescription: '不帶道具，也能玩到散場。15 款派對遊戲，離線可玩，僅 iOS。',
+    title: 'ChugChug - 派對聚會遊戲 App（iPhone / iPad）',
+    description: 'ChugChug 為 iPhone 和 iPad 提供 14 款離線派對遊戲，支援電視投放，部分玩法支援附近連線。',
+    ogDescription: '14 款離線派對遊戲，支援電視投放，部分玩法支援附近連線。',
   },
 };
 
 export const PRIVACY_META = {
   en: {
     title: 'Privacy Policy - ChugChug',
-    description: 'Privacy policy for ChugChug, the party drinking game app. Local play, no account, no personal data collection.',
-    ogDescription: 'Privacy policy for the ChugChug party drinking game app.',
+    description: 'Privacy policy for ChugChug, an offline party game app. No account required. The developer does not collect data from the app.',
+    ogDescription: 'Privacy policy for ChugChug, an offline party game app.',
   },
   zh: {
     title: '隐私政策 - 吨吨吨',
-    description: '吨吨吨（ChugChug）隐私政策。本地喝酒游戏，无需账号、无需联网、不收集个人信息。',
-    ogDescription: '吨吨吨（ChugChug）隐私政策。',
+    description: '离线聚会游戏 App 吨吨吨（ChugChug）的隐私政策。无需账号，开发者不从 App 收集数据。',
+    ogDescription: '离线聚会游戏 App 吨吨吨（ChugChug）的隐私政策。',
   },
   'zh-Hant': {
     title: '隱私政策 - ChugChug',
-    description: 'ChugChug（噸噸噸）隱私政策。本地喝酒遊戲，無需帳號、無需聯網、不收集個人資訊。',
-    ogDescription: 'ChugChug（噸噸噸）隱私政策。',
+    description: '離線派對遊戲 App ChugChug 的隱私政策。無需帳號，開發者不會從 App 收集資料。',
+    ogDescription: '離線派對遊戲 App ChugChug 的隱私政策。',
   },
 };
 
@@ -89,6 +89,11 @@ export function buildJsonLd({ page, lang, games = [] }) {
         url,
         installUrl: APP_STORE_URL,
         downloadUrl: APP_STORE_URL,
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'USD',
+        },
         image: `${SITE_ORIGIN}/og-image.jpg`,
         description: meta.description,
         inLanguage: locale.htmlLang,
@@ -114,18 +119,18 @@ export function buildLlmsText(catalogs) {
   const lines = [
     '# ChugChug',
     '',
-    '> ChugChug（吨吨吨） is an iOS-only party drinking-game app. Rules and props are built in. It plays offline, has no ads, and does not require an account.',
+    `> ChugChug (吨吨吨) brings ${en.length} offline party games to iPhone and iPad, with TV casting and local multiplayer for selected games. Rules and props are built in. The app has no ads and requires no account.`,
     '',
     `App Store: ${APP_STORE_URL}`,
     '',
-    'The app is iOS only. There is no Android version.',
+    'Supported multiplayer games connect nearby devices over the local network without internet access.',
     '',
     '## Pages',
     '',
-    `- [English home](${pageUrl('', 'en')}): product overview, screenshots, and the 15 games.`,
+    `- [English home](${pageUrl('', 'en')}): product overview, screenshots, and the game catalog.`,
     `- [简体中文](${pageUrl('', 'zh')}): 吨吨吨首页。`,
     `- [繁體中文](${pageUrl('', 'zh-Hant')}): 繁體中文首頁。`,
-    `- [Privacy policy](${pageUrl('privacy.html', 'en')}): local play, no account, no personal data collection.`,
+    `- [Privacy policy](${pageUrl('privacy.html', 'en')}): local network use for nearby play and no developer data collection from the app.`,
     `- [隐私政策](${pageUrl('privacy.html', 'zh')})`,
     `- [隱私政策](${pageUrl('privacy.html', 'zh-Hant')})`,
     '',
@@ -137,8 +142,12 @@ export function buildLlmsText(catalogs) {
   return lines.join('\n');
 }
 
+// lastmod: { home: 'YYYY-MM-DD', privacy: 'YYYY-MM-DD' }, or one date for every page.
 export function buildSitemap(lastmod) {
   const pages = ['', 'privacy.html'];
+  const lastmodFor = (page) => (
+    typeof lastmod === 'string' ? lastmod : lastmod[page === 'privacy.html' ? 'privacy' : 'home']
+  );
   const urls = pages.flatMap((page) => LOCALES.map((locale) => ({ page, locale })));
   const body = urls.map(({ page, locale }) => {
     const loc = pageUrl(page, locale.code);
@@ -149,7 +158,7 @@ export function buildSitemap(lastmod) {
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
+      `    <lastmod>${lastmodFor(page)}</lastmod>`,
       alternates,
       xDefault,
       '  </url>',
