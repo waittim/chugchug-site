@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-page="guide">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var path = location.pathname;
+        // Page path without its locale prefix, e.g. "games/perudo/".
+        var page = path.replace(/^\/(?:zh-Hant|zh)(?:\/|$)/, '/').replace(/^\//, '');
+        function prefix(code) {
+          var value = String(code || '').toLowerCase();
+          if (value.indexOf('zh-hant') === 0 || value.indexOf('zh-tw') === 0 || value.indexOf('zh-hk') === 0 || value.indexOf('zh-mo') === 0) return '/zh-Hant/';
+          if (value.indexOf('zh') === 0) return '/zh/';
+          return '/';
+        }
+        var queryLang = new URLSearchParams(location.search).get('lang');
+        if (queryLang) {
+          try { localStorage.setItem('preferred_lang', queryLang); } catch (e) {}
+          var target = prefix(queryLang) + page;
+          if (path !== target) {
+            location.replace(target);
+            return;
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', target);
+          }
+          return;
+        }
+        if (/\/zh-Hant(\/|$)/.test(path)) {
+          try { localStorage.setItem('preferred_lang', 'zh-Hant'); } catch (e) {}
+          return;
+        }
+        if (/\/zh(\/|$)/.test(path)) {
+          try { localStorage.setItem('preferred_lang', 'zh'); } catch (e) {}
+          return;
+        }
+        var saved = null;
+        try { saved = localStorage.getItem('preferred_lang'); } catch (e) {}
+        if (saved) {
+          var savedDest = prefix(saved);
+          if (savedDest === '/') return;
+          location.replace(savedDest + page);
+          return;
+        }
+        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        var dest = prefix(nav);
+        if (dest === '/') return;
+        location.replace(dest + page);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0D0C10" />
+    <!-- iOS Safari Smart App Banner: one-tap Open/Get for ChugChug. -->
+    <meta name="apple-itunes-app" content="app-id=6758532049" />
+    <meta
+      name="description"
+      content="Learn Perudo (Liar's Dice) in two minutes: how bidding works, when to call a bluff, wild ones, popular variants and odds tips, plus how to play with no dice or cups in the ChugChug iPhone app."
+    />
+    <link rel="canonical" href="https://chugchug.app/games/perudo/" />
+    <link rel="alternate" hreflang="en" href="https://chugchug.app/games/perudo/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://chugchug.app/zh/games/perudo/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://chugchug.app/zh-Hant/games/perudo/" />
+    <link rel="alternate" hreflang="x-default" href="https://chugchug.app/games/perudo/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary" />
+
+    <meta property="og:title" content="Perudo Rules: How to Play Liar&#39;s Dice | ChugChug" />
+    <meta
+      property="og:description"
+      content="Perudo (Liar&#39;s Dice) rules, bidding tips, and how to play it with just your phones."
+    />
+    <meta property="og:image" content="https://chugchug.app/og-image.jpg?v=20261112" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://chugchug.app/games/perudo/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="ChugChug" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Perudo Rules: How to Play Liar&#39;s Dice | ChugChug" />
+    <meta
+      name="twitter:description"
+      content="Perudo (Liar&#39;s Dice) rules, bidding tips, and how to play it with just your phones."
+    />
+    <meta name="twitter:image" content="https://chugchug.app/og-image.jpg?v=20261112" />
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/nunito-800-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6H0BRJSW5S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6H0BRJSW5S');
+    </script>
+
+    <script type="application/ld+json" id="structured-data">{}</script>
+    <title>Perudo Rules: How to Play Liar&#39;s Dice | ChugChug</title>
+    <script type="module">
+      import { initDocumentLang } from '/src/i18n.js';
+      initDocumentLang();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/game.jsx"></script>
+  </body>
+</html>

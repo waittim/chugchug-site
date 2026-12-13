@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -10,8 +10,11 @@ import {
   buildJsonLd,
   buildLlmsText,
   buildSitemap,
+  guideMeta,
+  guideOgImage,
   pageUrl,
 } from '../src/seo.js';
+import { GUIDE_SLUGS, guidePage } from '../src/content/guides.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = resolve(root, 'dist');
@@ -21,6 +24,28 @@ const PAGE_SOURCES = {
   home: ['index.html', 'src/AppGlass.jsx', 'src/content/home.js', 'src/content/games.jsx', 'src/seo.js', 'public/screenshot'],
   privacy: ['privacy.html', 'src/privacy.jsx', 'src/content/privacy.js', 'src/seo.js'],
 };
+const guideSources = (slug) => [
+  'game.html',
+  'src/game.jsx',
+  'src/content/guides.js',
+  'src/styles/guide.css',
+  `public/screenshot/guides/${slug}`,
+  `public/og/guides/${slug}-en.jpg`,
+  `public/og/guides/${slug}-zh.jpg`,
+  `public/og/guides/${slug}-zh-Hant.jpg`,
+];
+
+// Site path of a page without its locale prefix: '', 'privacy.html' or 'games/<slug>/'.
+function pagePath(page, slug) {
+  if (page === 'privacy') return 'privacy.html';
+  if (page === 'guide') return guidePage(slug);
+  return '';
+}
+
+function pageMeta(page, lang, slug) {
+  if (page === 'guide') return guideMeta(slug, lang);
+  return (page === 'privacy' ? PRIVACY_META : HOME_META)[lang];
+}
 
 // Date of the last commit touching these paths. Needs full git history (the deploy
 // workflow checks out with fetch-depth: 0); falls back to the build date.
@@ -51,12 +76,25 @@ function replaceTag(html, pattern, value) {
   return html.replace(pattern, value);
 }
 
-function applyDocument(template, { page, lang, body, jsonLd }) {
-  const meta = (page === 'privacy' ? PRIVACY_META : HOME_META)[lang];
+// Rewrites the template's hreflang block for this page's URLs.
+function replaceAlternates(html, path) {
+  const links = [
+    ...LOCALES.map((item) => `<link rel="alternate" hreflang="${item.hreflang}" href="${pageUrl(path, item.code)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(path, 'en')}" />`,
+  ];
+  return replaceTag(
+    html,
+    /<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>(?:\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>)*/,
+    links.join('\n    '),
+  );
+}
+
+function applyDocument(template, { page, lang, slug, body, jsonLd }) {
+  const meta = pageMeta(page, lang, slug);
   const locale = LOCALES.find((item) => item.code === lang);
-  const url = pageUrl(page === 'privacy' ? 'privacy.html' : '', lang);
+  const url = pageUrl(pagePath(page, slug), lang);
   let html = template;
-  const pageAttr = page === 'privacy' ? 'data-page="privacy"' : 'data-page="home"';
+  const pageAttr = `data-page="${page}"`;
   html = replaceTag(
     html,
     /<html lang="[^"]*" data-lang="[^"]*"( data-page="[^"]*")?>/,
@@ -109,13 +147,20 @@ function applyDocument(template, { page, lang, body, jsonLd }) {
     /<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" id="structured-data">${json}</script>`,
   );
+  if (page === 'guide') {
+    html = replaceAlternates(html, pagePath(page, slug));
+    const image = guideOgImage(slug, lang);
+    html = replaceTag(html, /(<meta property="og:image" content=")[^"]*(")/, `$1${image}$2`);
+    html = replaceTag(html, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${image}$2`);
+  }
   html = replaceTag(html, /<div id="root"><\/div>/, `<div id="root">${body}</div>`);
   return html;
 }
 
-function outputPath(page, lang) {
+function outputPath(page, lang, slug) {
   const locale = LOCALES.find((item) => item.code === lang);
   const directory = resolve(dist, locale.prefix);
+  if (page === 'guide') return resolve(directory, 'games', slug, 'index.html');
   const filename = page === 'privacy' ? 'privacy.html' : 'index.html';
   return resolve(directory, filename);
 }
@@ -130,6 +175,7 @@ try {
   const { render, gameCatalog } = await vite.ssrLoadModule('/src/entry-server.jsx');
   const homeTemplate = await readFile(resolve(dist, 'index.html'), 'utf8');
   const privacyTemplate = await readFile(resolve(dist, 'privacy.html'), 'utf8');
+  const guideTemplate = await readFile(resolve(dist, 'game.html'), 'utf8');
   const catalogs = {};
 
   for (const locale of LOCALES) {
@@ -150,16 +196,33 @@ try {
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, html);
     }
+    for (const slug of GUIDE_SLUGS) {
+      const html = applyDocument(guideTemplate, {
+        page: 'guide',
+        lang: locale.code,
+        slug,
+        body: render('guide', locale.code, slug),
+        jsonLd: buildJsonLd({ page: 'guide', lang: locale.code, slug }),
+      });
+      const file = outputPath('guide', locale.code, slug);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, html);
+    }
   }
+  // The bare template is only an input; the guides live at /games/<slug>/.
+  await rm(resolve(dist, 'game.html'));
 
   const today = new Date().toISOString().slice(0, 10);
   const lastmod = {
     home: lastChanged(PAGE_SOURCES.home, today),
     privacy: lastChanged(PAGE_SOURCES.privacy, today),
   };
+  for (const slug of GUIDE_SLUGS) {
+    lastmod[guidePage(slug)] = lastChanged(guideSources(slug), today);
+  }
   await writeFile(resolve(dist, 'sitemap.xml'), buildSitemap(lastmod));
   await writeFile(resolve(dist, 'llms.txt'), buildLlmsText(catalogs));
-  console.log('Prerendered home and privacy pages for en, zh, and zh-Hant.');
+  console.log(`Prerendered home, privacy and ${GUIDE_SLUGS.length} guide page(s) for en, zh, and zh-Hant.`);
 } finally {
   await vite.close();
 }

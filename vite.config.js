@@ -28,6 +28,10 @@ function getBase() {
 function rewriteLocaleRequest(req) {
   const [pathname, query] = String(req.url || '').split('?');
   const suffix = query ? `?${query}` : '';
+  if (/^\/(?:(?:zh-Hant|zh)\/)?games\/[a-z0-9-]+\/?$/.test(pathname)) {
+    req.url = `/game.html${suffix}`;
+    return;
+  }
   if (/^\/(?:zh-Hant|zh)\/privacy\.html$/.test(pathname)) {
     req.url = `/privacy.html${suffix}`;
     return;
@@ -58,6 +62,8 @@ export default defineConfig(() => ({
       input: {
         main: resolve(__dirname, 'index.html'),
         privacy: resolve(__dirname, 'privacy.html'),
+        // Template for /games/<slug>/ guides; prerender writes the real pages and deletes it.
+        game: resolve(__dirname, 'game.html'),
       },
     },
   },

@@ -5,15 +5,16 @@ import { ChevronLeft, ChevronRight, Clock3 } from 'lucide-react';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import InAppGuideModal from './components/InAppGuideModal.jsx';
-import AppleLogo from './components/AppleLogo.jsx';
 import AmbientLights from './components/AmbientLights.jsx';
 import HeroWordmark from './components/HeroWordmark.jsx';
 import AppStoreQRCode from './components/AppStoreQRCode.jsx';
+import StoreButton from './components/StoreButton.jsx';
 import { usePressHandlers } from './hooks/usePressHandlers.js';
 import { useInView } from './hooks/useInView.js';
 import { SUPPORT_EMAIL } from './contact.js';
 import { GAMES } from './content/games.jsx';
 import { HOME_COPY } from './content/home.js';
+import { GUIDE_SLUGS, guidePage } from './content/guideSlugs.js';
 import { getInitialLang, getLanguageHref, getLocalizedPath } from './i18n.js';
 import { HOME_META } from './seo.js';
 import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inAppBrowser.js';
@@ -62,25 +63,6 @@ const SCREENSHOT_REEL = [
   { file: 'headsupcategory', gameId: 'charades' },
   { file: 'sixone', gameId: 'six' },
 ];
-
-const StoreButton = ({ label, lead, onClick, className = '' }) => {
-  const { isPressed, pressProps } = usePressHandlers();
-  return (
-    <a
-      href={APP_STORE_URL}
-      className={`store-button ${isPressed ? 'is-pressed' : ''} ${className}`.trim()}
-      aria-label={label}
-      onClick={onClick}
-      {...pressProps}
-    >
-      <AppleLogo size={24} />
-      <span>
-        <small>{lead}</small>
-        App Store
-      </span>
-    </a>
-  );
-};
 
 const ScreensControl = ({ direction, label, onNudge }) => {
   const { isPressed, pressProps } = usePressHandlers();
@@ -1254,6 +1236,16 @@ const App = ({ initialLang } = {}) => {
               );
             })}
           </div>
+
+          <p className="games-guides">
+            <span>{currentText.guides_label}</span>
+            {GUIDE_SLUGS.map((slug) => (
+              <a key={slug} href={getLocalizedPath(guidePage(slug), lang)}>
+                {GAMES.find((game) => game.id === slug)?.name[lang] ?? slug}
+                <span aria-hidden="true"> →</span>
+              </a>
+            ))}
+          </p>
         </section>
 
         <section id="download" ref={downloadRef} className={`download-section ${downloadInView ? 'is-in-view' : ''}`}>

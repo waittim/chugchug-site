@@ -1,4 +1,5 @@
 import { APP_STORE_URL } from './utils/inAppBrowser.js';
+import { GUIDES, GUIDE_SLUGS, GUIDE_UI, guideContent, guidePage } from './content/guides.js';
 
 export const SITE_ORIGIN = 'https://chugchug.app';
 
@@ -44,6 +45,15 @@ export const PRIVACY_META = {
   },
 };
 
+export function guideMeta(slug, lang) {
+  return guideContent(slug, lang).meta;
+}
+
+// Per-language share image made by scripts/guide-og.py.
+export function guideOgImage(slug, lang) {
+  return `${SITE_ORIGIN}/og/guides/${slug}-${localeByCode(lang).code}.jpg`;
+}
+
 export function localeByCode(code) {
   return LOCALES.find((item) => item.code === code) || LOCALES[0];
 }
@@ -55,7 +65,56 @@ export function pageUrl(page, code) {
   return path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
 }
 
-export function buildJsonLd({ page, lang, games = [] }) {
+function buildGuideJsonLd(slug, lang, website) {
+  const guide = GUIDES[slug];
+  const content = guideContent(slug, lang);
+  const ui = GUIDE_UI[lang] || GUIDE_UI.en;
+  const locale = localeByCode(lang);
+  const url = pageUrl(guidePage(slug), lang);
+  const brand = { '@type': 'Organization', name: 'ChugChug', url: `${SITE_ORIGIN}/` };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: content.h1,
+        name: content.meta.title,
+        description: content.meta.description,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: locale.htmlLang,
+        datePublished: guide.updated,
+        dateModified: guide.updated,
+        image: guideOgImage(slug, lang),
+        author: brand,
+        publisher: brand,
+        about: {
+          '@type': 'Game',
+          name: content.name,
+          alternateName: guide.alternateNames,
+        },
+        isPartOf: website,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ui.breadcrumb_home, item: pageUrl('', lang) },
+          { '@type': 'ListItem', position: 2, name: content.name, item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: content.faq.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
+      },
+    ],
+  };
+}
+
+export function buildJsonLd({ page, lang, games = [], slug }) {
   const meta = (page === 'privacy' ? PRIVACY_META : HOME_META)[lang] || HOME_META.en;
   const locale = localeByCode(lang);
   const url = pageUrl(page === 'privacy' ? 'privacy.html' : '', lang);
@@ -64,6 +123,8 @@ export function buildJsonLd({ page, lang, games = [] }) {
     name: 'ChugChug',
     url: `${SITE_ORIGIN}/`,
   };
+
+  if (page === 'guide') return buildGuideJsonLd(slug, lang, website);
 
   if (page === 'privacy') {
     return {
@@ -134,6 +195,13 @@ export function buildLlmsText(catalogs) {
     `- [隐私政策](${pageUrl('privacy.html', 'zh')})`,
     `- [隱私政策](${pageUrl('privacy.html', 'zh-Hant')})`,
     '',
+    '## Game rules guides',
+    '',
+    ...GUIDE_SLUGS.flatMap((slug) => LOCALES.map((locale) => {
+      const content = guideContent(slug, locale.code);
+      return `- [${content.h1}](${pageUrl(guidePage(slug), locale.code)}): ${content.meta.ogDescription}`;
+    })),
+    '',
     '## Games',
     '',
     ...en.map((game) => `- ${game.name}: ${game.tagline}`),
@@ -142,12 +210,14 @@ export function buildLlmsText(catalogs) {
   return lines.join('\n');
 }
 
-// lastmod: { home: 'YYYY-MM-DD', privacy: 'YYYY-MM-DD' }, or one date for every page.
+// lastmod: { home, privacy, 'games/<slug>/': 'YYYY-MM-DD' }, or one date for every page.
 export function buildSitemap(lastmod) {
-  const pages = ['', 'privacy.html'];
-  const lastmodFor = (page) => (
-    typeof lastmod === 'string' ? lastmod : lastmod[page === 'privacy.html' ? 'privacy' : 'home']
-  );
+  const pages = ['', 'privacy.html', ...GUIDE_SLUGS.map(guidePage)];
+  const lastmodFor = (page) => {
+    if (typeof lastmod === 'string') return lastmod;
+    if (lastmod[page]) return lastmod[page];
+    return lastmod[page === 'privacy.html' ? 'privacy' : 'home'];
+  };
   const urls = pages.flatMap((page) => LOCALES.map((locale) => ({ page, locale })));
   const body = urls.map(({ page, locale }) => {
     const loc = pageUrl(page, locale.code);

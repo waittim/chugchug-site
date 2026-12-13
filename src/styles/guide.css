@@ -1,0 +1,643 @@
+/* Game rule guides (/games/<slug>/). Builds on the privacy page shell and card styles. */
+
+/* Home: links from the game grid to the guides. */
+.games-guides {
+  margin: 28px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.games-guides a {
+  color: var(--gold);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.games-guides a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-page="guide"] {
+  scroll-snap-type: none !important;
+}
+
+.guide-main {
+  --guide-measure: 36em;
+  position: relative;
+  z-index: 2;
+  width: min(calc(100% - 40px), 920px);
+  margin: 0 auto;
+  padding: clamp(130px, 14vw, 170px) 0 110px;
+}
+
+/* Hero: copy and call to action on the left, the app on the right. */
+
+.guide-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  column-gap: clamp(40px, 6vw, 80px);
+  align-items: center;
+}
+
+.guide-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guide-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide-breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-breadcrumb span[aria-hidden] {
+  color: rgba(242, 207, 121, 0.45);
+}
+
+.guide-hero h1 {
+  margin: 18px 0 14px;
+  color: var(--paper);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+  /* Chinese titles wrap at punctuation, not mid-word. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.guide-updated {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.guide-lead {
+  margin: 0;
+  max-width: var(--guide-measure);
+  color: var(--muted-strong);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.7;
+}
+
+.guide-hero__cta {
+  margin-top: 28px;
+}
+
+.guide-hook {
+  margin: 0 0 16px;
+  color: var(--muted-strong);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.guide-hook strong {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.guide-hook a {
+  color: var(--gold);
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.guide-hook a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.guide-hero__actions p,
+.guide-cta__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.guide-hero__shot {
+  margin: 0;
+  position: relative;
+}
+
+.guide-hero__shot::before {
+  content: "";
+  position: absolute;
+  inset: 12% -18% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(238, 182, 77, 0.28), transparent);
+  filter: blur(10px);
+}
+
+.guide-hero__shot img,
+.guide-step__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13% / 6%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.guide-hero__shot img {
+  transform: rotate(2.5deg);
+}
+
+.guide-facts {
+  grid-column: 1 / -1;
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-facts > div {
+  padding: 16px 16px 16px 0;
+}
+
+.guide-facts > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.guide-facts dt {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-facts dd {
+  margin: 0;
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Contents: always open on desktop, a toggle on phones. */
+
+.guide-toc {
+  margin: 48px 0 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.guide-toc__label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.guide-toc__toggle {
+  display: none;
+}
+
+.guide-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+  color: rgba(242, 207, 121, 0.62);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.guide-toc li {
+  break-inside: avoid;
+}
+
+.guide-toc a {
+  color: var(--muted-strong);
+  text-decoration: none;
+}
+
+.guide-toc a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Body: text kept to a readable measure; the step gallery uses the full width. */
+
+.guide-body {
+  margin-top: 30px;
+}
+
+.guide-body h2,
+.guide-body h3,
+.guide-cta h2 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.guide-body .privacy-card > h2,
+.guide-body .privacy-card > p,
+.guide-body .privacy-card > ul,
+.guide-body .privacy-card > ol:not(.guide-steps),
+.guide-faq__item {
+  max-width: var(--guide-measure);
+}
+
+.guide-body .privacy-card p,
+.guide-body .privacy-card ul,
+.guide-body .privacy-card ol {
+  font-size: 16px;
+}
+
+.guide-body .privacy-card ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  color: rgba(244, 241, 235, 0.72);
+  line-height: 1.75;
+}
+
+.guide-body .privacy-card ol:last-child {
+  margin-bottom: 0;
+}
+
+.guide-body .privacy-card ol > li {
+  padding-left: 4px;
+}
+
+.guide-body .privacy-card ol > li + li,
+.guide-body .privacy-card ul > li + li {
+  margin-top: 6px;
+}
+
+.guide-body .privacy-card ol > li::marker {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.guide-example {
+  padding: 16px 18px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: rgba(242, 207, 121, 0.07);
+}
+
+/* In-app steps: a 3-column gallery on desktop, a swipe row on phones. */
+
+.guide-steps__hint {
+  display: none;
+}
+
+.guide-steps {
+  margin: 30px 0 0 !important;
+  padding: 0 !important;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 26px;
+}
+
+.guide-step {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.guide-step__copy {
+  margin-top: 16px;
+}
+
+.guide-step__num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  color: #1b160b;
+  background: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.guide-step h3 {
+  margin: 0 0 6px;
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.guide-body .guide-step p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.guide-note {
+  margin-top: 30px !important;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.guide-app__cta {
+  margin-top: 24px;
+}
+
+/* FAQ */
+
+.guide-faq__item + .guide-faq__item {
+  margin-top: 22px;
+}
+
+.guide-faq h3 {
+  margin: 0 0 6px;
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* Closing call to action */
+
+.guide-cta {
+  margin-top: 70px;
+  padding: clamp(32px, 5vw, 52px);
+  border: 1px solid rgba(242, 207, 121, 0.22);
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(238, 182, 77, 0.16), transparent 60%),
+    rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.guide-cta h2 {
+  margin: 0 auto 12px;
+  max-width: 24em;
+  color: var(--paper);
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.guide-cta > p:not(.guide-cta__note) {
+  margin: 0 auto 26px;
+  max-width: 44ch;
+  color: var(--muted-strong);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.guide-cta .store-button {
+  margin: 0 auto;
+}
+
+.guide-cta__note {
+  margin-top: 16px !important;
+}
+
+/* Phone-only sticky download bar (rendered only while it should show). */
+
+.guide-sticky {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .guide-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-hero__shot {
+    width: min(62%, 260px);
+    margin: 44px auto 0;
+  }
+
+  .guide-hero__shot img {
+    transform: none;
+  }
+
+  .guide-facts {
+    margin-top: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-facts > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .guide-facts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-toc {
+    margin-top: 36px;
+    padding: 0;
+  }
+
+  .guide-toc__label {
+    display: none;
+  }
+
+  .guide-toc__toggle {
+    width: 100%;
+    min-height: var(--touch-min, 44px);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted-strong);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .guide-toc__toggle svg {
+    transition: transform 160ms ease-out;
+  }
+
+  .guide-toc.is-open .guide-toc__toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .guide-toc ol {
+    display: none;
+    columns: 1;
+    padding: 0 18px 14px 38px;
+  }
+
+  .guide-toc.is-open ol {
+    display: block;
+  }
+
+  .guide-steps__hint {
+    display: block;
+    margin: 18px 0 0 !important;
+    color: var(--gold) !important;
+    font-size: 13px !important;
+    font-weight: 650;
+  }
+
+  .guide-steps {
+    margin: 14px -16px 0 !important;
+    padding: 0 16px 6px !important;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .guide-steps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .guide-step {
+    flex: 0 0 64%;
+    scroll-snap-align: start;
+  }
+
+  .guide-sticky {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    padding: 10px 10px 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(242, 207, 121, 0.22);
+    border-radius: 20px;
+    background: rgba(24, 22, 28, 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    animation: guide-sticky-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .guide-sticky img {
+    flex: none;
+    border-radius: 10px;
+  }
+
+  .guide-sticky__text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  .guide-sticky__text strong {
+    color: var(--paper);
+    font-size: 14px;
+  }
+
+  .guide-sticky__text span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .guide-sticky__get {
+    flex: none;
+    min-height: 36px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    color: #1b160b;
+    background: var(--gold);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .guide-sticky__close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+}
+
+@keyframes guide-sticky-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-sticky {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .guide-main {
+    width: min(calc(100% - 32px), 920px);
+    padding: 118px 0 80px;
+  }
+
+  .guide-body .privacy-card p,
+  .guide-body .privacy-card ul,
+  .guide-body .privacy-card ol {
+    font-size: 15px;
+  }
+
+  .guide-body .guide-step p {
+    font-size: 13.5px;
+  }
+}
