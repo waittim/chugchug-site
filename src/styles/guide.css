@@ -426,6 +426,44 @@ html[data-page="guide"] {
   line-height: 1.65;
 }
 
+/* Landscape games: the app turns its UI sideways, so their screens are wide. The hero
+   gets a wider column, and each step puts the screen beside its text. */
+
+.guide-main--landscape .guide-hero {
+  --guide-side: clamp(240px, 36vw, 380px);
+}
+
+/* The title runs across the picture's column, so long names stay on one line; the wide
+   picture drops to the bottom, beside the lead and the download button. */
+.guide-main--landscape .guide-title {
+  margin-right: calc(-1 * (var(--guide-side) + var(--guide-gap)));
+}
+
+.guide-main--landscape .guide-hero__shot {
+  align-self: end;
+}
+
+.guide-main--landscape .guide-hero__shot img,
+.guide-main--landscape .guide-step__shot img {
+  border-radius: 6% / 13%;
+}
+
+.guide-main--landscape .guide-steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+.guide-main--landscape .guide-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.guide-main--landscape .guide-step__copy {
+  margin-top: 0;
+}
+
 .guide-note {
   margin-top: 34px !important;
   padding: 22px 26px;
@@ -453,6 +491,46 @@ html[data-page="guide"] {
 
 .guide-faq__item p {
   margin: 0;
+}
+
+/* Links to the other games' guides. */
+
+.guide-more ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guide-more li,
+.guide-more li + li {
+  margin: 0;
+  padding: 0;
+}
+
+.guide-more li::before {
+  content: none;
+}
+
+.guide-more a {
+  min-height: var(--touch-min);
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* flex drops the space before the arrow */
+  border: 1px solid rgba(242, 207, 121, 0.28);
+  border-radius: var(--radius-control);
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 650;
+  transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+.guide-more a:hover {
+  border-color: rgba(242, 207, 121, 0.55);
+  background: rgba(242, 207, 121, 0.08);
 }
 
 /* Closing call to action: the home download block, under a rule. */
@@ -673,6 +751,19 @@ html[data-page="guide"] {
   .guide-step {
     flex: 0 0 64%;
     scroll-snap-align: start;
+  }
+
+  .guide-main--landscape .guide-title {
+    margin-right: 0;
+  }
+
+  .guide-main--landscape .guide-step {
+    display: block;
+    flex-basis: 86%;
+  }
+
+  .guide-main--landscape .guide-step__copy {
+    margin-top: 16px;
   }
 
   .guide-cta.download-card {

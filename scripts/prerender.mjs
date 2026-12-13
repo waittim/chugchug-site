@@ -27,7 +27,8 @@ const PAGE_SOURCES = {
 const guideSources = (slug) => [
   'game.html',
   'src/game.jsx',
-  'src/content/guides.js',
+  `src/content/guides/${slug}.js`,
+  'src/content/guideUi.js',
   'src/styles/guide.css',
   `public/screenshot/guides/${slug}`,
   `public/og/guides/${slug}-en.jpg`,

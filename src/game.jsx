@@ -8,7 +8,9 @@ import StoreButton from './components/StoreButton.jsx';
 import AppStoreQRCode from './components/AppStoreQRCode.jsx';
 import InAppGuideModal from './components/InAppGuideModal.jsx';
 import { SUPPORT_EMAIL } from './contact.js';
-import { GUIDES, GUIDE_UI, guideContent, guidePage } from './content/guides.js';
+import { GUIDE_SLUGS, guideGameId, guidePage } from './content/guideSlugs.js';
+import { GUIDE_UI } from './content/guideUi.js';
+import { GAMES } from './content/games.jsx';
 import { HOME_COPY } from './content/home.js';
 import { getInitialLang, getLanguageHref, getLocalizedPath } from './i18n.js';
 import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inAppBrowser.js';
@@ -23,7 +25,15 @@ const DESKTOP_MEDIA = '(min-width: 761px)';
 const slugFromPath = () => {
   if (typeof window === 'undefined') return null;
   const match = window.location.pathname.match(/\/games\/([a-z0-9-]+)\/?$/);
-  return match && GUIDES[match[1]] ? match[1] : null;
+  return match && GUIDE_SLUGS.includes(match[1]) ? match[1] : null;
+};
+
+// One chunk per guide, so a page downloads only its own game's text.
+const GUIDE_LOADERS = import.meta.glob('./content/guides/*.js');
+
+const gameName = (id, lang) => {
+  const game = GAMES.find((item) => item.id === id);
+  return game ? game.name[lang] ?? game.name.en : id;
 };
 
 const formatDate = (iso, lang) =>
@@ -79,15 +89,16 @@ const Section = ({ section, exampleLink }) => (
   </section>
 );
 
-const Shot = ({ base, shot, alt, hero = false }) => (
+// Screens are 480×1041; landscape games (the app turns its UI sideways) are 1041×480.
+const Shot = ({ base, shot, alt, hero = false, landscape = false }) => (
   <picture>
     <source media={hero ? DESKTOP_MEDIA : undefined} srcSet={`${base}${shot}.webp`} type="image/webp" />
     {hero && <source media={DESKTOP_MEDIA} srcSet={`${base}${shot}.jpg`} />}
     <img
       src={hero ? BLANK_IMAGE : `${base}${shot}.jpg`}
       alt={alt}
-      width="480"
-      height="1041"
+      width={landscape ? '1041' : '480'}
+      height={landscape ? '480' : '1041'}
       loading={hero ? 'eager' : 'lazy'}
       decoding="async"
       {...(hero ? { fetchpriority: 'high' } : {})}
@@ -137,17 +148,16 @@ function useReadingPosition(ids, tocRef) {
   return { activeId, tocGone };
 }
 
-const GuidePage = ({ initialLang, initialSlug } = {}) => {
+const GuidePage = ({ initialLang, slug, guide }) => {
   const [lang] = useState(() => initialLang || getInitialLang());
-  const [slug] = useState(() => initialSlug || slugFromPath() || Object.keys(GUIDES)[0]);
   const [showInAppGuide, setShowInAppGuide] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const tocRef = useRef(null);
 
-  const guide = GUIDES[slug];
   const ui = GUIDE_UI[lang] || GUIDE_UI.en;
   const home = HOME_COPY[lang] ?? HOME_COPY.en;
-  const content = guideContent(slug, lang);
+  const content = guide[lang] || guide.en;
+  const otherGuides = GUIDE_SLUGS.filter((item) => item !== slug);
   const brand = lang === 'zh' ? '吨吨吨 · ChugChug' : 'ChugChug';
   const appName = lang === 'zh' ? '吨吨吨' : 'ChugChug';
   const homePath = getLocalizedPath('', lang);
@@ -211,7 +221,7 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
         </a>
       </SiteHeader>
 
-      <main className="guide-main" id="guide-content">
+      <main className={`guide-main${guide.landscape ? ' guide-main--landscape' : ''}`} id="guide-content">
         <header className="guide-hero">
           <div className="guide-hero__text">
             <nav className="guide-breadcrumb" aria-label={ui.a11y_breadcrumb}>
@@ -252,7 +262,7 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
           </div>
 
           <figure className="guide-hero__shot">
-            <Shot base={shotBase} shot={heroStep.shot} alt={`${content.name}: ${heroStep.title}`} hero />
+            <Shot base={shotBase} shot={heroStep.shot} alt={`${content.name}: ${heroStep.title}`} hero landscape={guide.landscape} />
           </figure>
         </header>
 
@@ -316,7 +326,7 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
                 {steps.map((step, index) => (
                   <li className="guide-step" id={`step-${step.shot}`} key={step.shot}>
                     <div className="guide-step__shot">
-                      <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} />
+                      <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} landscape={guide.landscape} />
                     </div>
                     <div className="guide-step__copy">
                       <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
@@ -338,6 +348,22 @@ const GuidePage = ({ initialLang, initialSlug } = {}) => {
                 </div>
               ))}
             </section>
+
+            {otherGuides.length > 0 && (
+              <nav className="guide-section guide-more" aria-labelledby="guide-more-title">
+                <h2 id="guide-more-title">{ui.more_title}</h2>
+                <ul>
+                  {otherGuides.map((item) => (
+                    <li key={item}>
+                      <a href={getLocalizedPath(guidePage(item), lang)}>
+                        {gameName(guideGameId(item), lang)}
+                        <span aria-hidden="true"> →</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </div>
 
@@ -390,13 +416,17 @@ export default GuidePage;
 
 if (typeof document !== 'undefined') {
   const container = document.getElementById('root');
-  if (container) {
-    const tree = (
-      <React.StrictMode>
-        <GuidePage />
-      </React.StrictMode>
-    );
-    if (container.hasChildNodes()) hydrateRoot(container, tree);
-    else createRoot(container).render(tree);
+  const slug = slugFromPath();
+  const load = slug && GUIDE_LOADERS[`./content/guides/${slug}.js`];
+  if (container && load) {
+    load().then(({ default: guide }) => {
+      const tree = (
+        <React.StrictMode>
+          <GuidePage slug={slug} guide={guide} />
+        </React.StrictMode>
+      );
+      if (container.hasChildNodes()) hydrateRoot(container, tree);
+      else createRoot(container).render(tree);
+    });
   }
 }

@@ -14,7 +14,7 @@ import { useInView } from './hooks/useInView.js';
 import { SUPPORT_EMAIL } from './contact.js';
 import { GAMES } from './content/games.jsx';
 import { HOME_COPY } from './content/home.js';
-import { GUIDE_SLUGS, guidePage } from './content/guideSlugs.js';
+import { GUIDE_SLUG_BY_GAME, guidePage } from './content/guideSlugs.js';
 import { getInitialLang, getLanguageHref, getLocalizedPath } from './i18n.js';
 import { HOME_META } from './seo.js';
 import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inAppBrowser.js';
@@ -1234,13 +1234,14 @@ const App = ({ initialLang } = {}) => {
                   reduceMotion={reduceMotion}
                 />
               );
-              if (!GUIDE_SLUGS.includes(game.id)) return card;
+              const guideSlug = GUIDE_SLUG_BY_GAME[game.id];
+              if (!guideSlug) return card;
               // A link can't sit inside the card's <button>, so it is a sibling laid over the
               // card's rules side: shown once the card is turned over, hidden while dragging.
               return (
                 <div key={game.id} className={`game-card-slot${isFlipped ? ' is-flipped' : ''}`}>
                   {card}
-                  <a className="game-card__guide" href={getLocalizedPath(guidePage(game.id), lang)}>
+                  <a className="game-card__guide" href={getLocalizedPath(guidePage(guideSlug), lang)}>
                     <span className="visually-hidden">{name} </span>
                     {currentText.card_guide_link}
                     <span aria-hidden="true"> →</span>

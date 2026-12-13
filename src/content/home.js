@@ -125,7 +125,7 @@ export const HOME_COPY = {
     hero_title_2: 'Chug',
     hero_title_3: '',
     hero_heading_brand: 'ChugChug: ',
-    hero_subtitle: '14 offline party games, local multiplayer, and TV casting.',
+    hero_subtitle: '14 offline party games, local\u00a0multiplayer, and TV\u00a0casting.',
     highlights_eyebrow: 'Made for real parties',
     highlights_title: 'Less explaining. More playing.',
     highlights_intro: 'Fast start. No dead air.',
