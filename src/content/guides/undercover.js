@@ -56,7 +56,7 @@ export default {
             ul: [
               'Good pairs: Coffee and Tea, Guitar and Violin, Beach and Swimming pool, Lipstick and Lip balm, Taxi and Bus.',
               'Too far apart (Coffee and Elephant): the spy gives themself away in the first round.',
-              'Too close (Coke and Pepsi): nobody can tell the difference, and the vote is just a guess.',
+              'Too close (soda and pop): they are the same thing, so nobody can tell the difference and the vote is just a guess.',
               'Pick words everyone at the table knows. In-jokes that only half the group gets make for a lopsided game.',
             ],
           },
@@ -103,7 +103,7 @@ export default {
               '9 to 12 players: 3 spies.',
             ],
           },
-          { p: 'More spies make the game harder for the civilians, because one wrong vote can let the spies catch up. ChugChug picks the number for you.' },
+          { p: 'More spies make it harder for the civilians: every wrong vote brings the spies a step closer to winning. ChugChug sets the number for you.' },
         ],
       },
       {
@@ -209,7 +209,7 @@ export default {
             ul: [
               '好词：可乐和雪碧、馒头和包子、吉他和小提琴、口红和润唇膏、出租车和公交车。',
               '差太远（可乐和大象）：卧底第一轮就暴露了。',
-              '差太近（可口可乐和百事可乐）：谁也分不出来，投票全靠猜。',
+              '差太近（西红柿和番茄）：其实是同一样东西，谁也分不出来，投票全靠猜。',
               '选在场所有人都熟悉的词。只有一半人听得懂的梗，玩起来会一边倒。',
             ],
           },
@@ -247,7 +247,7 @@ export default {
       },
       {
         id: 'how-many-spies',
-        title: '卧底放几个？',
+        title: '几个卧底合适？',
         blocks: [
           {
             ul: [
@@ -256,7 +256,7 @@ export default {
               '9–12 人：3 个卧底。',
             ],
           },
-          { p: '卧底越多，平民越难：投错一次，卧底就可能追上来。吨吨吨会按人数自动安排卧底数量。' },
+          { p: '卧底越多，平民越难赢：每投错一个人，卧底就离获胜更近一步。吨吨吨会按人数自动定好卧底人数。' },
         ],
       },
       {
@@ -362,7 +362,7 @@ export default {
             ul: [
               '好詞：可樂和雪碧、饅頭和包子、吉他和小提琴、口紅和護唇膏、計程車和公車。',
               '差太遠（可樂和大象）：臥底第一輪就曝光了。',
-              '差太近（可口可樂和百事可樂）：誰也分不出來，投票全靠猜。',
+              '差太近（腳踏車和自行車）：其實是同一樣東西，誰也分不出來，投票全靠猜。',
               '選在場所有人都熟悉的詞。只有一半人聽得懂的梗，玩起來會一面倒。',
             ],
           },
@@ -400,7 +400,7 @@ export default {
       },
       {
         id: 'how-many-spies',
-        title: '臥底放幾個？',
+        title: '幾個臥底剛好？',
         blocks: [
           {
             ul: [
@@ -409,7 +409,7 @@ export default {
               '9–12 人：3 個臥底。',
             ],
           },
-          { p: '臥底越多，平民越難：投錯一次，臥底就可能追上來。ChugChug 會依人數自動安排臥底數量。' },
+          { p: '臥底越多，平民越難贏：每投錯一個人，臥底就離獲勝更近一步。ChugChug 會依人數自動決定臥底人數。' },
         ],
       },
       {

@@ -20,7 +20,7 @@ export default {
       "Perudo, also known as Liar's Dice or Dudo, is a bluffing dice game. Everyone rolls five dice in secret, then players take turns bidding on how many of one face are on the whole table. Bid boldly, and know when to call.",
     hook: 'No dice or cups? One phone each is all you need.',
     facts: [
-      ['Players', '2–6 (in the app)'],
+      ['Players', '2–6'],
       ['You need', '5 dice and a cup each, or one phone each'],
       ['Round', '1–5 minutes'],
       ['Also called', "Liar's Dice, Dudo, Bluff"],
@@ -133,7 +133,7 @@ export default {
         { shot: 'ready', title: 'Take turns bidding', body: 'When everyone has rolled, the app says "Take turns bidding". Call your bids out loud around the table.' },
         { shot: 'revealed', title: 'Tap Reveal to call a bluff', body: 'Anyone who doubts the last bid taps Reveal and confirms. Every phone shows all hands at once, marked with who called. Count, settle the round, and the host taps Restart for the next one.' },
       ],
-      note: 'Agree before you start whether 1s are wild. ChugChug handles rolling, hiding and revealing; the counting is up to your table. You can also cast the room to a TV: it shows question marks until someone reveals.',
+      note: 'Agree before you start whether 1s are wild. ChugChug handles rolling, hiding and revealing; the counting is up to your table. You can also cast the room to a TV: it shows question marks until someone reveals. Rather skip the room? Everyone can open Dice instead and pick 5 dice, then hold the button or shake the phone to roll. Check your own dice and keep the screen hidden; when someone calls a bluff, everyone turns their phone around to count.',
     },
     faq: [
       ['Is Perudo the same as Liar\'s Dice?', 'Yes. Perudo is the South American name for the game known in English as Liar\'s Dice; it is also called Dudo. In China it is called 大话骰, and in Taiwan 吹牛.'],
@@ -161,7 +161,7 @@ export default {
       '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数一共有几颗。敢吹，也要敢开。',
     hook: '没带骰盅？每人一部手机就能开局。',
     facts: [
-      ['人数', '2–6 人（App 联机）'],
+      ['人数', '2–6 人'],
       ['道具', '每人 5 颗骰子和一个骰盅，或每人一部手机'],
       ['一局', '约 1–5 分钟'],
       ['别名', '吹牛、吹牛骰子、Liar’s Dice、Perudo'],
@@ -273,7 +273,7 @@ export default {
         { shot: 'ready', title: '轮流报点', body: '所有人都摇好后，屏幕会提示“请依次报点”。大家围着桌子轮流口头报点。' },
         { shot: 'revealed', title: '不信就点“开骰”', body: '谁不信上一个人，就点“开骰”并确认。所有人的骰子会同时亮在每个人的手机上，还会标出是谁开的。数完分出输赢，房主点“重新开始”进入下一局。' },
       ],
-      note: '1 点算不算万能，开局前大家约定好。吨吨吨负责摇骰、藏骰和亮骰，数数和判输赢由你们自己来。房间画面还可以投到电视上，开骰前电视只显示问号，不会泄露点数。',
+      note: '1 点算不算万能，开局前大家约定好。吨吨吨负责摇骰、藏骰和亮骰，数数和判输赢由你们自己来。房间画面还可以投到电视上，开骰前电视只显示问号，不会泄露点数。不想建房间也行：每人打开“骰子”，数量选 5，按住按钮或摇动手机摇骰，自己看一眼就把屏幕盖好；有人开的时候，大家把手机亮出来一起数。',
     },
     faq: [
       ['大话骰和吹牛骰子是一回事吗？', '是同一类游戏。大陆多叫大话骰，台湾常叫吹牛或吹牛骰子，英文叫 Liar’s Dice，南美的版本叫 Perudo。'],
@@ -301,7 +301,7 @@ export default {
       '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數一共有幾顆。敢吹，也要敢開。',
     hook: '沒帶骰盅？每人一支手機就能開局。',
     facts: [
-      ['人數', '2–6 人（App 連線）'],
+      ['人數', '2–6 人'],
       ['道具', '每人 5 顆骰子和一個骰盅，或每人一支手機'],
       ['一局', '約 1–5 分鐘'],
       ['別名', '吹牛、大話骰、Liar’s Dice、Perudo'],
@@ -413,7 +413,7 @@ export default {
         { shot: 'ready', title: '輪流喊點', body: '所有人都搖好後，螢幕會提示「請依次報點」。大家圍著桌子輪流口頭喊點。' },
         { shot: 'revealed', title: '不信就點「開骰」', body: '誰不信上一個人，就點「開骰」並確認。所有人的骰子會同時亮在每個人的手機上，還會標出是誰開的。數完分出輸贏，房主點「重新開始」進入下一局。' },
       ],
-      note: '1 點算不算萬用，開局前大家約定好。ChugChug 負責搖骰、藏骰和亮骰，數數和判輸贏由你們自己來。房間畫面還可以投放到電視上，開骰前電視只顯示問號，不會洩露點數。',
+      note: '1 點算不算萬用，開局前大家約定好。ChugChug 負責搖骰、藏骰和亮骰，數數和判輸贏由你們自己來。房間畫面還可以投放到電視上，開骰前電視只顯示問號，不會洩露點數。不想建房間也行：每人打開「骰子」，數量選 5，按住按鈕或搖動手機搖骰，自己看一眼就把螢幕蓋好；有人開的時候，大家把手機亮出來一起數。',
     },
     faq: [
       ['吹牛骰子和大話骰是一樣的嗎？', '是同一類遊戲。台灣常叫吹牛或吹牛骰子，大陸多叫大話骰，英文叫 Liar’s Dice，南美的版本叫 Perudo。'],
