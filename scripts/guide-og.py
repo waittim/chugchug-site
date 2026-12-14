@@ -127,6 +127,81 @@ GUIDES = {
             'hook': '沒帶撲克牌？手機直接發號。',
         },
     },
+    'most-likely-to': {
+        'shots': ('question', 'point'),
+        'landscape': True,
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Most Likely To',
+            'title': ' Rules',
+            'sub': 'How to play the pointing game',
+            'hook': 'Three, two, one, point. Over 950 prompts on your phone.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '公开处刑',
+            'title': '规则',
+            'sub': '读题、倒数、一起指',
+            'hook': '3、2、1，指！手机里有 780 多道题。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '公開處刑',
+            'title': '規則',
+            'sub': '讀題、倒數、一起指',
+            'hook': '3、2、1，指！手機裡有 780 多道題。',
+        },
+    },
+    'charades': {
+        'shots': ('word', 'correct'),
+        'landscape': True,
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Heads Up',
+            'title': ' Rules',
+            'sub': 'Charades with the phone on your forehead',
+            'hook': 'Phone on your forehead. Over 5,600 words on your phone.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '猜词游戏',
+            'title': '规则',
+            'sub': '手机举到额头，队友来比划',
+            'hook': '手机举到额头上。手机里有 5000 多个词。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '猜詞遊戲',
+            'title': '規則',
+            'sub': '手機舉到額頭，隊友來比劃',
+            'hook': '手機舉到額頭上。手機裡有 5500 多個詞。',
+        },
+    },
+    '36-questions': {
+        'shots': ('question', 'finish'),
+        'landscape': True,
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': '36 Questions',
+            'title': ' Guide',
+            'sub': 'How to do them together',
+            'hook': 'Put your phones down, except this one. All 36 questions, in order.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '36问',
+            'title': '怎么玩',
+            'sub': '心理学家亚瑟·阿伦的 36 个问题',
+            'hook': '放下别的手机，只留这一部。36 个问题，按顺序来。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '36問',
+            'title': '怎麼玩',
+            'sub': '心理學家亞瑟·阿倫的 36 個問題',
+            'hook': '放下別的手機，只留這一支。36 個問題，按順序來。',
+        },
+    },
 }
 
 

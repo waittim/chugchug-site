@@ -333,10 +333,13 @@ const GuidePage = ({ initialLang, slug, guide }) => {
                     </p>
                     {/* Focusable so keyboard users can scroll the swipe row on phones. */}
                     <ol className="guide-steps" tabIndex={0} aria-label={group.title || ui.steps_label}>
-                      {group.steps.map((step, index) => (
-                        <li className="guide-step" id={`step-${step.shot}`} key={step.shot}>
+                      {group.steps.map((step, index) => {
+                        // A sideways game can still show some upright screens (its menus).
+                        const upright = guide.landscape && guide.portraitShots?.includes(step.shot);
+                        return (
+                        <li className={`guide-step${upright ? ' guide-step--portrait' : ''}`} id={`step-${step.shot}`} key={step.shot}>
                           <div className="guide-step__shot">
-                            <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} landscape={guide.landscape} />
+                            <Shot base={shotBase} shot={step.shot} alt={`${content.name}: ${step.title}`} landscape={guide.landscape && !upright} />
                           </div>
                           <div className="guide-step__copy">
                             <span className="guide-step__num" aria-hidden="true">{index + 1}</span>
@@ -344,7 +347,8 @@ const GuidePage = ({ initialLang, slug, guide }) => {
                             <p>{step.body}</p>
                           </div>
                         </li>
-                      ))}
+                        );
+                      })}
                     </ol>
                   </div>
                 );

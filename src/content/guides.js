@@ -2,8 +2,9 @@
 // Plain data, so the prerender script can import it in Node. Each guide lives in
 // guides/<slug>.js; the browser loads only the one it shows (see game.jsx).
 //
-// A guide: { updated, gameId, alternateNames, shotDir, heroShot, landscape?, en, zh, 'zh-Hant' }.
+// A guide: { updated, gameId, alternateNames, shotDir, heroShot, landscape?, portraitShots?, en, zh, 'zh-Hant' }.
 // `landscape` marks games whose app UI runs sideways; their screenshots are 1041×480.
+// `portraitShots` lists the steps of such a game that show an upright screen (480×1041).
 // Per language: name, meta, h1, lead, hook, facts, sections, app, faq, cta.
 // Section blocks: { p }, { ol: [] }, { ul: [] }, { example, shot? } (shot links to that app step).
 // App: { id, title, intro, steps, note } or, for a game with two ways to play,
@@ -17,6 +18,9 @@ import undercover from './guides/undercover.js';
 import perudo from './guides/perudo.js';
 import truthOrDare from './guides/truth-or-dare.js';
 import kingsGame from './guides/kings-game.js';
+import mostLikelyTo from './guides/most-likely-to.js';
+import charades from './guides/charades.js';
+import thirtySixQuestions from './guides/36-questions.js';
 
 export { GUIDE_SLUGS, GUIDE_UI, guidePage };
 
@@ -25,6 +29,9 @@ export const GUIDES = {
   perudo,
   'truth-or-dare': truthOrDare,
   'kings-game': kingsGame,
+  'most-likely-to': mostLikelyTo,
+  charades,
+  '36-questions': thirtySixQuestions,
 };
 
 // The home page links guides from guideSlugs.js without loading their text: keep both lists equal.

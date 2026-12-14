@@ -6,6 +6,9 @@ export const GUIDE_SLUG_BY_GAME = {
   perudo: 'perudo',
   truth: 'truth-or-dare',
   king: 'kings-game',
+  execution: 'most-likely-to',
+  charades: 'charades',
+  aron36: '36-questions',
 };
 
 export const GUIDE_SLUGS = Object.values(GUIDE_SLUG_BY_GAME);

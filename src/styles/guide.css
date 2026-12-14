@@ -489,6 +489,17 @@ html[data-page="guide"] {
   margin-top: 0;
 }
 
+/* Menus of a sideways game stay upright: the phone keeps its shape, centred in the
+   picture's column at about the height of two wide screens. */
+.guide-main--landscape .guide-step--portrait .guide-step__shot img {
+  width: auto;
+  height: 420px;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 13% / 6%;
+  object-fit: contain;
+}
+
 .guide-note {
   margin-top: 34px !important;
   padding: 22px 26px;
@@ -789,6 +800,10 @@ html[data-page="guide"] {
 
   .guide-main--landscape .guide-step__copy {
     margin-top: 16px;
+  }
+
+  .guide-main--landscape .guide-step--portrait .guide-step__shot img {
+    height: 300px;
   }
 
   .guide-cta.download-card {
