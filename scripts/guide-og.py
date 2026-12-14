@@ -202,6 +202,103 @@ GUIDES = {
             'hook': '放下別的手機，只留這一支。36 個問題，按順序來。',
         },
     },
+    'six-out-one-pass': {
+        'shots': ('sixes', 'ones'),
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Six-Out One-Pass',
+            'title': ' Rules',
+            'sub': 'The Red vs Blue dice race',
+            'hook': 'No dice? One phone between two players.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '六一',
+            'title': '规则',
+            'sub': '掷到 6 移除，掷到 1 送给对方',
+            'hook': '没带骰子？两个人一部手机就能玩。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '六一',
+            'title': '規則',
+            'sub': '擲到 6 移除，擲到 1 送給對方',
+            'hook': '沒帶骰子？兩個人一支手機就能玩。',
+        },
+    },
+    'dice-poker': {
+        'shots': ('compare', 'save'),
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Lucky',
+            'title': ' Rules',
+            'sub': 'The dice poker duel',
+            'hook': 'Lost the roll? Lock your best dice and save it.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': 'Lucky',
+            'title': ' 规则',
+            'sub': '两人骰子扑克对决',
+            'hook': '摇输了？锁好骰子，重摇救场。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Lucky',
+            'title': ' 規則',
+            'sub': '兩人骰子撲克對決',
+            'hook': '搖輸了？鎖好骰子，重搖救場。',
+        },
+    },
+    'wavelength': {
+        'shots': ('view', 'result'),
+        'landscape': True,
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Wavelength',
+            'title': ' Rules',
+            'sub': 'Give one clue, find the target',
+            'hook': 'No board needed: one phone is the dial.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '心电感应',
+            'title': '规则',
+            'sub': '一个例子，看你们有多默契',
+            'hook': '不用买桌游，一部手机就是拨盘。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '心電感應',
+            'title': '規則',
+            'sub': '一個例子，看你們有多默契',
+            'hook': '不用買桌遊，一支手機就是轉盤。',
+        },
+    },
+    'card-drinking-games': {
+        'shots': ('card', 'history'),
+        'en': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Card Drinking Games',
+            'title': '',
+            'sub': 'Kings Cup, Xiaojie Pai, Higher or Lower',
+            'hook': 'No deck? Your phone is one.',
+        },
+        'zh': {
+            'brand': '吨吨吨 · CHUGCHUG',
+            'accent': '扑克喝酒游戏',
+            'title': '',
+            'sub': '小姐牌、大姐牌、猜大小',
+            'hook': '没带扑克？手机就是一副牌。',
+        },
+        'zh-Hant': {
+            'brand': 'CHUGCHUG',
+            'accent': '撲克喝酒遊戲',
+            'title': '',
+            'sub': '小姐牌、大姐牌、猜大小',
+            'hook': '沒帶撲克牌？手機就是一副牌。',
+        },
+    },
 }
 
 

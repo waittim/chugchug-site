@@ -21,6 +21,10 @@ import kingsGame from './guides/kings-game.js';
 import mostLikelyTo from './guides/most-likely-to.js';
 import charades from './guides/charades.js';
 import thirtySixQuestions from './guides/36-questions.js';
+import sixOutOnePass from './guides/six-out-one-pass.js';
+import dicePoker from './guides/dice-poker.js';
+import wavelength from './guides/wavelength.js';
+import cardDrinkingGames from './guides/card-drinking-games.js';
 
 export { GUIDE_SLUGS, GUIDE_UI, guidePage };
 
@@ -32,6 +36,10 @@ export const GUIDES = {
   'most-likely-to': mostLikelyTo,
   charades,
   '36-questions': thirtySixQuestions,
+  'six-out-one-pass': sixOutOnePass,
+  'dice-poker': dicePoker,
+  wavelength,
+  'card-drinking-games': cardDrinkingGames,
 };
 
 // The home page links guides from guideSlugs.js without loading their text: keep both lists equal.

@@ -9,6 +9,10 @@ export const GUIDE_SLUG_BY_GAME = {
   execution: 'most-likely-to',
   charades: 'charades',
   aron36: '36-questions',
+  six: 'six-out-one-pass',
+  lucky: 'dice-poker',
+  wavelength: 'wavelength',
+  poker: 'card-drinking-games',
 };
 
 export const GUIDE_SLUGS = Object.values(GUIDE_SLUG_BY_GAME);
