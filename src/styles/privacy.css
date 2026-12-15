@@ -74,6 +74,14 @@ html[data-page="privacy"] {
   line-height: 1.02;
 }
 
+/* Two columns: プライバシー, the longer half of the Japanese title, has to fit the
+   narrow one. */
+@media (min-width: 901px) {
+  .privacy-header h1:lang(ja) {
+    font-size: clamp(40px, 4.4vw, 56px);
+  }
+}
+
 .privacy-effective {
   margin: 0 0 18px;
   color: var(--gold);

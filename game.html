@@ -6,11 +6,12 @@
       (function () {
         var path = location.pathname;
         // Page path without its locale prefix, e.g. "games/perudo/".
-        var page = path.replace(/^\/(?:zh-Hant|zh)(?:\/|$)/, '/').replace(/^\//, '');
+        var page = path.replace(/^\/(?:zh-Hant|zh|ja)(?:\/|$)/, '/').replace(/^\//, '');
         function prefix(code) {
           var value = String(code || '').toLowerCase();
           if (value.indexOf('zh-hant') === 0 || value.indexOf('zh-tw') === 0 || value.indexOf('zh-hk') === 0 || value.indexOf('zh-mo') === 0) return '/zh-Hant/';
           if (value.indexOf('zh') === 0) return '/zh/';
+          if (value.indexOf('ja') === 0) return '/ja/';
           return '/';
         }
         var queryLang = new URLSearchParams(location.search).get('lang');
@@ -32,6 +33,10 @@
         }
         if (/\/zh(\/|$)/.test(path)) {
           try { localStorage.setItem('preferred_lang', 'zh'); } catch (e) {}
+          return;
+        }
+        if (/\/ja(\/|$)/.test(path)) {
+          try { localStorage.setItem('preferred_lang', 'ja'); } catch (e) {}
           return;
         }
         var saved = null;
@@ -60,6 +65,7 @@
     <link rel="alternate" hreflang="en" href="https://chugchug.app/games/perudo/" />
     <link rel="alternate" hreflang="zh-Hans" href="https://chugchug.app/zh/games/perudo/" />
     <link rel="alternate" hreflang="zh-Hant" href="https://chugchug.app/zh-Hant/games/perudo/" />
+    <link rel="alternate" hreflang="ja" href="https://chugchug.app/ja/games/perudo/" />
     <link rel="alternate" hreflang="x-default" href="https://chugchug.app/games/perudo/" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary" />
 
@@ -77,6 +83,7 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Perudo Rules: How to Play Liar&#39;s Dice | ChugChug" />

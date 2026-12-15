@@ -7,6 +7,7 @@ export const LOCALES = [
   { code: 'en', htmlLang: 'en', prefix: '', hreflang: 'en', ogLocale: 'en_US' },
   { code: 'zh', htmlLang: 'zh-Hans', prefix: 'zh/', hreflang: 'zh-Hans', ogLocale: 'zh_CN' },
   { code: 'zh-Hant', htmlLang: 'zh-Hant', prefix: 'zh-Hant/', hreflang: 'zh-Hant', ogLocale: 'zh_TW' },
+  { code: 'ja', htmlLang: 'ja', prefix: 'ja/', hreflang: 'ja', ogLocale: 'ja_JP' },
 ];
 
 export const HOME_META = {
@@ -24,6 +25,11 @@ export const HOME_META = {
     title: 'ChugChug - 派對聚會遊戲 App（iPhone / iPad）',
     description: 'ChugChug 為 iPhone 和 iPad 提供 14 款離線派對遊戲，支援電視投放，部分玩法支援附近連線。',
     ogDescription: '14 款離線派對遊戲，支援電視投放，部分玩法支援附近連線。',
+  },
+  ja: {
+    title: 'ChugChug - オフラインで遊べるパーティーゲームアプリ（iPhone・iPad）',
+    description: 'ChugChugは、iPhoneとiPadで遊べる14種類のオフラインパーティーゲームアプリ。テレビに映して遊べて、一部のゲームは近くの友だちとマルチプレイもできます。',
+    ogDescription: '14種類のオフラインパーティーゲーム。テレビに映せて、一部のゲームは近くのマルチプレイに対応。',
   },
 };
 
@@ -43,7 +49,40 @@ export const PRIVACY_META = {
     description: '離線派對遊戲 App ChugChug 的隱私政策。無需帳號，開發者不會從 App 收集資料。',
     ogDescription: '離線派對遊戲 App ChugChug 的隱私政策。',
   },
+  ja: {
+    title: 'プライバシーポリシー - ChugChug',
+    description: 'オフラインパーティーゲームアプリChugChugのプライバシーポリシー。アカウントは不要で、開発者がアプリからデータを収集することはありません。',
+    ogDescription: 'オフラインパーティーゲームアプリChugChugのプライバシーポリシー。',
+  },
 };
+
+const GUIDE_COUNT = GUIDE_SLUGS.length;
+
+// The /games/ index of every rules guide.
+export const GUIDE_INDEX_META = {
+  en: {
+    title: `Party Game Rules: How to Play ${GUIDE_COUNT} Games | ChugChug`,
+    description: `Rules for ${GUIDE_COUNT} party games, from Undercover and Perudo to Truth or Dare and Kings Cup: how to play, tips, FAQs, and how to play each one with just a phone in ChugChug.`,
+    ogDescription: `Rules for ${GUIDE_COUNT} party games, with tips, FAQs and how to play each one on your phone.`,
+  },
+  zh: {
+    title: `聚会游戏规则大全：${GUIDE_COUNT} 款游戏怎么玩 | 吨吨吨`,
+    description: `谁是卧底、大话骰、真心话大冒险、小姐牌等 ${GUIDE_COUNT} 款聚会游戏的完整规则：怎么玩、技巧和常见问题，以及用吨吨吨一部手机就能开局的方法。`,
+    ogDescription: `${GUIDE_COUNT} 款聚会游戏的完整规则、技巧和常见问题，一部手机就能开局。`,
+  },
+  'zh-Hant': {
+    title: `派對遊戲規則大全：${GUIDE_COUNT} 款遊戲怎麼玩 | ChugChug`,
+    description: `誰是臥底、吹牛骰子、真心話大冒險、小姐牌等 ${GUIDE_COUNT} 款派對遊戲的完整規則：怎麼玩、技巧和常見問題，以及用 ChugChug 一部手機就能開局的方法。`,
+    ogDescription: `${GUIDE_COUNT} 款派對遊戲的完整規則、技巧和常見問題，一部手機就能開局。`,
+  },
+  ja: {
+    title: `パーティーゲームのルール一覧：${GUIDE_COUNT}種類の遊び方 | ChugChug`,
+    description: `ワードウルフ、ライアーズダイス、王様ゲーム、キングスカップなど、${GUIDE_COUNT}種類のパーティーゲームのルールを解説。遊び方とコツ、よくある質問、スマホ1台で遊べるChugChugでの始め方まで。`,
+    ogDescription: `${GUIDE_COUNT}種類のパーティーゲームのルール、コツとよくある質問。スマホ1台で始められます。`,
+  },
+};
+
+export const GUIDE_INDEX_PAGE = 'games/';
 
 export function guideMeta(slug, lang) {
   return guideContent(slug, lang).meta;
@@ -99,7 +138,8 @@ function buildGuideJsonLd(slug, lang, website) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: ui.breadcrumb_home, item: pageUrl('', lang) },
-          { '@type': 'ListItem', position: 2, name: content.name, item: url },
+          { '@type': 'ListItem', position: 2, name: ui.kicker, item: pageUrl(GUIDE_INDEX_PAGE, lang) },
+          { '@type': 'ListItem', position: 3, name: content.name, item: url },
         ],
       },
       {
@@ -109,6 +149,41 @@ function buildGuideJsonLd(slug, lang, website) {
           name: question,
           acceptedAnswer: { '@type': 'Answer', text: answer },
         })),
+      },
+    ],
+  };
+}
+
+function buildGuideIndexJsonLd(lang, website) {
+  const meta = GUIDE_INDEX_META[lang] || GUIDE_INDEX_META.en;
+  const ui = GUIDE_UI[lang] || GUIDE_UI.en;
+  const url = pageUrl(GUIDE_INDEX_PAGE, lang);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        name: meta.title,
+        description: meta.description,
+        url,
+        inLanguage: localeByCode(lang).htmlLang,
+        isPartOf: website,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: GUIDE_SLUGS.map((slug, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: guideContent(slug, lang).name,
+            url: pageUrl(guidePage(slug), lang),
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ui.breadcrumb_home, item: pageUrl('', lang) },
+          { '@type': 'ListItem', position: 2, name: ui.kicker, item: url },
+        ],
       },
     ],
   };
@@ -125,6 +200,7 @@ export function buildJsonLd({ page, lang, games = [], slug }) {
   };
 
   if (page === 'guide') return buildGuideJsonLd(slug, lang, website);
+  if (page === 'guides') return buildGuideIndexJsonLd(lang, website);
 
   if (page === 'privacy') {
     return {
@@ -163,7 +239,7 @@ export function buildJsonLd({ page, lang, games = [], slug }) {
       },
       {
         '@type': 'ItemList',
-        name: lang === 'zh' ? '游戏' : lang === 'zh-Hant' ? '遊戲' : 'Games',
+        name: { zh: '游戏', 'zh-Hant': '遊戲', ja: 'ゲーム' }[lang] || 'Games',
         itemListElement: games.map((game, index) => ({
           '@type': 'ListItem',
           position: index + 1,
@@ -191,12 +267,17 @@ export function buildLlmsText(catalogs) {
     `- [English home](${pageUrl('', 'en')}): product overview, screenshots, and the game catalog.`,
     `- [简体中文](${pageUrl('', 'zh')}): 吨吨吨首页。`,
     `- [繁體中文](${pageUrl('', 'zh-Hant')}): 繁體中文首頁。`,
+    `- [日本語](${pageUrl('', 'ja')}): 日本語のホームページ。`,
     `- [Privacy policy](${pageUrl('privacy.html', 'en')}): local network use for nearby play and no developer data collection from the app.`,
     `- [隐私政策](${pageUrl('privacy.html', 'zh')})`,
     `- [隱私政策](${pageUrl('privacy.html', 'zh-Hant')})`,
+    `- [プライバシーポリシー](${pageUrl('privacy.html', 'ja')})`,
     '',
     '## Game rules guides',
     '',
+    ...LOCALES.map((locale) => (
+      `- [${(GUIDE_UI[locale.code] || GUIDE_UI.en).index_title}](${pageUrl(GUIDE_INDEX_PAGE, locale.code)}): ${GUIDE_INDEX_META[locale.code].ogDescription}`
+    )),
     ...GUIDE_SLUGS.flatMap((slug) => LOCALES.map((locale) => {
       const content = guideContent(slug, locale.code);
       return `- [${content.h1}](${pageUrl(guidePage(slug), locale.code)}): ${content.meta.ogDescription}`;
@@ -210,9 +291,9 @@ export function buildLlmsText(catalogs) {
   return lines.join('\n');
 }
 
-// lastmod: { home, privacy, 'games/<slug>/': 'YYYY-MM-DD' }, or one date for every page.
+// lastmod: { home, privacy, 'games/', 'games/<slug>/': 'YYYY-MM-DD' }, or one date for every page.
 export function buildSitemap(lastmod) {
-  const pages = ['', 'privacy.html', ...GUIDE_SLUGS.map(guidePage)];
+  const pages = ['', 'privacy.html', GUIDE_INDEX_PAGE, ...GUIDE_SLUGS.map(guidePage)];
   const lastmodFor = (page) => {
     if (typeof lastmod === 'string') return lastmod;
     if (lastmod[page]) return lastmod[page];

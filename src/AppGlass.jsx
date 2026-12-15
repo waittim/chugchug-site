@@ -1059,7 +1059,7 @@ const App = ({ initialLang } = {}) => {
   }, [lang]);
 
   const screenshots = useMemo(() => {
-    const folder = `${baseUrl}screenshot/${isChinese ? 'zh' : 'en'}/`;
+    const folder = `${baseUrl}screenshot/${isChinese ? 'zh' : lang === 'ja' ? 'ja' : 'en'}/`;
     const gameById = Object.fromEntries(GAMES.map((game) => [game.id, game]));
 
     return SCREENSHOT_REEL.map((entry) => {
@@ -1216,7 +1216,7 @@ const App = ({ initialLang } = {}) => {
               const baseLabel = (currentText.a11y_game_card || '{name}, duration {duration}')
                 .replace('{name}', name)
                 .replace('{duration}', String(duration));
-              const joiner = lang === 'en' ? ', ' : '，';
+              const joiner = { en: ', ', ja: '、' }[lang] ?? '，';
               const cardLabel = hintText ? `${baseLabel}${joiner}${hintText}` : baseLabel;
               const card = (
                 <GameCard
@@ -1283,6 +1283,10 @@ const App = ({ initialLang } = {}) => {
         languageLabel={currentText.a11y_language}
         languageHref={(code) => getLanguageHref('', code)}
         links={[
+          {
+            href: getLocalizedPath('games/', lang),
+            label: currentText.footer_rules,
+          },
           {
             href: getLocalizedPath('privacy.html', lang),
             label: currentText.footer_privacy,

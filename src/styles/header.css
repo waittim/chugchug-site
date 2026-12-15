@@ -102,10 +102,10 @@
 
 .unified-footer__brand {
   display: flex;
+  flex-grow: 1;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px 14px;
-  margin-right: auto;
 }
 
 .unified-footer__brand .brand-mark {
@@ -113,11 +113,13 @@
   font-size: 16px;
 }
 
+/* Links wrap among themselves when a narrow row can't hold them and the language menu. */
 .unified-footer__links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  flex-shrink: 0;
-  gap: 8px;
+  min-width: 0;
+  gap: 0 8px;
   font-size: 13px;
   font-weight: 600;
 }
@@ -145,40 +147,130 @@
   font-size: 12px;
 }
 
-.language-switcher {
-  display: inline-flex;
-  align-items: center;
+/* Footer language menu: a <details> disclosure that opens upward from the footer.
+   The brand grows to fill its row, so this auto margin only acts when the menu wraps
+   onto a row of its own: it stays at the right edge, where its right-anchored list fits. */
+.language-nav {
   flex-shrink: 0;
-  padding: 2px;
-  gap: 1px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  margin-left: auto;
 }
 
-.language-switcher a {
-  min-width: var(--touch-min);
+.language-menu {
+  position: relative;
+}
+
+.language-menu__button {
   min-height: var(--touch-min);
-  padding: 0 10px;
+  padding: 0 12px 0 11px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 7px;
+  list-style: none;
   border-radius: 999px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--muted-strong);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: color 100ms ease-out, background 100ms ease-out, transform 100ms ease-out;
 }
 
-.language-switcher a:active {
+.language-menu__button::-webkit-details-marker {
+  display: none;
+}
+
+.language-menu__button:hover,
+.language-menu[open] .language-menu__button {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.language-menu__button:active {
   transform: scale(0.97);
 }
 
-.language-switcher a.is-active {
-  color: var(--cta-ink);
-  background: var(--gold);
+.language-menu__button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.language-menu__globe {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.language-menu__chevron {
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 160ms ease-out;
+}
+
+.language-menu[open] .language-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.language-menu__list {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  bottom: calc(100% + 8px);
+  min-width: 184px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: var(--radius-card);
+  corner-shape: var(--corner-card);
+  border: 1px solid var(--glass-stroke);
+  background: rgba(28, 26, 32, 0.9);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+  transform-origin: 90% 100%;
+}
+
+.language-menu[open] .language-menu__list {
+  animation: language-menu-in 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes language-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+.language-menu__list a {
+  min-height: var(--touch-min);
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: var(--radius-control);
+  color: var(--muted-strong);
+  font-size: 15px;
+  font-weight: 600;
+  transition: color 100ms ease-out, background 100ms ease-out;
+}
+
+.language-menu__list a:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.language-menu__list a:focus-visible {
+  outline-offset: -2px;
+}
+
+.language-menu__list a.is-active {
+  color: var(--gold);
 }
 
 @media (max-width: 680px) {
@@ -205,20 +297,11 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    margin-right: 0;
   }
 
+  /* Pulled left by a link's padding, so every wrapped row lines up with the brand. */
   .unified-footer__links {
-    gap: 4px;
-  }
-
-  .unified-footer__links a:first-child {
     margin-left: -6px;
-  }
-}
-
-@media (pointer: coarse) {
-  .language-switcher a {
-    padding: 0 12px;
+    gap: 0 4px;
   }
 }

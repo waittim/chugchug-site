@@ -17,7 +17,7 @@ import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inApp
 import './nunito-font.css';
 import './index.css';
 
-const DATE_LOCALE = { en: 'en-US', zh: 'zh-CN', 'zh-Hant': 'zh-TW' };
+const DATE_LOCALE = { en: 'en-US', zh: 'zh-CN', 'zh-Hant': 'zh-TW', ja: 'ja-JP' };
 // Phones skip the hero picture (the same screen is in the steps), so it never downloads there.
 const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const DESKTOP_MEDIA = '(min-width: 761px)';
@@ -230,7 +230,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
             <nav className="guide-breadcrumb" aria-label={ui.a11y_breadcrumb}>
               <a href={homePath}>{ui.breadcrumb_home}</a>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">{ui.kicker}</span>
+              <a href={getLocalizedPath('games/', lang)}>{ui.kicker}</a>
             </nav>
             <h1 className="guide-title">
               <span className="guide-title__main">
@@ -408,6 +408,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
         languageHref={(code) => getLanguageHref(guidePage(slug), code)}
         links={[
           { href: homePath, label: ui.back },
+          { href: getLocalizedPath('games/', lang), label: ui.footer_rules },
           { href: getLocalizedPath('privacy.html', lang), label: ui.footer_privacy },
           { href: `mailto:${SUPPORT_EMAIL}`, label: ui.footer_contact },
         ]}
@@ -431,19 +432,23 @@ const GuidePage = ({ initialLang, slug, guide }) => {
 
 export default GuidePage;
 
+const isIndexPath = () =>
+  typeof window !== 'undefined' && /\/games\/?$/.test(window.location.pathname);
+
+const mount = (container, tree) => {
+  const strict = <React.StrictMode>{tree}</React.StrictMode>;
+  if (container.hasChildNodes()) hydrateRoot(container, strict);
+  else createRoot(container).render(strict);
+};
+
+// The same template serves the /games/ index; it loads its own chunk.
 if (typeof document !== 'undefined') {
   const container = document.getElementById('root');
   const slug = slugFromPath();
   const load = slug && GUIDE_LOADERS[`./content/guides/${slug}.js`];
   if (container && load) {
-    load().then(({ default: guide }) => {
-      const tree = (
-        <React.StrictMode>
-          <GuidePage slug={slug} guide={guide} />
-        </React.StrictMode>
-      );
-      if (container.hasChildNodes()) hydrateRoot(container, tree);
-      else createRoot(container).render(tree);
-    });
+    load().then(({ default: guide }) => mount(container, <GuidePage slug={slug} guide={guide} />));
+  } else if (container && isIndexPath()) {
+    import('./guideIndex.jsx').then(({ default: GuideIndexPage }) => mount(container, <GuideIndexPage />));
   }
 }

@@ -11,6 +11,10 @@ import { PRIVACY_META } from './seo.js';
 import './nunito-font.css';
 import './index.css';
 
+// A zero-width space in copy marks where a title may wrap (Japanese has no spaces).
+const withWordBreaks = (text) =>
+  text.split('\u200b').flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
+
 const PrivacyPage = ({ initialLang } = {}) => {
   const [lang] = useState(() => initialLang || getInitialLang());
 
@@ -47,7 +51,7 @@ const PrivacyPage = ({ initialLang } = {}) => {
         <div className="privacy-layout">
           <header className="privacy-header">
             <p className="section-kicker">{current.kicker}</p>
-            <h1>{current.title}</h1>
+            <h1>{withWordBreaks(current.title)}</h1>
             <p className="privacy-effective">{current.effective_date}</p>
             <p>{current.subtitle}</p>
           </header>
@@ -133,6 +137,7 @@ const PrivacyPage = ({ initialLang } = {}) => {
         languageHref={(code) => getLanguageHref('privacy.html', code)}
         links={[
           { href: homePath, label: current.back },
+          { href: getLocalizedPath('games/', lang), label: current.footer_rules },
           { href: `mailto:${SUPPORT_EMAIL}`, label: current.footer_contact },
         ]}
       />

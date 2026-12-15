@@ -1,11 +1,13 @@
-// Long-form game guides served at /games/<slug>/ (and /zh/…, /zh-Hant/…).
+// Long-form game guides served at /games/<slug>/ (and /zh/…, /zh-Hant/…, /ja/…).
 // Plain data, so the prerender script can import it in Node. Each guide lives in
 // guides/<slug>.js; the browser loads only the one it shows (see game.jsx).
 //
-// A guide: { updated, gameId, alternateNames, shotDir, heroShot, landscape?, portraitShots?, en, zh, 'zh-Hant' }.
+// A guide: { updated, gameId, alternateNames, shotDir, heroShot, landscape?, portraitShots?, en, zh, 'zh-Hant', ja }.
 // `landscape` marks games whose app UI runs sideways; their screenshots are 1041×480.
 // `portraitShots` lists the steps of such a game that show an upright screen (480×1041).
-// Per language: name, meta, h1, lead, hook, facts, sections, app, faq, cta.
+// Per language: name, summary, meta, h1, lead, hook, facts, sections, app, faq, cta.
+// summary is the one line the /games/ index shows; facts run players, what you need,
+// length, then one more (the index shows the first and the third).
 // Section blocks: { p }, { ol: [] }, { ul: [] }, { example, shot? } (shot links to that app step).
 // App: { id, title, intro, steps, note } or, for a game with two ways to play,
 // { id, title, intro, groups: [{ title, intro?, steps }], note }.

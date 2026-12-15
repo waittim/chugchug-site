@@ -1,6 +1,7 @@
 """Share images (1200x630) for the game rule guides, one per language.
 
-Usage (macOS, needs Pillow and the system SF Rounded / Avenir Next / Hiragino Sans GB fonts):
+Usage (macOS, needs Pillow and the system SF Rounded / Avenir Next / Hiragino Sans GB /
+Hiragino Sans fonts):
     python3 scripts/guide-og.py            # every guide
     python3 scripts/guide-og.py undercover # only the guides named
 
@@ -28,6 +29,8 @@ GOLD = (242, 207, 121)
 ROUNDED = '/System/Library/Fonts/SFNSRounded.ttf'
 LATIN = '/System/Library/Fonts/Avenir Next.ttc'
 CJK = '/System/Library/Fonts/Hiragino Sans GB.ttc'
+# Hiragino Sans (Japanese), by weight: W8 for titles, W6 bold, W4 medium.
+JA = '/System/Library/Fonts/ヒラギノ角ゴシック W{}.ttc'
 
 GUIDES = {
     'perudo': {
@@ -53,6 +56,13 @@ GUIDES = {
             'sub': '怎麼玩、怎麼喊、怎麼開',
             'hook': '沒帶骰盅？每人一支手機就能開局。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'ライアーズダイス',
+            'title': '',
+            'sub': 'ルールと遊び方・宣言のコツ',
+            'hook': 'サイコロもカップもない？ 1人1台のスマホがあれば遊べます。',
+        },
     },
     'undercover': {
         'shots': ('word', 'result'),
@@ -76,6 +86,13 @@ GUIDES = {
             'title': '規則',
             'sub': '怎麼玩、怎麼描述、怎麼投票',
             'hook': '不用寫紙條，也不用有人當法官，手機直接發詞。',
+        },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'ワードウルフ',
+            'title': '',
+            'sub': 'ルールと遊び方・投票のコツ',
+            'hook': 'お題カードも進行役もいらない。お題はスマホが配ります。',
         },
     },
     'truth-or-dare': {
@@ -102,6 +119,13 @@ GUIDES = {
             'sub': '怎麼玩、怎麼定尺度',
             'hook': '想不出題？手機裡有 2000 多道真心話和大冒險。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': '真実か挑戦か',
+            'title': '',
+            'sub': 'ルールと遊び方・遊ぶ前の約束',
+            'hook': 'お題が思いつかない？ スマホに日本語のお題が300問。',
+        },
     },
     'kings-game': {
         'shots': ('command', 'reveal'),
@@ -125,6 +149,13 @@ GUIDES = {
             'title': '規則',
             'sub': '怎麼玩、國王怎麼下命令',
             'hook': '沒帶撲克牌？手機直接發號。',
+        },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': '王様ゲーム',
+            'title': '',
+            'sub': 'ルールと遊び方・命令の例',
+            'hook': '割り箸もトランプもない？ スマホが番号を配ります。',
         },
     },
     'most-likely-to': {
@@ -151,6 +182,13 @@ GUIDES = {
             'sub': '讀題、倒數、一起指',
             'hook': '3、2、1，指！手機裡有 780 多道題。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'いちばん○○な人',
+            'title': '',
+            'sub': 'ルール：読んで、数えて、指差す',
+            'hook': '3、2、1、指差し。スマホに日本語のお題が180問。',
+        },
     },
     'charades': {
         'shots': ('word', 'correct'),
@@ -175,6 +213,13 @@ GUIDES = {
             'title': '規則',
             'sub': '手機舉到額頭，隊友來比劃',
             'hook': '手機舉到額頭上。手機裡有 5500 多個詞。',
+        },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'お題当て',
+            'title': '',
+            'sub': 'ルールと遊び方・ヒントの出し方',
+            'hook': 'スマホをおでこに。日本語のお題が660問。',
         },
     },
     '36-questions': {
@@ -201,6 +246,13 @@ GUIDES = {
             'sub': '心理學家亞瑟·阿倫的 36 個問題',
             'hook': '放下別的手機，只留這一支。36 個問題，按順序來。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': '36の質問',
+            'title': '',
+            'sub': '心理学者アーサー・アロンの質問',
+            'hook': 'スマホは置いて、この1台だけ。36問すべてを順番に。',
+        },
     },
     'six-out-one-pass': {
         'shots': ('sixes', 'ones'),
@@ -225,6 +277,13 @@ GUIDES = {
             'sub': '擲到 6 移除，擲到 1 送給對方',
             'hook': '沒帶骰子？兩個人一支手機就能玩。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': '6抜き・1渡し',
+            'title': '',
+            'sub': 'ルール：6は抜く、1は渡す',
+            'hook': 'サイコロがない？ 2人でスマホ1台あれば遊べます。',
+        },
     },
     'dice-poker': {
         'shots': ('compare', 'save'),
@@ -248,6 +307,13 @@ GUIDES = {
             'title': ' 規則',
             'sub': '兩人骰子撲克對決',
             'hook': '搖輸了？鎖好骰子，重搖救場。',
+        },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'Lucky',
+            'title': '',
+            'sub': 'ルール：ダイスポーカー対決',
+            'hook': '負けた？ いい出目を固定して、振り直しで逆転。',
         },
     },
     'wavelength': {
@@ -274,6 +340,13 @@ GUIDES = {
             'sub': '一個例子，看你們有多默契',
             'hook': '不用買桌遊，一支手機就是轉盤。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': '以心伝心',
+            'title': '',
+            'sub': 'ルール：ヒントで目標を当てる',
+            'hook': 'ボードは不要。スマホ1台がダイヤルになります。',
+        },
     },
     'card-drinking-games': {
         'shots': ('card', 'history'),
@@ -298,6 +371,13 @@ GUIDES = {
             'sub': '小姐牌、大姐牌、猜大小',
             'hook': '沒帶撲克牌？手機就是一副牌。',
         },
+        'ja': {
+            'brand': 'CHUGCHUG',
+            'accent': 'トランプの飲みゲーム',
+            'title': '',
+            'sub': 'キングスカップ、小姐牌、ハイ&ロー',
+            'hook': 'トランプがない？ スマホがトランプになります。',
+        },
     },
 }
 
@@ -309,6 +389,8 @@ def font(lang, role, size):
             face.set_variation_by_name('Heavy')
             return face
         return ImageFont.truetype(LATIN, size, index={'bold': 0, 'medium': 5}[role])
+    if lang == 'ja':
+        return ImageFont.truetype(JA.format({'title': 8, 'bold': 6, 'medium': 4}[role]), size)
     return ImageFont.truetype(CJK, size, index=2 if role in ('title', 'bold') else 0)
 
 
@@ -360,7 +442,7 @@ def wrap(draw, text, face, max_width):
     for mark in ('? ', '？'):
         if mark in text:
             head, tail = text.split(mark, 1)
-            return [head + mark.strip(), tail]
+            return [head + mark.strip(), tail.strip()]
     breaks = [i + 1 for i, ch in enumerate(text) if ch in ' ，。？、'] or [len(text) // 2]
     best = min(breaks, key=lambda i: abs(draw.textlength(text[:i], font=face) - draw.textlength(text[i:], font=face)))
     return [text[:best].strip(), text[best:].strip()]
@@ -419,6 +501,6 @@ def render(slug, lang, copy, shots, landscape=False):
 if __name__ == '__main__':
     for slug in sys.argv[1:] or GUIDES:
         guide = GUIDES[slug]
-        for lang in ('en', 'zh', 'zh-Hant'):
+        for lang in ('en', 'zh', 'zh-Hant', 'ja'):
             out = render(slug, lang, guide[lang], guide['shots'], guide.get('landscape', False))
             print(out.relative_to(ROOT))

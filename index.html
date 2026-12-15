@@ -11,6 +11,7 @@
           var value = String(code || '').toLowerCase();
           if (value.indexOf('zh-hant') === 0 || value.indexOf('zh-tw') === 0 || value.indexOf('zh-hk') === 0 || value.indexOf('zh-mo') === 0) return '/zh-Hant/';
           if (value.indexOf('zh') === 0) return '/zh/';
+          if (value.indexOf('ja') === 0) return '/ja/';
           return '/';
         }
         function here() {
@@ -36,6 +37,10 @@
         }
         if (/\/zh(\/|$)/.test(path)) {
           try { localStorage.setItem('preferred_lang', 'zh'); } catch (e) {}
+          return;
+        }
+        if (/\/ja(\/|$)/.test(path)) {
+          try { localStorage.setItem('preferred_lang', 'ja'); } catch (e) {}
           return;
         }
         var saved = null;
@@ -64,6 +69,7 @@
     <link rel="alternate" hreflang="en" href="https://chugchug.app/" />
     <link rel="alternate" hreflang="zh-Hans" href="https://chugchug.app/zh/" />
     <link rel="alternate" hreflang="zh-Hant" href="https://chugchug.app/zh-Hant/" />
+    <link rel="alternate" hreflang="ja" href="https://chugchug.app/ja/" />
     <link rel="alternate" hreflang="x-default" href="https://chugchug.app/" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary" />
 
@@ -81,6 +87,7 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
     <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="ja_JP" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ChugChug - Offline Party Games App for iPhone &amp; iPad" />

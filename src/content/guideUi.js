@@ -1,4 +1,5 @@
-// Interface text shared by every rules guide page (labels, buttons, headings).
+// Interface text shared by every rules guide page and the /games/ index (labels,
+// buttons, headings).
 
 export const GUIDE_UI = {
   en: {
@@ -25,6 +26,10 @@ export const GUIDE_UI = {
     a11y_language: 'Language',
     breadcrumb_home: 'ChugChug',
     a11y_breadcrumb: 'Breadcrumb',
+    footer_rules: 'Game rules',
+    index_title: 'Party game rules',
+    index_sub: 'How to play {n} games, with tips and FAQs',
+    index_lead: 'Each guide covers how to play, tips and FAQs, and how to start the game in ChugChug. No dice, cards or prompt decks? One phone is enough.',
   },
   zh: {
     kicker: '游戏规则',
@@ -50,6 +55,10 @@ export const GUIDE_UI = {
     a11y_language: '语言',
     breadcrumb_home: '吨吨吨',
     a11y_breadcrumb: '页面路径',
+    footer_rules: '游戏规则',
+    index_title: '聚会游戏规则',
+    index_sub: '{n} 款游戏怎么玩，技巧和常见问题都在这里',
+    index_lead: '每一页都讲清楚怎么玩，附上技巧、常见问题，以及在吨吨吨里怎么开局。没有骰子、扑克或题卡也没关系，一部手机就够。',
   },
   'zh-Hant': {
     kicker: '遊戲規則',
@@ -75,5 +84,38 @@ export const GUIDE_UI = {
     a11y_language: '語言',
     breadcrumb_home: 'ChugChug',
     a11y_breadcrumb: '頁面路徑',
+    footer_rules: '遊戲規則',
+    index_title: '派對遊戲規則',
+    index_sub: '{n} 款遊戲怎麼玩，技巧和常見問題都在這裡',
+    index_lead: '每一頁都講清楚怎麼玩，附上技巧、常見問題，以及在 ChugChug 裡怎麼開局。沒有骰子、撲克牌或題卡也沒關係，一部手機就夠。',
+  },
+  ja: {
+    kicker: 'ゲームのルール',
+    back: 'ホーム',
+    updated: '更新日',
+    facts_label: '概要',
+    contents: 'このページの内容',
+    step: 'ステップ',
+    faq_title: 'よくある質問',
+    more_title: 'ほかのゲームのルール',
+    see_how: '遊び方を見る',
+    swipe_hint: 'スワイプして全{n}ステップを見る →',
+    example_shot: 'このラウンドをアプリで見る',
+    steps_label: 'ChugChugアプリでの手順',
+    store_lead: 'ダウンロード',
+    store_label: 'App StoreでChugChugをダウンロード',
+    free_note: 'iPhone・iPadで無料 · 広告なし · アカウント不要',
+    footer_privacy: 'プライバシーポリシー',
+    footer_contact: 'お問い合わせ',
+    a11y_skip: 'メインコンテンツへ移動',
+    a11y_nav: 'メインナビゲーション',
+    a11y_footer: 'フッター',
+    a11y_language: '言語',
+    breadcrumb_home: 'ChugChug',
+    a11y_breadcrumb: 'パンくずリスト',
+    footer_rules: 'ゲームのルール',
+    index_title: 'パーティーゲームのルール',
+    index_sub: '{n}種類の遊び方、コツとよくある質問',
+    index_lead: 'どのページにも、遊び方とコツ、よくある質問、ChugChugでの始め方をまとめました。サイコロやトランプがなくても、スマホ1台で遊べます。',
   },
 };

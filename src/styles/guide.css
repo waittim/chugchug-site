@@ -1,4 +1,4 @@
-/* Game rule guides (/games/<slug>/).
+/* Game rule guides (/games/<slug>/) and their index (/games/).
    The page frame (shell, nav, back pill) is shared with the privacy page; every
    section style here is the guide's own, so privacy rules never leak in. */
 
@@ -582,6 +582,122 @@ html[data-page="guide"] {
   overflow-wrap: anywhere;
 }
 
+/* Rules index (/games/): one text row per guide, name on the left like a menu. */
+
+.guide-index__hero {
+  max-width: 44em;
+}
+
+.guide-index__hero .hero-rule {
+  display: block;
+  margin-top: 26px;
+}
+
+.guide-index__list {
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.guide-index__list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+  column-gap: var(--guide-gap);
+  align-items: baseline;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.guide-index__name {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 28px); /* title */
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.guide-index__name a {
+  color: var(--paper);
+  transition: color 120ms ease-out;
+}
+
+/* The whole row is the link's hit area. */
+.guide-index__name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.guide-index__arrow {
+  display: inline-block;
+  margin-left: 0.35em;
+  color: var(--gold);
+  transition: transform 160ms ease-out;
+}
+
+.guide-index__list li:hover .guide-index__name a {
+  color: var(--gold);
+}
+
+.guide-index__list li:hover .guide-index__arrow {
+  transform: translateX(4px);
+}
+
+/* Ring the whole row, not just the name, where the browser can tell. */
+@supports selector(:has(a)) {
+  .guide-index__name a:focus-visible {
+    outline: none;
+  }
+
+  .guide-index__list li:has(a:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 6px;
+  }
+}
+
+.guide-index__body p {
+  margin: 0;
+  max-width: var(--guide-measure);
+  color: var(--muted-strong);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.guide-index__body dl {
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.guide-index__body dl > div {
+  display: flex;
+  gap: 8px;
+}
+
+.guide-index__body dt {
+  flex-shrink: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.guide-index__body dd {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+/* The last row's rule already closes the list. */
+.guide-index .guide-cta.download-card {
+  margin-top: 0;
+  border-top: 0;
+}
+
 /* Phone and tablet: a floating button back to the contents. */
 
 .guide-toc-jump {
@@ -625,6 +741,11 @@ html[data-page="guide"] {
 }
 
 @media (max-width: 1023px) {
+  /* Room under the footer for the floating button, so it never covers the language menu. */
+  .guide-main:not(.guide-index) ~ .unified-footer {
+    padding-bottom: calc(24px + var(--touch-min) + 16px + env(safe-area-inset-bottom, 0px));
+  }
+
   .guide-toc-jump {
     position: fixed;
     right: var(--page-gutter);
@@ -659,6 +780,10 @@ html[data-page="guide"] {
 @media (prefers-reduced-motion: reduce) {
   .guide-toc-jump {
     animation: none;
+  }
+
+  .guide-index__arrow {
+    transition: none;
   }
 }
 
@@ -815,6 +940,20 @@ html[data-page="guide"] {
 @media (max-width: 680px) {
   .guide-main {
     padding-top: 118px;
+  }
+
+  .guide-index__list {
+    margin-top: 48px;
+  }
+
+  .guide-index__list li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 24px 0;
+  }
+
+  .guide-index__body p {
+    font-size: 15px;
   }
 
   .guide-section {

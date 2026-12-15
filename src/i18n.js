@@ -12,6 +12,7 @@ export const normalizeLang = (value) => {
     return 'zh-Hant';
   }
   if (normalized.startsWith('zh')) return 'zh';
+  if (normalized.startsWith('ja')) return 'ja';
   if (normalized.startsWith('en')) return 'en';
   return null;
 };
@@ -39,6 +40,7 @@ export const getPathLang = () => {
   if (!path.startsWith('/')) path = `/${path}`;
   if (path === '/zh-Hant' || path.startsWith('/zh-Hant/')) return 'zh-Hant';
   if (path === '/zh' || path.startsWith('/zh/')) return 'zh';
+  if (path === '/ja' || path.startsWith('/ja/')) return 'ja';
   return null;
 };
 
@@ -90,6 +92,7 @@ export const getInitialLang = () => {
 export const toHtmlLang = (lang) => {
   if (lang === 'zh-Hant') return 'zh-Hant';
   if (lang === 'zh') return 'zh-Hans';
+  if (lang === 'ja') return 'ja';
   return DEFAULT_LANG;
 };
 
@@ -97,6 +100,7 @@ const LOCALE_PREFIX = {
   en: '',
   zh: 'zh/',
   'zh-Hant': 'zh-Hant/',
+  ja: 'ja/',
 };
 
 export const getLocalizedPath = (page = '', lang = DEFAULT_LANG) => {

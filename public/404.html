@@ -179,30 +179,38 @@
     <script>
       (function () {
         var path = location.pathname || '';
+        function pick(code) {
+          var value = String(code || '').toLowerCase();
+          if (/^zh-(hant|tw|hk|mo)/.test(value)) return 'zh-Hant';
+          if (value.indexOf('zh') === 0) return 'zh';
+          if (value.indexOf('ja') === 0) return 'ja';
+          if (value.indexOf('en') === 0) return 'en';
+          return null;
+        }
+        // The URL's locale prefix wins, then the saved choice, then the browser language.
+        var match = path.match(/^\/(zh-Hant|zh|ja)(\/|$)/);
         var saved = null;
         try { saved = localStorage.getItem('preferred_lang'); } catch (e) {}
-        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-        var isHant = (saved === 'zh-Hant') || (path.indexOf('/zh-Hant') === 0) || (nav.indexOf('zh-tw') === 0) || (nav.indexOf('zh-hk') === 0) || (nav.indexOf('zh-mo') === 0);
-        var isHans = (saved === 'zh') || (path.indexOf('/zh') === 0) || (nav.indexOf('zh') === 0);
-        var isEn = !isHant && !isHans;
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        var lang = (match && match[1]) || pick(saved) || pick(nav) || 'en';
 
-        var homeHref = isHant ? '/zh-Hant/' : isHans ? '/zh/' : '/';
+        var copy = {
+          zh: { home: '/zh/', title: '404 - 页面未找到 · ChugChug', h1: '页面走丢了', desc: '找不到你要访问的页面，酒局可能已经换场了。', back: '返回主页', html: 'zh-Hans' },
+          'zh-Hant': { home: '/zh-Hant/', title: '404 - 找不到頁面 · ChugChug', h1: '頁面走丟了', desc: '找不到你要造訪的頁面，酒局可能已經換場了。', back: '返回主頁', html: 'zh-Hant' },
+          ja: { home: '/ja/', title: '404 - ページが見つかりません · ChugChug', h1: 'ページが見つかりません', desc: 'お探しのページは存在しないか、移動した可能性があります。', back: 'ホームに戻る', html: 'ja' },
+          en: { home: '/', title: '404 - Page Not Found · ChugChug', h1: 'Page Not Found', desc: "The page you're looking for doesn't exist or has moved.", back: 'Back to Home', html: 'en' }
+        }[lang];
+
         var homeBtn = document.getElementById('home-link');
         var titleEl = document.getElementById('title');
         var descEl = document.getElementById('desc');
-
-        if (homeBtn) homeBtn.href = homeHref;
-
-        if (isHant) {
-          document.title = '404 - 找不到頁面 · ChugChug';
-          if (titleEl) titleEl.textContent = '頁面走丟了';
-          if (descEl) descEl.textContent = '找不到你要造訪的頁面，酒局可能已經換場了。';
-          if (homeBtn) homeBtn.textContent = '返回主頁';
-        } else if (isEn) {
-          document.title = '404 - Page Not Found · ChugChug';
-          if (titleEl) titleEl.textContent = 'Page Not Found';
-          if (descEl) descEl.textContent = "The page you're looking for doesn't exist or has moved.";
-          if (homeBtn) homeBtn.textContent = 'Back to Home';
+        document.documentElement.lang = copy.html;
+        document.title = copy.title;
+        if (titleEl) titleEl.textContent = copy.h1;
+        if (descEl) descEl.textContent = copy.desc;
+        if (homeBtn) {
+          homeBtn.href = copy.home;
+          homeBtn.textContent = copy.back;
         }
       })();
     </script>

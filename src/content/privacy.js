@@ -8,6 +8,7 @@ export const PRIVACY_COPY = {
     subtitle:
       '本政策适用于 ChugChug App。ChugChug 是一款离线聚会游戏 App，游玩无需账号或互联网连接。',
     email_label: '邮箱',
+    footer_rules: '游戏规则',
     footer_contact: '联系我们',
     website_label: 'Website',
     website: 'https://chugchug.app',
@@ -60,6 +61,7 @@ export const PRIVACY_COPY = {
     subtitle:
       '本政策適用於 ChugChug App。ChugChug 是一款離線派對遊戲 App，遊玩無需帳號或網際網路連線。',
     email_label: '電子郵件',
+    footer_rules: '遊戲規則',
     footer_contact: '聯繫我們',
     website_label: 'Website',
     website: 'https://chugchug.app',
@@ -112,6 +114,7 @@ export const PRIVACY_COPY = {
     subtitle:
       'This policy covers the ChugChug app. ChugChug is an offline party game app. You can play without an account or internet access.',
     email_label: 'Email',
+    footer_rules: 'Game rules',
     footer_contact: 'Contact',
     website_label: 'Website',
     website: 'https://chugchug.app',
@@ -154,5 +157,59 @@ export const PRIVACY_COPY = {
     a11y_nav: 'Primary',
     a11y_footer: 'Footer',
     a11y_language: 'Language',
+  },
+  ja: {
+    brand: 'ChugChug',
+    back: 'ホームに戻る',
+    kicker: 'プライバシー · ChugChug',
+    // The zero-width space marks where the title may wrap; it renders as <wbr>.
+    title: 'プライバシー\u200bポリシー',
+    effective_date: '施行日：2026年11月18日',
+    subtitle:
+      '本ポリシーはChugChugアプリに適用されます。ChugChugはオフラインのパーティーゲームアプリで、アカウントやインターネット接続がなくても遊べます。',
+    email_label: 'メール',
+    footer_rules: 'ゲームのルール',
+    footer_contact: 'お問い合わせ',
+    website_label: 'Website',
+    website: 'https://chugchug.app',
+    s1: '1. 収集する情報',
+    s1b:
+      '当方はアプリからデータを収集しません。アプリが次の個人情報の入力を求めることもありません。',
+    s1l1: '氏名、メールアドレス、電話番号',
+    s1l2: '位置情報',
+    s1l3: '連絡先',
+    s1l4: '写真、音声、動画',
+    s1l5: 'SNSアカウントやログイン情報',
+    s1c: 'アプリは、プレイヤーのニックネーム、ゲームのセーブデータ、近くのルームに再参加するための情報をお使いの端末に保存します。',
+    s1d:
+      '近くのマルチプレイでは、参加している端末同士がローカルネットワークを通じて、プレイヤーのニックネームや対戦の状態などの情報をやり取りします。近くのルームを探している端末からは、ルーム名などの基本的な情報が見えます。',
+    s2: '2. 端末の権限について',
+    s2b: 'ChugChugが使うのは、ゲームに必要な基本的なシステム機能だけです。例：',
+    s2l1: 'タッチ操作・画面の操作：ゲームの操作に使用',
+    s2l2: '振動・効果音（オンの場合）：ゲームを盛り上げるために使用',
+    s2l3: 'ローカルネットワーク：近くのマルチプレイでルームを探す・作る・参加するために使用',
+    s2c: '次の権限は求めず、アクセスもしません：',
+    s2d1: 'カメラ',
+    s2d2: 'マイク',
+    s2d3: '写真ライブラリ',
+    s2d4: '連絡先',
+    s2d5: '位置情報サービス',
+    s3: '3. 第三者のサービス',
+    s3b:
+      'ChugChugアプリは、第三者の広告、分析、計測、トラッキングのサービスを使用していません。今後導入する場合は、本プライバシーポリシーを更新してお知らせします。',
+    s4: '4. 未成年の方について',
+    s4b:
+      'ChugChugは、お住まいの地域の法律で飲酒が認められている年齢の方を対象としています。未成年の方の情報を意図的に収集することはありません。',
+    s5: '5. データの安全性',
+    s5b: '近くのマルチプレイのルームでは、端末間の接続が暗号化されています。',
+    s6: '6. 本ポリシーの変更',
+    s6b:
+      '本プライバシーポリシーは随時更新することがあります。更新後の内容はアプリ内または公式サイトで公開します。更新後もアプリを使い続けた場合、更新後のポリシーに同意したものとみなします。',
+    s7: '7. お問い合わせ',
+    s7b: '本プライバシーポリシーについてご不明な点がありましたら、次の連絡先までお問い合わせください：',
+    a11y_skip: 'メインコンテンツへ移動',
+    a11y_nav: 'メインナビゲーション',
+    a11y_footer: 'フッター',
+    a11y_language: '言語',
   },
 };

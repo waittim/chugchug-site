@@ -40,6 +40,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "normal"
+  body-ja:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Hiragino Sans, Hiragino Kaku Gothic ProN, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "normal"
   body-sm:
     fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Display, Helvetica Neue, Arial, sans-serif"
     fontSize: "15px"
@@ -207,6 +213,7 @@ components:
 - **Game card title**：普通卡 `game-card-title`；精选卡 `game-card-featured-title`
 - **Download / Privacy**：`download-title`、`privacy-title`、`privacy-section`
 - **Body / Label**：17px body、11px label kicker
+- **日语页**：`/ja/` 整页换用 `body-ja` 栈（Hiragino Sans 优先，Windows 回退 Yu Gothic / Meiryo），保证日文字形；标题与导语用 `word-break: auto-phrase` 按词组断行
 
 ## Layout
 
@@ -237,7 +244,8 @@ components:
 - **Glass nav**：固定居中胶囊，品牌金字 + 下载 pill
 - **Game card**：可翻转按钮，图标与时长用纸色，不按 `data-game-key` 分色；需有 `:focus-visible` 金环
 - **Screenshot marquee**：可拖拽、按钮与方向键；循环宽度取主 `.screens-group` 的 `offsetWidth`（勿对克隆组使用 `content-visibility`，以免 `scrollWidth`/高度跳变）。菜单截图略大，两侧以遮罩收进画面。下载区不再套玻璃卡片。
-- **Language switcher**：≥44px 触控目标
+- **Rules index**（`/games/`）：每款游戏一行文字，左列游戏名（`title` 字号）加金色箭头，右列一句话玩法和金色标签的人数、时长；整行可点，行与行之间用细线分隔，窄屏改为上下排列。页脚与规则页面包屑都链到这里
+- **Language switcher**：页脚地球图标按钮（≥44px 触控目标）展开向上弹出的玻璃菜单，列出 English / 简体中文 / 繁體中文 / 日本語，当前语言带勾选；面板用卡片圆角，选项为 pill，Esc 与点击外部关闭
 
 ## Do's and Don'ts
 
