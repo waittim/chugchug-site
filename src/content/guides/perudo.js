@@ -19,7 +19,7 @@ export default {
     },
     h1: "Perudo Rules: How to Play Liar's Dice",
     lead:
-      "Perudo, also known as Liar's Dice or Dudo, is a bluffing dice game. Everyone rolls five dice in secret, then players take turns bidding on how many of one face are on the whole table. Bid boldly, and know when to call.",
+      "Perudo, also known as Liar's Dice or Dudo, is a bluffing dice game. Everyone rolls five dice in secret, then players take turns bidding on how many of one face are on the whole table.",
     hook: 'No dice or cups? One phone each is all you need.',
     facts: [
       ['Players', '2–6'],
@@ -60,7 +60,7 @@ export default {
               'You can never go down: after "four 3s", "four 2s" and "three 6s" are not allowed.',
             ],
           },
-          { p: 'Some groups also agree on a minimum opening bid, such as at least as many dice as there are players. Settle it before the first roll.' },
+          { p: 'Some groups also agree on a minimum opening bid, such as at least as many dice as there are players.' },
         ],
       },
       {
@@ -89,7 +89,6 @@ export default {
               'No-wild tables: some groups play with no wild ones at all. Counts run much lower, so bid more carefully.',
             ],
           },
-          { p: 'Whatever you choose, agree on it before the first roll.' },
         ],
       },
       {
@@ -126,7 +125,7 @@ export default {
       id: 'in-the-app',
       title: 'Play Perudo in ChugChug: one phone per player, no cups',
       intro:
-        'ChugChug turns everyone\'s iPhone or iPad into a dice cup. Join the same room, roll and hide your dice on your own screen, then reveal everyone\'s hand at once. Bids are still called out loud. Nearby devices connect over the local network, so no internet is needed.',
+        "Everyone joins the same room on their own iPhone or iPad. You roll and hide your dice on your screen, then everyone's hand is revealed at once. Bids are still called out loud. Nearby devices connect over the local network, so no internet is needed.",
       steps: [
         { shot: 'entry', title: 'Open Perudo and create a room', body: 'Tap Perudo on the home screen, then Start Multiplayer Game. The host creates a room, and the app shows a four-digit room code.' },
         { shot: 'code', title: 'Friends join with the code', body: 'Everyone else opens Perudo the same way, taps the room in the nearby list and enters the room code. Once players tap Ready, the host taps Start Game. 2–6 players.' },
@@ -139,9 +138,6 @@ export default {
     },
     faq: [
       ['Is Perudo the same as Liar\'s Dice?', 'Yes. Perudo is the South American name for the game known in English as Liar\'s Dice; it is also called Dudo. In China it is called 大话骰, and in Taiwan 吹牛.'],
-      ['How many players do you need?', 'Two or more. Two players makes a fast mind game; with more players there are more dice and bids climb higher. ChugChug supports 2 to 6 players.'],
-      ['How can you play without dice or cups?', 'With ChugChug, each player joins the same room on their own iPhone or iPad. Your phone is your cup, and no internet connection is needed.'],
-      ['Are ones always wild?', 'No. Wild ones are the most common rule, but some groups play without them. Agree before the first roll.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -161,7 +157,7 @@ export default {
     },
     h1: '大话骰规则：怎么玩、怎么报点、怎么开',
     lead:
-      '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数一共有几颗。敢吹，也要敢开。',
+      '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数一共有几颗。',
     hook: '没带骰盅？每人一部手机就能开局。',
     facts: [
       ['人数', '2–6 人'],
@@ -202,7 +198,7 @@ export default {
               '不能往小报：“4 个 3”之后不能报“4 个 2”，也不能报“3 个 6”。',
             ],
           },
-          { p: '有的桌会约定起报的最小数量，比如不少于人数，避免开局报得太小。开局前说清楚就好。' },
+          { p: '有的桌会约定起报的最小数量，比如不少于人数，避免开局报得太小。' },
         ],
       },
       {
@@ -231,7 +227,6 @@ export default {
               '1 不万能：也有人从头到尾都不把 1 当万能，这样数量要报得保守很多。',
             ],
           },
-          { p: '不管怎么玩，开局前约定好就行。' },
         ],
       },
       {
@@ -242,7 +237,7 @@ export default {
             ul: [
               '淘汰制（Perudo）：每输一次少一颗骰子，骰子输光就出局，最后还有骰子的人获胜。',
               '猜准（Calza）：Perudo 里还可以不开，而是喊“正好”，赌全场刚好是这个数量。猜对拿回一颗骰子，猜错再少一颗。',
-              '一局一罚：每人每局都是 5 颗骰子，开完就分出输家，节奏最快，最适合聚会。吨吨吨就是按这种方式设计的。',
+              '一局一罚：每人每局都是 5 颗骰子，开完就分出输家。吨吨吨用的就是这种玩法。',
             ],
           },
         ],
@@ -267,7 +262,7 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩大话骰：不用骰盅，每人一部手机',
       intro:
-        '吨吨吨把骰盅装进了手机。每人用自己的 iPhone 或 iPad 加入同一个房间，摇骰、藏骰、开骰都在手机上完成，报点照样大声喊。附近的设备通过本地网络连接，不需要互联网。',
+        '每人用自己的 iPhone 或 iPad 加入同一个房间，摇骰、藏骰、开骰都在手机上完成，报点照样大声喊。附近的设备通过本地网络连接，不需要互联网。',
       steps: [
         { shot: 'entry', title: '打开大话骰，房主创建房间', body: '在首页点“大话骰”，再点“开始联机游戏”。房主点“创建房间”，房间会显示一个 4 位数的房间密码。' },
         { shot: 'code', title: '朋友输入密码加入', body: '其他人同样打开大话骰，在附近房间列表里点这个房间，输入房间密码就能加入。大家点“准备好了”之后，房主点“开始游戏”。支持 2–6 人。' },
@@ -280,9 +275,6 @@ export default {
     },
     faq: [
       ['大话骰和吹牛骰子是一回事吗？', '是同一类游戏。大陆多叫大话骰，台湾常叫吹牛或吹牛骰子，英文叫 Liar’s Dice，南美的版本叫 Perudo。'],
-      ['几个人玩最合适？', '2 个人以上就能玩。2 个人节奏快，心理战更直接；人多时骰子多，报的数量更大，也更刺激。吨吨吨支持 2–6 人联机。'],
-      ['没有骰子和骰盅怎么玩？', '用吨吨吨：每人用自己的 iPhone 或 iPad 加入同一个房间，手机就是骰盅，而且不需要联网。'],
-      ['1 点一定是万能的吗？', '不一定。1 点万能是最常见的玩法，但也有人玩 1 不万能。开局前说好就行。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -302,7 +294,7 @@ export default {
     },
     h1: '吹牛骰子規則：怎麼玩、怎麼喊、怎麼開',
     lead:
-      '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數一共有幾顆。敢吹，也要敢開。',
+      '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數一共有幾顆。',
     hook: '沒帶骰盅？每人一支手機就能開局。',
     facts: [
       ['人數', '2–6 人'],
@@ -343,7 +335,7 @@ export default {
               '不能往小喊：「4 個 3」之後不能喊「4 個 2」，也不能喊「3 個 6」。',
             ],
           },
-          { p: '有些人會約定起喊的最小數量，例如不少於人數，避免開局喊得太小。開局前講清楚就好。' },
+          { p: '有些人會約定起喊的最小數量，例如不少於人數，避免開局喊得太小。' },
         ],
       },
       {
@@ -372,7 +364,6 @@ export default {
               '1 不萬用：也有人從頭到尾都不把 1 當萬用，這樣數量要喊得保守很多。',
             ],
           },
-          { p: '不管怎麼玩，開局前約定好就行。' },
         ],
       },
       {
@@ -383,7 +374,7 @@ export default {
             ul: [
               '淘汰制（Perudo）：每輸一次少一顆骰子，骰子輸光就出局，最後還有骰子的人獲勝。',
               '猜準（Calza）：Perudo 裡還可以不開，而是喊「剛好」，賭全場剛好是這個數量。猜對拿回一顆骰子，猜錯再少一顆。',
-              '一局一罰：每人每局都是 5 顆骰子，開完就分出輸家，節奏最快，最適合聚會。ChugChug 就是照這種方式設計的。',
+              '一局一罰：每人每局都是 5 顆骰子，開完就分出輸家。ChugChug 用的就是這種玩法。',
             ],
           },
         ],
@@ -408,7 +399,7 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩吹牛骰子：不用骰盅，每人一支手機',
       intro:
-        'ChugChug 把骰盅裝進了手機。每人用自己的 iPhone 或 iPad 加入同一個房間，搖骰、藏骰、開骰都在手機上完成，喊點照樣大聲喊。附近的裝置透過區域網路連線，不需要網際網路。',
+        '每人用自己的 iPhone 或 iPad 加入同一個房間，搖骰、藏骰、開骰都在手機上完成，喊點照樣大聲喊。附近的裝置透過區域網路連線，不需要網際網路。',
       steps: [
         { shot: 'entry', title: '打開吹牛骰子，房主建立房間', body: '在首頁點「吹牛骰子」，再點「開始連機遊戲」。房主點「建立房間」，房間會顯示一組 4 位數的房間密碼。' },
         { shot: 'code', title: '朋友輸入密碼加入', body: '其他人同樣打開吹牛骰子，在附近房間列表裡點這個房間，輸入房間密碼就能加入。大家點「準備好了」之後，房主點「開始遊戲」。支援 2–6 人。' },
@@ -421,9 +412,6 @@ export default {
     },
     faq: [
       ['吹牛骰子和大話骰是一樣的嗎？', '是同一類遊戲。台灣常叫吹牛或吹牛骰子，大陸多叫大話骰，英文叫 Liar’s Dice，南美的版本叫 Perudo。'],
-      ['幾個人玩最適合？', '2 個人以上就能玩。2 個人節奏快，心理戰更直接；人多時骰子多，喊的數量更大，也更刺激。ChugChug 支援 2–6 人連線。'],
-      ['沒有骰子和骰盅怎麼玩？', '用 ChugChug：每人用自己的 iPhone 或 iPad 加入同一個房間，手機就是骰盅，而且不需要連網。'],
-      ['1 點一定是萬用的嗎？', '不一定。1 點萬用是最常見的玩法，但也有人玩 1 不萬用。開局前說好就行。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -443,7 +431,7 @@ export default {
     },
     h1: 'ライアーズダイス（ペルード）のルールと遊び方',
     lead:
-      'ライアーズダイスは、ペルードやドゥドとも呼ばれる、はったりのサイコロゲームです。全員がこっそりサイコロを5個振り、テーブル全体である目が何個あるかを順番に宣言していきます。強気に宣言しつつ、怪しいと思ったら公開を迫りましょう。',
+      'ライアーズダイスは、ペルードやドゥドとも呼ばれる、はったりのサイコロゲームです。全員がこっそりサイコロを5個振り、テーブル全体である目が何個あるかを順番に宣言していきます。',
     hook: 'サイコロもカップもない？ 1人1台のスマホがあれば遊べます。',
     facts: [
       ['人数', '2〜6人'],
@@ -484,7 +472,7 @@ export default {
               '下げることはできません：「3の目が4個」のあとに「2の目が4個」や「6の目が3個」は不可です。',
             ],
           },
-          { p: '「最初の宣言は人数以上の個数から」のように、最初の宣言の下限を決めるグループもあります。最初に振る前に決めておきましょう。' },
+          { p: '「最初の宣言は人数以上の個数から」のように、最初の宣言の下限を決めるグループもあります。' },
         ],
       },
       {
@@ -513,7 +501,6 @@ export default {
               'ワイルドなし：1をワイルドにしないグループもあります。個数がかなり少なくなるので、慎重に宣言しましょう。',
             ],
           },
-          { p: 'どのルールにするにしても、最初に振る前に決めておきましょう。' },
         ],
       },
       {
@@ -550,7 +537,7 @@ export default {
       id: 'in-the-app',
       title: 'ChugChugでライアーズダイス：カップなしで1人1台',
       intro:
-        'ChugChugを使えば、全員のiPhoneやiPadがサイコロのカップになります。同じルームに入り、自分の画面でサイコロを振って隠し、公開するときは全員の出目を一斉に表示します。宣言はこれまでどおり声に出して行います。近くの端末どうしはローカルネットワークでつながるので、インターネットは不要です。',
+        '全員が自分のiPhoneやiPadで同じルームに入り、自分の画面でサイコロを振って隠し、公開するときは全員の出目を一斉に表示します。宣言はこれまでどおり声に出して行います。近くの端末どうしはローカルネットワークでつながるので、インターネットは不要です。',
       steps: [
         { shot: 'entry', title: 'ライアーズダイスを開いてルームを作る', body: 'ホームでライアーズダイスをタップし、「マルチプレイを始める」を選びます。ホストがルームを作ると、4桁のルームコードが表示されます。' },
         { shot: 'code', title: '友達はコードで参加', body: 'ほかの人も同じように開き、近くのルームの一覧からルームを選んでルームコードを入力します。全員が「準備完了」を押したら、ホストが「ゲーム開始」をタップします。2〜6人で遊べます。' },
@@ -563,9 +550,6 @@ export default {
     },
     faq: [
       ['ペルードとライアーズダイスは同じゲーム？', 'はい。ペルードは、英語でLiar\'s Diceと呼ばれるゲームの南米での呼び名で、ドゥドとも呼ばれます。中国では大話骰、台湾では吹牛と呼ばれています。'],
-      ['何人から遊べる？', '2人から遊べます。2人だとテンポの速い心理戦に、人数が増えるとサイコロが増えて宣言もどんどん大きくなります。ChugChugは2〜6人に対応しています。'],
-      ['サイコロもカップもなしで遊ぶには？', 'ChugChugなら、全員が自分のiPhoneやiPadで同じルームに入ります。スマホがカップの代わりになり、インターネット接続も不要です。'],
-      ['1はいつもワイルド？', 'いいえ。1をワイルドにするのがいちばん一般的なルールですが、ワイルドなしで遊ぶグループもあります。最初に振る前に決めておきましょう。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

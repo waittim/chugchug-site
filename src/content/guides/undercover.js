@@ -52,7 +52,7 @@ export default {
         id: 'word-pairs',
         title: 'Choosing good word pairs',
         blocks: [
-          { p: 'The game lives or dies on the pair. The two words should be close enough that most clues fit both, but different enough that someone eventually slips.' },
+          { p: 'The two words should be close enough that most clues fit both, but different enough that someone eventually slips.' },
           {
             ul: [
               'Good pairs: Coffee and Tea, Guitar and Violin, Beach and Swimming pool, Lipstick and Lip balm, Taxi and Bus.',
@@ -118,7 +118,7 @@ export default {
               'One-word clues: everyone describes their word in a single word. Faster and much harder.',
             ],
           },
-          { p: 'These are house rules: agree on them before you start. ChugChug plays the classic game.' },
+          { p: 'ChugChug plays the classic game.' },
         ],
       },
       {
@@ -150,10 +150,6 @@ export default {
       note: 'Only one phone? Tap Undercover on the home screen and pass the phone around: hold to see your word, tap Remembered and hand it on; after each vote, tap the player who is out. ChugChug has about 400 word pairs in each language.',
     },
     faq: [
-      ['How many spies should there be?', 'One spy for 3 to 5 players, two for 6 to 8, and three for 9 to 12. ChugChug sets the number automatically.'],
-      ['Do the spies know they are the spies?', 'Not at first. Everyone just sees a word. Spies usually work it out from the other clues, then try to blend in.'],
-      ['How many players do you need?', 'At least three. With three or four players the game is short; it gets better with six or more and two spies. ChugChug supports 3 to 12 players.'],
-      ['Can we play with only one phone?', 'Yes. Open Undercover from ChugChug\'s home screen and pass one phone around to deal the words. With one phone each, everyone sees their word on their own screen and votes in private.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -206,7 +202,7 @@ export default {
         id: 'word-pairs',
         title: '词语怎么选',
         blocks: [
-          { p: '好不好玩，一大半取决于这对词。两个词要近到大部分描述都说得通，又要远到早晚有人露馅。' },
+          { p: '两个词要近到大部分描述都说得通，又要远到早晚有人露馅。' },
           {
             ul: [
               '好词：可乐和雪碧、馒头和包子、吉他和小提琴、口红和润唇膏、出租车和公交车。',
@@ -272,7 +268,7 @@ export default {
               '一词描述：每人只能用一个词来描述，节奏更快，也更难。',
             ],
           },
-          { p: '这些都是各桌自己的规矩，开局前说好就行。吨吨吨用的是经典玩法。' },
+          { p: '吨吨吨用的是经典玩法。' },
         ],
       },
       {
@@ -304,10 +300,6 @@ export default {
       note: '只有一部手机？直接在首页点谁是卧底，一部手机轮流传：按住指纹看词，点“我记住了”再传给下一位；每轮投完票，在手机上点选出局的人。吨吨吨每种语言都有约 400 组词。',
     },
     faq: [
-      ['卧底放几个合适？', '3–5 人放 1 个，6–8 人放 2 个，9–12 人放 3 个。吨吨吨会按人数自动安排。'],
-      ['卧底一开始知道自己是卧底吗？', '不知道。每个人只看到一个词。卧底通常要听了别人的描述才反应过来，然后想办法混进去。'],
-      ['最少几个人能玩？', '最少 3 个人。3–4 个人一局很快结束，6 人以上放 2 个卧底更好玩。吨吨吨支持 3–12 人。'],
-      ['只有一部手机能玩吗？', '能。在吨吨吨首页点谁是卧底，一部手机轮流传着看词。每人一部手机的话，词只显示在自己的屏幕上，投票也互相看不到。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -360,7 +352,7 @@ export default {
         id: 'word-pairs',
         title: '詞語怎麼選',
         blocks: [
-          { p: '好不好玩，一大半取決於這對詞。兩個詞要近到大部分描述都說得通，又要遠到遲早有人露餡。' },
+          { p: '兩個詞要近到大部分描述都說得通，又要遠到遲早有人露餡。' },
           {
             ul: [
               '好詞：可樂和雪碧、饅頭和包子、吉他和小提琴、口紅和護唇膏、計程車和公車。',
@@ -426,7 +418,7 @@ export default {
               '一詞描述：每人只能用一個詞來描述，節奏更快，也更難。',
             ],
           },
-          { p: '這些都是各桌自己的規矩，開局前說好就行。ChugChug 用的是經典玩法。' },
+          { p: 'ChugChug 用的是經典玩法。' },
         ],
       },
       {
@@ -458,10 +450,6 @@ export default {
       note: '只有一支手機？直接在首頁點誰是臥底，一支手機輪流傳：按住指紋看詞，點「我記住了」再傳給下一位；每輪投完票，在手機上點選出局的人。ChugChug 每種語言都有約 400 組詞。',
     },
     faq: [
-      ['臥底放幾個合適？', '3–5 人放 1 個，6–8 人放 2 個，9–12 人放 3 個。ChugChug 會依人數自動安排。'],
-      ['臥底一開始知道自己是臥底嗎？', '不知道。每個人只看到一個詞。臥底通常要聽了別人的描述才反應過來，然後想辦法混進去。'],
-      ['最少幾個人能玩？', '最少 3 個人。3–4 個人一局很快結束，6 人以上放 2 個臥底更好玩。ChugChug 支援 3–12 人。'],
-      ['只有一支手機能玩嗎？', '能。在 ChugChug 首頁點誰是臥底，一支手機輪流傳著看詞。每人一支手機的話，詞只顯示在自己的螢幕上，投票也互相看不到。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -514,7 +502,7 @@ export default {
         id: 'word-pairs',
         title: 'いいお題の選び方',
         blocks: [
-          { p: '盛り上がるかどうかはお題の組み合わせしだいです。たいていの説明が両方に当てはまるくらい近く、それでもいつか誰かがボロを出すくらいには違う2つを選びましょう。' },
+          { p: 'たいていの説明が両方に当てはまるくらい近く、それでもいつか誰かがボロを出すくらいには違う2つを選びましょう。' },
           {
             ul: [
               'いい組み合わせ：うどんとそば、たい焼きとどら焼き、温泉と銭湯、神社とお寺、水族館と動物園。',
@@ -581,7 +569,7 @@ export default {
               '一言しばり：説明は単語ひとつだけ。テンポが上がり、ぐっと難しくなります。',
             ],
           },
-          { p: 'どれもハウスルールなので、始める前に決めておきましょう。ChugChugは、順番に説明して投票で1人ずつ脱落させる遊び方で進みます。' },
+          { p: 'ChugChugは、順番に説明して投票で1人ずつ脱落させる遊び方で進みます。' },
         ],
       },
       {
@@ -613,10 +601,6 @@ export default {
       note: 'スマホが1台しかない？ ホームでワードウルフをタップし、1台を回して遊べます。長押しでお題を見て「覚えた」をタップし、次の人に渡しましょう。投票のあとは、脱落した人をタップします。日本語のお題は約180組あります。',
     },
     faq: [
-      ['ウルフは何人がいい？', '3〜5人ならウルフ1人、6〜8人なら2人、9〜12人なら3人が目安です。ChugChugは人数に合わせて自動で決めます。'],
-      ['ウルフは自分がウルフだと知っている？', '最初は知りません。全員、お題がひとつ見えるだけです。ウルフはたいていほかの人の説明から気づき、そこから話を合わせにいきます。'],
-      ['何人から遊べる？', '3人から遊べます。3〜4人だとすぐ決着がつくので、6人以上でウルフ2人にするともっと楽しめます。ChugChugは3〜12人に対応しています。'],
-      ['スマホ1台でも遊べる？', '遊べます。ChugChugのホームでワードウルフを開き、1台を回してお題を配ります。1人1台なら、お題は自分の画面にだけ表示され、投票もほかの人には見えません。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

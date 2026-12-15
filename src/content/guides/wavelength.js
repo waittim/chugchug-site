@@ -96,7 +96,7 @@ export default {
       id: 'in-the-app',
       title: 'Play Wavelength in ChugChug: one phone, no board',
       intro:
-        'ChugChug turns one iPhone or iPad into the dial. It picks the pair and the target, hides the target until the Psychic holds it up, and measures the error for you. 188 pairs in English, and no internet needed.',
+        'ChugChug picks the pair and the target, hides the target until the Psychic holds it up, and measures the error for you. 188 pairs in English, and no internet needed.',
       steps: [
         { shot: 'pair', title: 'The Psychic checks the pair', body: 'Tap Wavelength on the home screen; the game runs sideways. Only the Psychic looks: the screen shows a pair of opposites. Tap NEW PAIR for a different one, or START GAME.' },
         { shot: 'view', title: 'Press and hold VIEW', body: 'The Psychic holds the VIEW button in the middle of the dial. Coloured bands show where the target is; let go and they disappear.' },
@@ -107,10 +107,6 @@ export default {
       note: 'Playing with a bigger group? Cast Wavelength to a TV so the whole room can see the dial. While the Psychic peeks at the target, the TV shows that the target is hidden.',
     },
     faq: [
-      ['How many people do you need for Wavelength?', 'Two can play: one gives the clue, the other guesses, then you swap. It gets livelier with more people arguing over the pointer. The board game splits players into two teams.'],
-      ['Can the Psychic say a number?', 'No. The clue has to be an example, not a position, and the Psychic cannot add hints once the group starts talking.'],
-      ['Is this the Wavelength board game?', 'ChugChug\'s Wavelength is a phone version of the same idea. The phone replaces the dial and the hidden target; teams and scoring are up to you.'],
-      ['Does it need an internet connection?', 'No. Everything, including all the pairs, runs on one phone.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -203,7 +199,7 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩心电感应：一部手机，不用桌游',
       intro:
-        '吨吨吨把一部 iPhone 或 iPad 变成拨盘：自动抽词组和目标，只在出题人按住时显示目标，还会帮你算误差。内置 201 组词，不需要联网。',
+        '吨吨吨会自动抽词组和目标，只在出题人按住时显示目标，还会帮你算误差。内置 201 组词，不需要联网。',
       steps: [
         { shot: 'pair', title: '出题人确认词组', body: '在首页点“心电感应”，游戏会横过来显示。只有出题人看屏幕：上面是一组相反的词。点“更换词组”换一组，满意了就点“开始游戏”。' },
         { shot: 'view', title: '长按“查看”', body: '出题人按住拨盘中间的“查看”，彩色区域就是目标的位置；一松手就消失。' },
@@ -214,10 +210,6 @@ export default {
       note: '人多的时候，可以把心电感应投到电视上，让全场都看到拨盘。出题人查看目标时，电视上会提示目标暂不显示，不会泄露位置。',
     },
     faq: [
-      ['心电感应几个人玩？', '2 个人就能玩：一个出题，一个猜，然后交换。人越多，大家围着指针争论越热闹。桌游版会分成两队。'],
-      ['出题人能说数字吗？', '不能。只能举例子描述程度，不能直接给位置；大家开始讨论后，出题人也不能再补充提示。'],
-      ['这就是 Wavelength 桌游吗？', '吨吨吨的心电感应是同一个玩法的手机版：手机代替了拨盘和隐藏的目标，分队和计分由你们自己决定。'],
-      ['需要联网吗？', '不需要。所有词组都在手机里，一部手机就能玩。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -310,7 +302,7 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩心電感應：一支手機，不用桌遊',
       intro:
-        'ChugChug 把一支 iPhone 或 iPad 變成轉盤：自動抽詞組和目標，只在出題人按住時顯示目標，還會幫你算誤差。內建 202 組詞，不需要連網。',
+        'ChugChug 會自動抽詞組和目標，只在出題人按住時顯示目標，還會幫你算誤差。內建 202 組詞，不需要連網。',
       steps: [
         { shot: 'pair', title: '出題人確認詞組', body: '在首頁點「心電感應」，遊戲會橫過來顯示。只有出題人看螢幕：上面是一組相反的詞。點「更換詞組」換一組，滿意了就點「開始遊戲」。' },
         { shot: 'view', title: '長按「查看」', body: '出題人按住轉盤中間的「查看」，彩色區域就是目標的位置；一放開就消失。' },
@@ -321,10 +313,6 @@ export default {
       note: '人多的時候，可以把心電感應投放到電視上，讓全場都看到轉盤。出題人查看目標時，電視上會提示目標暫不顯示，不會洩露位置。',
     },
     faq: [
-      ['心電感應幾個人玩？', '2 個人就能玩：一個出題，一個猜，然後交換。人越多，大家圍著指針爭論越熱鬧。桌遊版會分成兩隊。'],
-      ['出題人能說數字嗎？', '不能。只能舉例子描述程度，不能直接給位置；大家開始討論後，出題人也不能再補充提示。'],
-      ['這就是 Wavelength 桌遊嗎？', 'ChugChug 的心電感應是同一個玩法的手機版：手機取代了轉盤和隱藏的目標，分隊和計分由你們自己決定。'],
-      ['需要連網嗎？', '不需要。所有詞組都在手機裡，一支手機就能玩。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -417,7 +405,7 @@ export default {
       id: 'in-the-app',
       title: 'ChugChugで以心伝心：スマホ1台、ボードなし',
       intro:
-        'ChugChugを使えば、iPhoneやiPad 1台がダイヤルになります。お題と目標を選び、ヒント役が長押しするまで目標を隠し、ずれも測ってくれます。日本語のお題は96組。インターネットは不要です。',
+        'ChugChugがお題と目標を選び、ヒント役が長押しするまで目標を隠し、ずれも測ってくれます。日本語のお題は96組。インターネットは不要です。',
       steps: [
         { shot: 'pair', title: 'ヒント役がお題を確認', body: 'ホームで以心伝心をタップすると、画面が横向きになります。見るのはヒント役だけ。両端のお題が表示されます。別のお題にするなら「別のお題」、決まったら「ゲーム開始」をタップします。' },
         { shot: 'view', title: '「見る」を長押し', body: 'ヒント役はダイヤルの中央にある「見る」を長押しします。色の帯が目標の位置を示し、指を離すと消えます。' },
@@ -428,10 +416,6 @@ export default {
       note: '大人数で遊ぶなら、以心伝心をテレビに映せば部屋の全員でダイヤルを見られます。ヒント役が目標を確認している間、テレビには目標が隠れていることだけが表示されます。',
     },
     faq: [
-      ['何人で遊べる？', '2人から遊べます。1人がヒントを出し、もう1人が当てて、交代します。人数が増えるほど、針の位置をめぐる議論がにぎやかになります。ボードゲーム版は2チームに分かれて遊びます。'],
-      ['ヒント役は数字を言ってもいい？', 'いいえ。ヒントは位置ではなく具体例で出します。みんなが相談を始めたら、ヒント役はそれ以上ヒントを足せません。'],
-      ['ボードゲームのWavelengthと同じ？', 'ChugChugの以心伝心は、同じアイデアをスマホで遊べるようにしたものです。ダイヤルと隠れた目標をスマホが受け持ち、チーム分けや得点はみんなで決めます。'],
-      ['インターネット接続は必要？', 'いいえ。すべてのお題を含め、スマホ1台だけで動きます。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

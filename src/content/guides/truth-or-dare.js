@@ -21,7 +21,7 @@ export default {
     },
     h1: 'Truth or Dare Rules: How to Play',
     lead:
-      'Truth or Dare is the classic party game. On your turn, choose Truth and answer a question honestly, or choose Dare and do a challenge on the spot. The rules are simple; what makes a good game is good questions and a few ground rules everyone agrees on.',
+      'Truth or Dare is the classic party game. On your turn, choose Truth and answer a question honestly, or choose Dare and do a challenge on the spot.',
     hook: 'Out of ideas? Over 2,000 questions and dares on your phone.',
     facts: [
       ['Players', '2 or more'],
@@ -54,7 +54,7 @@ export default {
         id: 'levels',
         title: 'Pick a level that fits the room',
         blocks: [
-          { p: 'The same game can be a gentle icebreaker or a late-night hot seat. Agree on the level before you start, and go with the most cautious person at the table.' },
+          { p: 'Agree on the level before you start, and go with the most cautious person at the table.' },
           {
             ul: [
               'Soft: easy, getting-to-know-you questions and harmless dares. Good for new friends and mixed groups.',
@@ -123,10 +123,7 @@ export default {
       note: 'The rules screen in the app keeps the ground rules in view: skip with an agreed forfeit, partners join voluntarily, and ask before taking photos or sharing private content. To change the level, close the game and pick another.',
     },
     faq: [
-      ['What if someone doesn\'t want to answer?', 'They take the forfeit agreed at the start. Nobody should be pressured: passing is part of the game.'],
       ['How many players do you need?', 'Two or more. With two it is a conversation game; with five to ten it is a party.'],
-      ['What are good Truth or Dare questions?', 'Open questions that invite a story work best, pitched to how well the group knows each other. ChugChug has over 2,000 questions and dares across three levels, so you don\'t have to think them up on the spot.'],
-      ['Is Truth or Dare OK for people who just met?', 'Yes, at the right level. Start with Soft questions, agree on a forfeit for skipping, and only move up when everyone wants to.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -146,7 +143,7 @@ export default {
     },
     h1: '真心话大冒险规则：怎么玩、怎么定尺度',
     lead:
-      '真心话大冒险是最经典的聚会游戏：轮到你时，选真心话就老实回答一个问题，选大冒险就当场完成一个挑战。规则很简单，好不好玩全看题目，以及大家事先说好的几条约定。',
+      '真心话大冒险是最经典的聚会游戏：轮到你时，选真心话就老实回答一个问题，选大冒险就当场完成一个挑战。',
     hook: '想不出题？手机里有 2000 多道真心话和大冒险。',
     facts: [
       ['人数', '2 人以上'],
@@ -179,7 +176,7 @@ export default {
         id: 'levels',
         title: '选一个合适的尺度',
         blocks: [
-          { p: '同一个游戏，可以是温和的破冰，也可以是深夜的灵魂拷问。开局前先定好尺度，以最保守的那个人为准。' },
+          { p: '开局前先定好尺度，以最保守的那个人为准。' },
           {
             ul: [
               '走心局：轻松破冰的问题和无伤大雅的挑战，适合刚认识的朋友。',
@@ -239,7 +236,7 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩真心话大冒险：2000 多道题，随抽随玩',
       intro:
-        '吨吨吨把一副真心话大冒险题卡装进了一部 iPhone 或 iPad。选好等级，把手机横过来，传着玩或者放在桌子中间都行。不需要联网，也不用注册账号。',
+        '选好等级，把 iPhone 或 iPad 横过来，传着玩或者放在桌子中间都行。不需要联网，也不用注册账号。',
       steps: [
         { shot: 'pick', title: '选真心话、大冒险或命运', body: '在首页点“真心话大冒险”，选一个等级：走心局、派对局或热辣局。轮到你时，点真心话或大冒险；也可以点中间的“命运”，让它帮你随机决定。' },
         { shot: 'truth', title: '回答真心话', body: '题目会铺满整个屏幕，大家都看得清。老实回答，然后点“完成”，把手机交给下一个人。' },
@@ -248,10 +245,7 @@ export default {
       note: 'App 里的规则也写着开局约定：不想答或做，可以用约好的替代惩罚跳过；搭档自愿参加；拍照或分享私人内容前先征得同意。想换等级，退出后重新选一个就行。',
     },
     faq: [
-      ['有人不想回答怎么办？', '接受开局前约好的惩罚就行。别勉强任何人，跳过本来就是游戏的一部分。'],
       ['几个人玩合适？', '2 个人以上就能玩。两个人更像聊天，5 到 10 个人最热闹。'],
-      ['真心话问什么好？', '能引出故事的开放式问题最好，尺度跟着大家的熟悉程度走。吨吨吨里有 2000 多道真心话和大冒险，分三个等级，不用临时想题。'],
-      ['刚认识的朋友也能玩吗？', '能，选对尺度就行。先从走心局开始，约好跳过的惩罚，大家都想升级时再换等级。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -271,7 +265,7 @@ export default {
     },
     h1: '真心話大冒險規則：怎麼玩、怎麼定尺度',
     lead:
-      '真心話大冒險是最經典的聚會遊戲：輪到你時，選真心話就老實回答一個問題，選大冒險就當場完成一個挑戰。規則很簡單，好不好玩全看題目，以及大家事先說好的幾條約定。',
+      '真心話大冒險是最經典的聚會遊戲：輪到你時，選真心話就老實回答一個問題，選大冒險就當場完成一個挑戰。',
     hook: '想不出題？手機裡有 2000 多道真心話和大冒險。',
     facts: [
       ['人數', '2 人以上'],
@@ -304,7 +298,7 @@ export default {
         id: 'levels',
         title: '選一個合適的尺度',
         blocks: [
-          { p: '同一個遊戲，可以是溫和的破冰，也可以是深夜的靈魂拷問。開局前先定好尺度，以最保守的那個人為準。' },
+          { p: '開局前先定好尺度，以最保守的那個人為準。' },
           {
             ul: [
               '走心局：輕鬆破冰的問題和無傷大雅的挑戰，適合剛認識的朋友。',
@@ -364,7 +358,7 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩真心話大冒險：2000 多道題，隨抽隨玩',
       intro:
-        'ChugChug 把一副真心話大冒險題卡裝進了一支 iPhone 或 iPad。選好等級，把手機橫過來，傳著玩或放在桌子中間都行。不需要連網，也不用註冊帳號。',
+        '選好等級，把 iPhone 或 iPad 橫過來，傳著玩或放在桌子中間都行。不需要連網，也不用註冊帳號。',
       steps: [
         { shot: 'pick', title: '選真心話、大冒險或命運', body: '在首頁點「真心話大冒險」，選一個等級：走心局、派對局或熱辣局。輪到你時，點真心話或大冒險；也可以點中間的「命運」，讓它幫你隨機決定。' },
         { shot: 'truth', title: '回答真心話', body: '題目會鋪滿整個螢幕，大家都看得清楚。老實回答，然後點「完成」，把手機交給下一個人。' },
@@ -373,10 +367,7 @@ export default {
       note: 'App 裡的規則也寫著開局約定：不想答或做，可以用約好的替代懲罰跳過；搭檔自願參加；拍照或分享私人內容前先徵得同意。想換等級，退出後重新選一個就行。',
     },
     faq: [
-      ['有人不想回答怎麼辦？', '接受開局前約好的懲罰就行。別勉強任何人，跳過本來就是遊戲的一部分。'],
       ['幾個人玩合適？', '2 個人以上就能玩。兩個人比較像聊天，5 到 10 個人最熱鬧。'],
-      ['真心話問什麼好？', '能引出故事的開放式問題最好，尺度跟著大家的熟悉程度走。ChugChug 裡有 2000 多道真心話和大冒險，分三個等級，不用臨時想題。'],
-      ['剛認識的朋友也能玩嗎？', '能，選對尺度就行。先從走心局開始，約好跳過的懲罰，大家都想升級時再換等級。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -396,7 +387,7 @@ export default {
     },
     h1: '真実か挑戦か（Truth or Dare）のルールと遊び方',
     lead:
-      '真実か挑戦か（Truth or Dare）は、海外の定番パーティーゲームです。自分の番に「真実」を選んだら質問に正直に答え、「挑戦」を選んだらその場でお題に挑みます。ルールはシンプル。盛り上がるかどうかは、お題の良さと、みんなで決めた約束ごとにかかっています。',
+      '真実か挑戦か（Truth or Dare）は、海外の定番パーティーゲームです。自分の番に「真実」を選んだら質問に正直に答え、「挑戦」を選んだらその場でお題に挑みます。',
     hook: 'お題が思いつかない？ スマホに日本語のお題が300問。',
     facts: [
       ['人数', '2人以上'],
@@ -429,7 +420,7 @@ export default {
         id: 'levels',
         title: 'その場に合ったレベルを選ぶ',
         blocks: [
-          { p: '同じゲームでも、軽いアイスブレイクにも、夜更けのぶっちゃけ大会にもなります。始める前にレベルを決めておき、いちばん慎重な人に合わせましょう。' },
+          { p: '始める前にレベルを決めておき、いちばん慎重な人に合わせましょう。' },
           {
             ul: [
               'ソフト：初対面でも答えやすい質問と、誰でもできるお題。知り合ったばかりのメンバーや、いろいろな人が集まる場に。',
@@ -498,10 +489,7 @@ export default {
       note: 'アプリのルール画面にも、遊ぶ前の約束が表示されます。パスするときは決めておいた罰ゲームに替える、相手の参加は自由、撮影や個人的な内容の共有は本人のOKをもらってから。レベルを変えるときは、ゲームを閉じて選び直します。',
     },
     faq: [
-      ['答えたくない人がいたら？', '始める前に決めた罰ゲームを受けます。無理強いはしないこと。パスもゲームのうちです。'],
       ['何人で遊べる？', '2人から遊べます。2人ならじっくり話すゲームに、5〜10人ならパーティーになります。'],
-      ['いい質問の例は？', 'エピソードを引き出す、答えが一言で終わらない質問がおすすめです。メンバーの親しさに合わせて選びましょう。ChugChugには3つのレベルで日本語のお題が300問入っているので、その場で考える必要はありません。'],
-      ['初対面同士でも遊べる？', 'はい。レベルさえ合っていれば大丈夫です。ソフトの質問から始め、パスしたときの罰ゲームを決めておき、全員が望んだときだけレベルを上げましょう。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

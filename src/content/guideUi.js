@@ -29,7 +29,6 @@ export const GUIDE_UI = {
     footer_rules: 'Game rules',
     index_title: 'Party game rules',
     index_sub: 'How to play {n} games, with tips and FAQs',
-    index_lead: 'Each guide covers how to play, tips and FAQs, and how to start the game in ChugChug. No dice, cards or prompt decks? One phone is enough.',
   },
   zh: {
     kicker: '游戏规则',
@@ -57,8 +56,7 @@ export const GUIDE_UI = {
     a11y_breadcrumb: '页面路径',
     footer_rules: '游戏规则',
     index_title: '聚会游戏规则',
-    index_sub: '{n} 款游戏怎么玩，技巧和常见问题都在这里',
-    index_lead: '每一页都讲清楚怎么玩，附上技巧、常见问题，以及在吨吨吨里怎么开局。没有骰子、扑克或题卡也没关系，一部手机就够。',
+    index_sub: '{n} 款游戏的玩法、技巧和常见问题',
   },
   'zh-Hant': {
     kicker: '遊戲規則',
@@ -86,8 +84,7 @@ export const GUIDE_UI = {
     a11y_breadcrumb: '頁面路徑',
     footer_rules: '遊戲規則',
     index_title: '派對遊戲規則',
-    index_sub: '{n} 款遊戲怎麼玩，技巧和常見問題都在這裡',
-    index_lead: '每一頁都講清楚怎麼玩，附上技巧、常見問題，以及在 ChugChug 裡怎麼開局。沒有骰子、撲克牌或題卡也沒關係，一部手機就夠。',
+    index_sub: '{n} 款遊戲的玩法、技巧和常見問題',
   },
   ja: {
     kicker: 'ゲームのルール',
@@ -116,6 +113,5 @@ export const GUIDE_UI = {
     footer_rules: 'ゲームのルール',
     index_title: 'パーティーゲームのルール',
     index_sub: '{n}種類の遊び方、コツとよくある質問',
-    index_lead: 'どのページにも、遊び方とコツ、よくある質問、ChugChugでの始め方をまとめました。サイコロやトランプがなくても、スマホ1台で遊べます。',
   },
 };

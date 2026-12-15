@@ -43,7 +43,7 @@ export default {
           },
           {
             example:
-              'Example: five players. Blair draws the King, and the other four draw 1 to 4. Blair says "1 and 2 swap seats until the next round." Everyone turns over their card: 1 is the Host and 2 is Alex, so they swap. Blair had no idea who would end up sitting where, which is the fun of it.',
+              'Example: five players. Blair draws the King, and the other four draw 1 to 4. Blair says "1 and 2 swap seats until the next round." Everyone turns over their card: 1 is the Host and 2 is Alex, so they swap.',
             shot: 'reveal',
           },
         ],
@@ -52,7 +52,7 @@ export default {
         id: 'orders',
         title: 'Giving good orders',
         blocks: [
-          { p: 'The orders make the game. The best ones are quick, a little silly and fun to watch, and anyone at the table could end up doing them.' },
+          { p: 'The best orders are quick, a little silly and fun to watch, and anyone at the table could end up doing them.' },
           {
             ul: [
               'Name numbers, never people: the King says "2 does…", not "Alex does…".',
@@ -131,10 +131,6 @@ export default {
       note: 'In Local mode nobody knows their number until the reveal, so where the order lands is pure luck. In Nearby mode you can peek at your own card, as in the classic game.',
     },
     faq: [
-      ["How many people do you need for King's Game?", 'Three or more, and it is liveliest with five or more. ChugChug supports 2 to 12 players.'],
-      ['Can the King be part of their own order?', 'In the classic game, no: the King has no number. In ChugChug, in both Local and Nearby mode, the King also gets a hidden number, so they can end up following their own order.'],
-      ['What if someone refuses an order?', 'Agree on a substitute forfeit before you start, and let anyone pass on an order that makes them uncomfortable.'],
-      ["What do you need to play King's Game?", 'A King card and some number cards, numbered chopsticks or paper slips. Or just ChugChug: one phone for everyone, or one each.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -178,7 +174,7 @@ export default {
           },
           {
             example:
-              '举个例子：5 个人，聪明胡萝卜抽到国王，其他 4 个人抽到 1 到 4 号。国王说“1 号和 2 号换座位，到下一轮为止”。大家亮牌，1 号是房主，2 号是勇敢番茄，两人换座位。国王下令时完全不知道会换到谁，这就是好玩的地方。',
+              '举个例子：5 个人，聪明胡萝卜抽到国王，其他 4 个人抽到 1 到 4 号。国王说“1 号和 2 号换座位，到下一轮为止”。大家亮牌，1 号是房主，2 号是勇敢番茄，两人换座位。',
             shot: 'reveal',
           },
         ],
@@ -187,7 +183,7 @@ export default {
         id: 'orders',
         title: '命令怎么出',
         blocks: [
-          { p: '好不好玩，全看命令。好的命令短、有点糗、看着热闹，而且谁抽到都能做。' },
+          { p: '好的命令短、有点糗、看着热闹，而且谁抽到都能做。' },
           {
             ul: [
               '只说号码，不点名：国王只能说“2 号做……”，不能说“小王做……”。',
@@ -266,10 +262,6 @@ export default {
       note: '本机模式里，揭晓之前谁都不知道自己的号码，命令落到谁头上全凭运气；附近联机则可以偷看自己的牌，和传统玩法一样。',
     },
     faq: [
-      ['国王游戏几个人玩合适？', '3 个人以上就能玩，5 个人以上最热闹。吨吨吨支持 2–12 人。'],
-      ['国王会被自己的命令点到吗？', '经典玩法里不会，国王没有号码。吨吨吨的本机和附近联机里，国王也有一个连自己都看不到的号码，所以可能要亲自执行自己的命令。'],
-      ['有人不愿意执行命令怎么办？', '开局前约好替代惩罚，谁觉得不舒服都可以跳过。'],
-      ['玩国王游戏要准备什么？', '一张 K 和几张数字牌，或者写了号码的筷子、纸条。也可以只用吨吨吨：大家共用一部手机，或者每人一部。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -313,7 +305,7 @@ export default {
           },
           {
             example:
-              '舉個例子：5 個人，聰明胡蘿蔔抽到國王，其他 4 個人抽到 1 到 4 號。國王說「1 號和 2 號換座位，到下一輪為止」。大家亮牌，1 號是房主，2 號是勇敢番茄，兩人換座位。國王下令時完全不知道會換到誰，這就是好玩的地方。',
+              '舉個例子：5 個人，聰明胡蘿蔔抽到國王，其他 4 個人抽到 1 到 4 號。國王說「1 號和 2 號換座位，到下一輪為止」。大家亮牌，1 號是房主，2 號是勇敢番茄，兩人換座位。',
             shot: 'reveal',
           },
         ],
@@ -322,7 +314,7 @@ export default {
         id: 'orders',
         title: '命令怎麼出',
         blocks: [
-          { p: '好不好玩，全看命令。好的命令短、有點糗、看起來熱鬧，而且誰抽到都能做。' },
+          { p: '好的命令短、有點糗、看起來熱鬧，而且誰抽到都能做。' },
           {
             ul: [
               '只說號碼，不點名：國王只能說「2 號做……」，不能說「小王做……」。',
@@ -401,10 +393,6 @@ export default {
       note: '本機模式裡，揭曉之前誰都不知道自己的號碼，命令落到誰頭上全憑運氣；附近連線則可以偷看自己的牌，和傳統玩法一樣。',
     },
     faq: [
-      ['國王遊戲幾個人玩合適？', '3 個人以上就能玩，5 個人以上最熱鬧。ChugChug 支援 2–12 人。'],
-      ['國王會被自己的命令點到嗎？', '經典玩法裡不會，國王沒有號碼。ChugChug 的本機和附近連線裡，國王也有一個連自己都看不到的號碼，所以可能要親自執行自己的命令。'],
-      ['有人不願意執行命令怎麼辦？', '開局前約好替代懲罰，誰覺得不舒服都可以跳過。'],
-      ['玩國王遊戲要準備什麼？', '一張 K 和幾張數字牌，或寫了號碼的筷子、紙條。也可以只用 ChugChug：大家共用一支手機，或每人一支。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -448,7 +436,7 @@ export default {
           },
           {
             example:
-              '例：かしこいにんじんがKを引いて王様に。「1番と2番は、次のラウンドまで席を交換！」と命令しました。全員のカードを公開すると、1番はホスト、2番は勇敢なトマト。2人は席を交換します。王様の番号は3番だったので、今回は自分の命令を免れました。誰がどこに座ることになるか、王様にもわからないのがおもしろいところです。',
+              '例：かしこいにんじんがKを引いて王様に。「1番と2番は、次のラウンドまで席を交換！」と命令しました。全員のカードを公開すると、1番はホスト、2番は勇敢なトマト。2人は席を交換します。王様の番号は3番だったので、今回は自分の命令を免れました。',
             shot: 'reveal',
           },
         ],
@@ -457,7 +445,7 @@ export default {
         id: 'orders',
         title: 'いい命令の出し方',
         blocks: [
-          { p: 'ゲームの盛り上がりは命令しだいです。短くて、ちょっとばかばかしくて、見ていて楽しく、しかも誰が当たってもできるものがいちばんです。' },
+          { p: '命令は、短くて、ちょっとばかばかしくて、見ていて楽しく、しかも誰が当たってもできるものがいちばんです。' },
           {
             ul: [
               '名前ではなく番号で：王様は「アレックスが…」ではなく「2番が…」と言います。',
@@ -536,10 +524,6 @@ export default {
       note: '「1台で遊ぶ」では公開まで誰も自分の番号を知らないので、命令が誰に当たるかは完全に運しだい。「近くで遊ぶ」では、定番の遊び方と同じように自分のカードだけをこっそり確認できます。',
     },
     faq: [
-      ['王様ゲームは何人から遊べる？', '3人以上で遊べて、5人以上いるといちばん盛り上がります。ChugChugは2〜12人に対応しています。'],
-      ['王様が自分の命令に当たることはある？', '定番のルールでは王様に番号がないので、ありません。ChugChugでは「1台で遊ぶ」「近くで遊ぶ」のどちらでも王様にもひみつの番号があるので、自分の命令に従うことになる場合もあります。'],
-      ['命令を断りたい人がいたら？', '始める前に代わりの罰ゲームを決めておき、気が進まない命令は誰でもパスできるようにしておきましょう。'],
-      ['王様ゲームに必要なものは？', '王様と番号のくじ。割り箸、トランプ、紙切れで作れます。またはChugChugだけ。全員で1台でも、1人1台でも遊べます。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

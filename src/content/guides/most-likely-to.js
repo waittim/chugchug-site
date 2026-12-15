@@ -58,7 +58,7 @@ export default {
         id: 'why-together',
         title: 'Why everyone points at once',
         blocks: [
-          { p: 'The countdown is the whole trick. If people point one by one, the last few just follow the crowd, and nobody has to own their vote. Pointing at the same moment means every finger is an honest answer, and the reveal is the funny part.' },
+          { p: 'If people point one by one, the last few just follow the crowd. Pointing at the same moment means everyone has to make their own call.' },
           { p: 'That is also why not pointing costs a penalty: otherwise the safest move is to sit out every awkward prompt.' },
         ],
       },
@@ -86,7 +86,7 @@ export default {
             ul: [
               'What the penalty is, and that anyone can swap it for a non-drinking one.',
               'Fingers stay where they land: no switching after "point".',
-              'It\'s a joke, not a verdict. Skip any prompt that would hit a real sore spot for someone at the table.',
+              'Skip any prompt that would hit a real sore spot for someone at the table.',
               'If the same person keeps getting picked, move on to prompts that spread the votes around.',
             ],
           },
@@ -134,11 +134,6 @@ export default {
       note: 'ChugChug brings the prompts and the countdown; counting fingers and handing out penalties is up to your table. To change the intensity, close the game and pick another. You can also cast it to a TV so the whole room sees the prompt.',
     },
     faq: [
-      ['How many players do you need?', 'Three or more. It is best with five to ten, when a vote can really pile up on someone.'],
-      ['What happens in a tie?', 'Everyone tied for the most fingers takes the penalty. That is the rule in the ChugChug app, and it keeps the game moving without a recount.'],
-      ['Can you point at yourself?', 'No. You have to pick someone else, which is what makes it a vote.'],
-      ['What if someone doesn\'t point?', 'They take the penalty too. Otherwise the easy way out is to sit out every awkward prompt.'],
-      ['Is Most Likely To OK for people who just met?', 'Yes, at the Mild level. Its prompts poke fun at harmless quirks, so nobody gets roasted by people they barely know.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -192,7 +187,7 @@ export default {
         id: 'why-together',
         title: '为什么要一起指',
         blocks: [
-          { p: '倒数就是这个游戏的精髓。如果一个一个指，后面的人只会跟着大多数走，谁也不用为自己的选择负责。同一瞬间出手，每根手指都是真心话，揭晓的那一刻才最好笑。' },
+          { p: '如果一个一个指，后面的人只会跟着大多数走。同时出手，每个人只能按自己的想法指。' },
           { p: '这也是没指人也要受罚的原因：不然遇到尴尬的题，最安全的做法就是每次都不出手。' },
         ],
       },
@@ -220,7 +215,7 @@ export default {
             ul: [
               '惩罚是什么；不喝酒的人可以换成别的惩罚。',
               '手指落下就不能改：喊完“指”之后不许换人。',
-              '这是玩笑，不是审判。会戳到某人真实痛处的题，直接跳过。',
+              '会戳到某人真实痛处的题，直接跳过。',
               '如果总是同一个人被指，换几道能分散票数的题。',
             ],
           },
@@ -259,7 +254,7 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩公开处刑：780 多道题，自带倒数',
       intro:
-        '吨吨吨把一副公开处刑题卡和倒数器装进了一部 iPhone 或 iPad。选好强度，把手机横过来放在桌子中间就能开始。不需要联网，也不用注册账号。',
+        '选好强度，把 iPhone 或 iPad 横过来放在桌子中间就能开始。不需要联网，也不用注册账号。',
       steps: [
         { shot: 'question', title: '读出题目', body: '在首页点“公开处刑”，选一个强度：人畜无害、友尽边缘或全员恶人。把手机放在大家都看得到的地方，由一个人大声读题。' },
         { shot: 'countdown', title: '点“3, 2, 1”', body: '手机替全桌倒数，谁也没法等别人先出手再跟票。' },
@@ -268,11 +263,6 @@ export default {
       note: '吨吨吨负责出题和倒数，数票和惩罚由你们自己来。想换强度，退出后重新选一个就行。也可以投屏到电视上，让全场都看到题目。',
     },
     faq: [
-      ['几个人玩合适？', '3 个人以上就能玩，5 到 10 个人最好，票数才能真正“堆”到某个人身上。'],
-      ['平票怎么办？', '并列最多的人一起受罚。吨吨吨里就是这么规定的，不用重新投票，节奏不断。'],
-      ['可以指自己吗？', '不可以。必须指别人，这样才算投票。'],
-      ['有人不指怎么办？', '没指人的人也要受罚。不然遇到尴尬的题，大家都会选择不出手。'],
-      ['刚认识的朋友也能玩吗？', '能，选“人畜无害”就行。这一档只调侃无伤大雅的小怪癖，不会被不熟的人吐槽到下不来台。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -326,7 +316,7 @@ export default {
         id: 'why-together',
         title: '為什麼要一起指',
         blocks: [
-          { p: '倒數就是這個遊戲的精髓。如果一個一個指，後面的人只會跟著大多數走，誰也不用為自己的選擇負責。同一瞬間出手，每根手指都是真心話，揭曉的那一刻才最好笑。' },
+          { p: '如果一個一個指，後面的人只會跟著大多數走。同時出手，每個人只能照自己的想法指。' },
           { p: '這也是沒指人也要受罰的原因：不然遇到尷尬的題，最安全的做法就是每次都不出手。' },
         ],
       },
@@ -354,7 +344,7 @@ export default {
             ul: [
               '懲罰是什麼；不喝酒的人可以換成別的懲罰。',
               '手指落下就不能改：喊完「指」之後不准換人。',
-              '這是玩笑，不是審判。會戳到某人真實痛處的題，直接跳過。',
+              '會戳到某人真實痛處的題，直接跳過。',
               '如果總是同一個人被指，換幾道能分散票數的題。',
             ],
           },
@@ -393,7 +383,7 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩公開處刑：780 多道題，自帶倒數',
       intro:
-        'ChugChug 把一副公開處刑題卡和倒數器裝進了一支 iPhone 或 iPad。選好強度，把手機橫過來放在桌子中間就能開始。不需要連網，也不用註冊帳號。',
+        '選好強度，把 iPhone 或 iPad 橫過來放在桌子中間就能開始。不需要連網，也不用註冊帳號。',
       steps: [
         { shot: 'question', title: '讀出題目', body: '在首頁點「公開處刑」，選一個強度：人畜無害、友盡邊緣或全員惡人。把手機放在大家都看得到的地方，由一個人大聲讀題。' },
         { shot: 'countdown', title: '點「3, 2, 1」', body: '手機替全桌倒數，誰也沒辦法等別人先出手再跟票。' },
@@ -402,11 +392,6 @@ export default {
       note: 'ChugChug 負責出題和倒數，數票和懲罰由你們自己來。想換強度，退出後重新選一個就行。也可以投放到電視上，讓全場都看到題目。',
     },
     faq: [
-      ['幾個人玩合適？', '3 個人以上就能玩，5 到 10 個人最好，票數才能真正「堆」到某個人身上。'],
-      ['平手怎麼辦？', '並列最多的人一起受罰。ChugChug 裡就是這麼規定的，不用重新投票，節奏不斷。'],
-      ['可以指自己嗎？', '不可以。必須指別人，這樣才算投票。'],
-      ['有人不指怎麼辦？', '沒指人的人也要受罰。不然遇到尷尬的題，大家都會選擇不出手。'],
-      ['剛認識的朋友也能玩嗎？', '能，選「人畜無害」就行。這一檔只調侃無傷大雅的小怪癖，不會被不熟的人吐槽到下不了台。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -460,7 +445,7 @@ export default {
         id: 'why-together',
         title: 'なぜ全員いっせいに指差すのか',
         blocks: [
-          { p: 'カウントダウンこそがこのゲームの肝です。1人ずつ指差すと、後の人はみんなに合わせるだけになり、誰も自分の票に責任を持たなくなります。同時に指差せば、どの指も本音の答え。そして答え合わせの瞬間がいちばん盛り上がります。' },
+          { p: '1人ずつ指差すと、後の人はみんなに合わせるだけになります。同時に指差せば、全員が自分の判断で選ぶしかありません。' },
           { p: '指差さなかった人も罰ゲームになるのは、そのためです。そうしないと、気まずいお題のたびに黙って見ているのがいちばん安全になってしまいます。' },
         ],
       },
@@ -488,7 +473,7 @@ export default {
             ul: [
               '罰ゲームの内容と、お酒を飲まない罰ゲームにいつでも替えてよいこと。',
               '合図のあとは指を動かさない。乗り換えはなしです。',
-              'あくまで冗談で、本気の評価ではありません。誰かが本当に気にしていることに触れるお題は飛ばします。',
+              '誰かが本当に気にしていることに触れるお題は飛ばします。',
               '同じ人ばかり選ばれるなら、票がばらけそうなお題に進みましょう。',
             ],
           },
@@ -536,11 +521,6 @@ export default {
       note: 'ChugChugが受け持つのはお題とカウントダウンまで。指を数えて罰ゲームを決めるのはみんなの役目です。レベルを変えるときは、ゲームを閉じて選び直します。テレビに映せば、部屋の全員でお題を読めます。',
     },
     faq: [
-      ['何人で遊べる？', '3人から遊べます。いちばん盛り上がるのは5〜10人で、票が1人に集中する瞬間が生まれます。'],
-      ['同数のときは？', 'いちばん多く指された人が複数いたら、全員が罰ゲームです。ChugChugのルールでもそうなっていて、数え直さずにテンポよく進められます。'],
-      ['自分を指差してもいい？', 'いいえ。必ずほかの誰かを選びます。だからこそ投票になります。'],
-      ['指差さなかった人は？', 'その人も罰ゲームです。そうしないと、気まずいお題のたびに黙っているのがいちばん楽になってしまいます。'],
-      ['初対面同士でも遊べる？', 'はい。マイルドのお題は相手のいいところを選ぶものばかりなので、よく知らない人からいじられる心配はありません。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

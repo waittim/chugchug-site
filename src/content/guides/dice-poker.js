@@ -114,10 +114,6 @@ export default {
       note: 'Playing on two phones? Choose Nearby multiplayer and pick an opponent in the same room for a one-on-one duel. You each roll on your own phone without pressing at the same time, and the saving rules are the same. Nearby phones connect over the local network. There is also Solo Mode, for practising rolls and locks on your own.',
     },
     faq: [
-      ['Is Lucky the same as poker dice?', 'It uses the same idea, five dice making poker hands, with its own duel rules: no straights, 1s are high, and the player behind keeps rerolling to save until a save fails.'],
-      ['What if both players roll the same hand?', 'If the first roll is a complete tie, both players roll again from scratch. During a save, matching the leader is not enough: a tie counts as a failed save.'],
-      ['Do straights count?', 'No. In Lucky only matching faces count, so 2, 3, 4, 5, 6 is a High Card.'],
-      ['Can I practise on my own?', 'Yes. Solo Mode in ChugChug lets you roll, lock and reroll by yourself to get a feel for the hands.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -230,10 +226,6 @@ export default {
       note: '想每人用自己的手机？选“附近联机”，在同一个房间里选一位对手开始 1v1。各自在自己的手机上摇，不用同时按，救场规则完全一样。附近的手机通过本地网络连接。另外还有“单人模式”，可以一个人练习掷骰和锁骰，熟悉牌型。',
     },
     faq: [
-      ['Lucky 和一般的骰子扑克一样吗？', '思路一样，都是用 5 颗骰子组成扑克牌型，但 Lucky 有自己的对决规则：没有顺子，1 点最大，落后的一方不断重摇救场，直到有人失败。'],
-      ['双方牌型一样大怎么办？', '第一次摇就完全打平，双方全部重摇。救场时和对方打平不算赢，算救场失败。'],
-      ['顺子算牌型吗？', '不算。Lucky 只看相同的点数，2、3、4、5、6 只是散牌。'],
-      ['可以一个人练习吗？', '可以。吨吨吨的“单人模式”可以一个人摇骰、锁骰、重摇，熟悉各种牌型。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -347,10 +339,6 @@ export default {
       note: '想每人用自己的手機？選「附近連線」，在同一個房間裡選一位對手開始 1v1。各自在自己的手機上搖，不用同時按，救場規則完全一樣。附近的手機透過區域網路連線。另外還有「單人模式」，可以一個人練習擲骰和鎖骰，熟悉牌型。',
     },
     faq: [
-      ['Lucky 和一般的骰子撲克一樣嗎？', '思路一樣，都是用 5 顆骰子組成撲克牌型，但 Lucky 有自己的對決規則：沒有順子，1 點最大，落後的一方不斷重搖救場，直到有人失敗。'],
-      ['雙方牌型一樣大怎麼辦？', '第一次搖就完全平手，雙方全部重搖。救場時和對方平手不算贏，算救場失敗。'],
-      ['順子算牌型嗎？', '不算。Lucky 只看相同的點數，2、3、4、5、6 只是散牌。'],
-      ['可以一個人練習嗎？', '可以。ChugChug 的「單人模式」可以一個人搖骰、鎖骰、重搖，熟悉各種牌型。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -464,10 +452,6 @@ export default {
       note: '2台で遊ぶなら「近くのマルチプレイ」を選び、同じルームにいる相手を選んで1対1で対戦します。それぞれが自分のスマホで振るので、同時に押す必要はなく、逆転のルールは同じです。近くの端末どうしはローカルネットワークでつながります。ひとりで出目の固定や振り直しを練習できる「ひとりで練習」もあります。',
     },
     faq: [
-      ['Luckyはポーカーダイスと同じ？', 'サイコロ5個でポーカーの役を作るアイデアは同じですが、対決のルールは独自です。ストレートはなく、1がいちばん強く、負けている側が逆転に失敗するまで振り直しを続けます。'],
-      ['2人の役がまったく同じだったら？', '最初の役が完全に同じなら、2人とも最初から振り直します。逆転のときは、相手と同じ強さでは足りず、引き分けは逆転失敗になります。'],
-      ['ストレートは役になる？', 'いいえ。Luckyではそろった目だけが役になるので、2、3、4、5、6はハイカードです。'],
-      ['ひとりで練習できる？', 'はい。ChugChugの「ひとりで練習」なら、ひとりで振って、固定して、振り直して、役の感覚をつかめます。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

@@ -22,7 +22,7 @@ export default {
     },
     h1: 'Card Drinking Games: Kings Cup, Xiaojie Pai and Higher or Lower',
     lead:
-      'One deck of cards is enough for a whole night. In Kings Cup and its Chinese cousin Xiaojie Pai (小姐牌), every rank from Ace to King has its own rule. Higher or Lower is even simpler: guess whether the next card beats the last one.',
+      'In Kings Cup and its Chinese cousin Xiaojie Pai (小姐牌), every rank from Ace to King has its own rule. Higher or Lower is even simpler: guess whether the next card beats the last one.',
     hook: 'No deck? Your phone is one.',
     facts: [
       ['Players', '2 or more; 4 to 8 is best for Kings Cup'],
@@ -119,7 +119,7 @@ export default {
               'Example: the 8 of hearts is up. The first player calls higher, and the 8 of spades comes out: a tie, so they drink. From the 8, lower brings the 5 of diamonds, and from the 5, higher brings the 6 of clubs. Both calls are right.',
             shot: 'history',
           },
-          { p: 'Some groups play Ace high instead, or let a tie off without a drink. Decide before the first card.' },
+          { p: 'Some groups play Ace high instead, or let a tie off without a drink.' },
         ],
       },
       {
@@ -151,8 +151,6 @@ export default {
     faq: [
       ['What is the difference between Kings Cup and Xiaojie Pai?', 'Both give every rank its own rule. Kings Cup has the King\'s Cup in the middle and a Mate on the 8. Xiaojie Pai, played in China, Hong Kong and Taiwan, centres on the 2, a companion who drinks with whoever is punished, and adds party mini-games like Camera and the Madman.'],
       ['Do you use the jokers?', 'No. All three games use the 52 standard cards. In ChugChug, turn off Include Jokers in settings.'],
-      ['What happens on a tie in Higher or Lower?', 'The usual rule is that a tie counts as a wrong call, so the guesser drinks. Some groups let it go instead. Agree before you start.'],
-      ['Which way do the Jack and Queen go?', 'In the Shenzhen version of Xiaojie Pai, the Jack is the player on your left and the Queen on your right. Dajie Pai swaps them, and Taiwanese groups are split about half and half.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -172,7 +170,7 @@ export default {
     },
     h1: '扑克喝酒游戏：小姐牌、大姐牌和猜大小怎么玩',
     lead:
-      '一副扑克就能玩一整晚。最流行的是小姐牌，也叫陪酒员：大家轮流抽牌，A 到 K 每张牌对应一条规则，抽到什么就做什么；大姐牌是它近几年流行的变体。人少、想简单点的话，可以玩猜大小。',
+      '扑克喝酒游戏里最流行的是小姐牌，也叫陪酒员：大家轮流抽牌，A 到 K 每张牌对应一条规则，抽到什么就做什么；大姐牌是它近几年流行的变体。人少、想简单点的话，可以玩猜大小。',
     hook: '没带扑克？手机就是一副牌。',
     facts: [
       ['人数', '2 人以上，小姐牌 4 到 8 人最合适'],
@@ -234,7 +232,6 @@ export default {
               'K：除了“国王定规则”，常见的还有左右两边一起喝，或者国王杯：前三张 K 各往桌子中间的空杯里倒一点酒，抽到第四张 K 的人把它喝掉。',
               '3 和 7：3 有的地方玩“拍三”，规则和逢 7 过一样，只是换成 3；7 有的地方把含 7 的数字（比如 17、27、70）也算进去。',
               '台湾常见版本里，4、5、6、8 是可以收起来留着用的牌：4 变成免死金牌，被罚时拿出来抵一次；6 是摸鼻子。',
-              '规则各地不同，开局前先说好按哪一版玩。',
             ],
           },
         ],
@@ -272,7 +269,7 @@ export default {
               '举个例子：第一张是黑桃 3，第二个人猜“大”，翻出梅花 4，猜对；第三个人从 4 猜“大”，翻出方块 3，猜错喝；下一个人从 3 猜“小”，翻出方块 A，A 最小，猜对；再下一个人从 A 猜“大”，翻出方块 K，又猜对了。',
             shot: 'history',
           },
-          { p: '也有人把 A 当最大，或者点数一样不用喝，开局前说好就行。' },
+          { p: '也有人把 A 当最大，或者点数一样不用喝。' },
         ],
       },
     ],
@@ -289,10 +286,7 @@ export default {
       note: '想要牌上直接写好惩罚？试试吨吨吨里的“Chug牌”：每抽一张，都自带一条惩罚。',
     },
     faq: [
-      ['小姐牌和大姐牌有什么区别？', '大姐牌是小姐牌的变体：2 从小姐变成大姐，可以指定别人用任何方式陪自己喝；4、7、10 分别换成撕纸条、逢 7 不过和美杜莎；J 和 Q 的方向也反过来。'],
       ['小姐牌要不要大小王？', '不要，只用 52 张标准牌。在吨吨吨里，到设置里关掉“加入大小王”就行。'],
-      ['J 和 Q 到底哪边喝？', '各地不一样。深圳常见 J 左 Q 右，大姐牌是 J 右 Q 左。开局前说好，以你们这桌为准。'],
-      ['猜大小点数一样怎么算？', '常见的算法是算猜错，要喝；也有人约定点数一样不用喝。开局前说好就行。'],
       ['不喝酒能玩吗？', '可以。“喝”可以换成喝饮料，或者把每次罚酒换成一个真心话或大冒险。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
@@ -313,7 +307,7 @@ export default {
     },
     h1: '撲克喝酒遊戲：小姐牌、大姐牌和猜大小怎麼玩',
     lead:
-      '一副撲克牌就能玩一整晚。最流行的是小姐牌，也叫陪酒員：大家輪流抽牌，A 到 K 每張牌對應一條規則，抽到什麼就做什麼；大姐牌是它近幾年流行的變體。人少、想簡單一點的話，可以玩猜大小。',
+      '撲克牌喝酒遊戲裡最流行的是小姐牌，也叫陪酒員：大家輪流抽牌，A 到 K 每張牌對應一條規則，抽到什麼就做什麼；大姐牌是它近幾年流行的變體。人少、想簡單一點的話，可以玩猜大小。',
     hook: '沒帶撲克牌？手機就是一副牌。',
     facts: [
       ['人數', '2 人以上，小姐牌 4 到 8 人最適合'],
@@ -376,7 +370,6 @@ export default {
               'K：有些人玩國王杯，前三張 K 各往桌子中間的空杯倒一點酒，抽到第四張 K 的人把它喝掉；中國大陸常見的則是「國王」，第一個抽到 K 的人定一條規則，之後抽到 K 的人照做。',
               '3 有人玩「拍三」，規則和拍七一樣，只是換成 3。',
               '深圳常見的版本裡，4 是摸鼻子、6 是扭一扭，7 只算個位是 7 和 7 的倍數；10 神經病則是誰都不能跟他說話。',
-              '規則各地不同，開局前先說好照哪一版玩。',
             ],
           },
         ],
@@ -414,7 +407,7 @@ export default {
               '舉個例子：第一張是黑桃 9，第二個人猜「大」，翻出紅心 6，猜錯喝；第三個人從 6 猜「大」，翻出梅花 K，猜對；下一個人從 K 猜「小」，翻出紅心 J，也猜對。',
             shot: 'history',
           },
-          { p: '也有人把 A 當最大，或者點數一樣不用喝，開局前說好就好。' },
+          { p: '也有人把 A 當最大，或者點數一樣不用喝。' },
         ],
       },
     ],
@@ -431,10 +424,7 @@ export default {
       note: '想要牌上直接寫好懲罰？試試 ChugChug 裡的「Chug牌」：每抽一張，都附帶一條懲罰。',
     },
     faq: [
-      ['小姐牌和大姐牌有什麼不同？', '大姐牌是小姐牌的變體：2 從陪酒員變成大姐，可以指定別人用任何方式陪自己喝；4、7、10 分別換成撕紙條、逢 7 不過和美杜莎；J 和 Q 的方向也反過來。'],
       ['小姐牌要不要鬼牌？', '不要，只用 52 張標準牌。在 ChugChug 裡，到設定關掉「加入大小王」就好。'],
-      ['J 和 Q 到底哪邊喝？', '各地不一樣，台灣兩種玩法都有，大姐牌則是 J 右 Q 左。開局前說好，以你們這桌為準。'],
-      ['猜大小點數一樣怎麼算？', '常見的算法是算猜錯，要喝；也有人約定點數一樣不用喝。開局前說好就好。'],
       ['不喝酒能玩嗎？', '可以。「喝」可以換成喝飲料，或者把每次罰酒換成一個真心話或大冒險。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
@@ -455,7 +445,7 @@ export default {
     },
     h1: 'トランプの飲みゲーム：キングスカップ、小姐牌、ハイ&ロー',
     lead:
-      'トランプが1組あれば、ひと晩じゅう遊べます。キングスカップと、その中国版の小姐牌（シャオジエパイ）では、Aから Kまでのカードそれぞれにルールがあります。ハイ&ローはもっとシンプルで、次のカードが前のカードより大きいか小さいかを当てるだけです。',
+      'キングスカップと、その中国版の小姐牌（シャオジエパイ）では、Aから Kまでのカードそれぞれにルールがあります。ハイ&ローはもっとシンプルで、次のカードが前のカードより大きいか小さいかを当てるだけです。',
     hook: 'トランプがない？ スマホがトランプになります。',
     facts: [
       ['人数', '2人以上、キングスカップは4〜8人がおすすめ'],
@@ -552,7 +542,7 @@ export default {
               '例：最初のカードはダイヤのJ。次の人が「ロー」と言うとダイヤの10が出て、正解。10から「ハイ」でハートのQ、これも正解。Qから「ハイ」と言った人がめくるとハートのA。Aはいちばん小さいので外れで、その人が飲みます。',
             shot: 'history',
           },
-          { p: 'Aをいちばん大きい数にしたり、同じ数なら飲まなくてよいことにしたりするグループもあります。最初の1枚の前に決めておきましょう。' },
+          { p: 'Aをいちばん大きい数にしたり、同じ数なら飲まなくてよいことにしたりするグループもあります。' },
         ],
       },
       {
@@ -584,8 +574,6 @@ export default {
     faq: [
       ['キングスカップと小姐牌の違いは？', 'どちらもカードの数字ごとにルールがあります。キングスカップは真ん中のコップと、8の相棒が特徴。中国本土、香港、台湾で遊ばれる小姐牌は、罰を受ける人と一緒に飲む2の「お酌係」が中心で、カメラや変人などのミニゲームが加わります。'],
       ['ジョーカーは使う？', '使いません。3つとも普通の52枚で遊びます。ChugChugでは、設定で「ジョーカーを入れる」をオフにしてください。'],
-      ['ハイ&ローで同じ数が出たら？', '外れとして扱い、宣言した人が飲むのが一般的です。見逃すグループもあるので、始める前に決めておきましょう。'],
-      ['小姐牌のJとQはどっちが左？', '深圳の小姐牌ではJが左隣、Qが右隣です。大姐牌では逆になり、台湾ではグループによって半々に分かれます。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

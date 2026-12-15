@@ -23,7 +23,7 @@ export default {
     },
     h1: 'The 36 Questions: How to Do Them Together',
     lead:
-      'The 36 questions come from a psychology study on how two people get close. You take turns answering questions that start light and grow more personal, over about 45 minutes. No winners, no points: just a conversation most people don\'t have on their own.',
+      'The 36 questions come from a psychology study on how two people get close. You take turns answering questions that start light and grow more personal, over about 45 minutes. No winners, no points.',
     hook: 'Put your phones down, except this one. All 36 questions, in order.',
     facts: [
       ['Players', '2'],
@@ -37,7 +37,7 @@ export default {
         title: 'Where the questions come from',
         blocks: [
           { p: 'In 1997, psychologist Arthur Aron and his colleagues published a study on creating closeness between strangers. Pairs of students took turns with three sets of questions, each set more personal than the last, and reported feeling much closer afterwards than pairs who only made small talk.' },
-          { p: 'The questions became famous in 2015, when a New York Times "Modern Love" essay tried them on a date. Since then, couples, friends and first dates have used them as a way into a deeper conversation.' },
+          { p: 'The questions became famous in 2015, when a New York Times "Modern Love" essay tried them on a date.' },
         ],
       },
       {
@@ -55,7 +55,7 @@ export default {
           },
           {
             example:
-              'Example: the first question is "Given the choice of anyone in the world, whom would you want as a dinner guest?" Alex says a grandparent they never met; Jordan says a chef. The follow-up questions write themselves, and that is the point.',
+              'Example: the first question is "Given the choice of anyone in the world, whom would you want as a dinner guest?" Alex says a grandparent they never met; Jordan says a chef. The follow-up questions write themselves.',
             shot: 'question',
           },
         ],
@@ -103,10 +103,8 @@ export default {
     },
     faq: [
       ['Do the 36 questions make you fall in love?', 'Not by magic. The study measured closeness, not love, and it found that the questions reliably make two people feel closer. Whether that turns into more is up to you.'],
-      ['How long does it take?', 'About 45 minutes, roughly 15 for each set. There is no rush: some pairs spend longer on a single question.'],
       ['Do we have to answer every question?', 'No. Skip anything that feels like too much. In ChugChug you can jump to any question, and skipped questions in earlier sets don\'t block the end.'],
-      ['Can friends do the 36 questions?', 'Yes. The original study paired up strangers, and the questions work just as well for friends who want to know each other better.'],
-      ['How long is the eye contact at the end?', 'The ChugChug app sets a three-minute timer. Many people find it the strangest and most memorable part.'],
+      ['How long is the eye contact at the end?', 'The ChugChug app sets a three-minute timer.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
     cta: {
@@ -126,7 +124,7 @@ export default {
     },
     h1: '36问怎么玩：两个人，36 个问题',
     lead:
-      '36问来自一项关于“人和人怎样变亲近”的心理学研究。两个人轮流回答问题，从轻松的开始，越问越走心，大约 45 分钟。没有输赢，也不计分，只是一场平时很难聊到的对话。',
+      '36问来自一项关于“人和人怎样变亲近”的心理学研究。两个人轮流回答问题，从轻松的开始，越问越走心，大约 45 分钟。没有输赢，也不计分。',
     hook: '放下别的手机，只留这一部。36 个问题，按顺序来。',
     facts: [
       ['人数', '2 人'],
@@ -140,7 +138,7 @@ export default {
         title: '这 36 个问题从哪来',
         blocks: [
           { p: '1997 年，心理学家亚瑟·阿伦（Arthur Aron）和同事发表了一项研究，探讨怎样让陌生人之间产生亲近感。两两一组的学生轮流回答三组问题，一组比一组私密；结束后，他们感到的亲近程度明显高于只是闲聊的对照组。' },
-          { p: '2015 年，《纽约时报》“Modern Love”专栏的一篇文章记录了作者在约会时试这些问题，36问由此走红。从那以后，情侣、朋友和第一次约会的人都拿它来开启一场更深的对话。' },
+          { p: '2015 年，《纽约时报》“Modern Love”专栏的一篇文章记录了作者在约会时试这些问题，36问由此走红。' },
         ],
       },
       {
@@ -158,7 +156,7 @@ export default {
           },
           {
             example:
-              '举个例子：第一个问题是“如果可以在世界上所有人中任意选择，你想邀请谁共进晚餐？”小安说想见一位从没见过的祖辈，阿杰说想请一位厨师。接下来想问的问题自然就冒出来了，这正是 36问的用意。',
+              '举个例子：第一个问题是“如果可以在世界上所有人中任意选择，你想邀请谁共进晚餐？”小安说想见一位从没见过的祖辈，阿杰说想请一位厨师。接下来想问的问题自然就冒出来了。',
             shot: 'question',
           },
         ],
@@ -206,10 +204,8 @@ export default {
     },
     faq: [
       ['36问真的能让人相爱吗？', '没那么神奇。研究测量的是亲近感，不是爱情，结论是这些问题确实能让两个人感觉更亲近。之后会不会发展成别的，要看你们自己。'],
-      ['要玩多久？', '大约 45 分钟，每组 15 分钟左右。不用赶，有人一个问题就能聊很久。'],
       ['每个问题都必须回答吗？', '不用。觉得太难就跳过。在吨吨吨里可以跳到任意一问，前面组里跳过的问题不影响进入最后环节。'],
-      ['朋友之间可以玩吗？', '可以。原研究本来就是让陌生人两两配对，想更了解彼此的朋友也同样适合。'],
-      ['最后要对视多久？', '吨吨吨设的是 3 分钟计时。很多人觉得这是整个过程里最奇妙、也最难忘的部分。'],
+      ['最后要对视多久？', '吨吨吨设的是 3 分钟计时。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
     cta: {
@@ -229,7 +225,7 @@ export default {
     },
     h1: '36問怎麼玩：兩個人，36 個問題',
     lead:
-      '36問來自一項關於「人和人怎樣變親近」的心理學研究。兩個人輪流回答問題，從輕鬆的開始，越問越走心，大約 45 分鐘。沒有輸贏，也不計分，只是一場平時很難聊到的對話。',
+      '36問來自一項關於「人和人怎樣變親近」的心理學研究。兩個人輪流回答問題，從輕鬆的開始，越問越走心，大約 45 分鐘。沒有輸贏，也不計分。',
     hook: '放下別的手機，只留這一支。36 個問題，按順序來。',
     facts: [
       ['人數', '2 人'],
@@ -243,7 +239,7 @@ export default {
         title: '這 36 個問題從哪來',
         blocks: [
           { p: '1997 年，心理學家亞瑟·阿倫（Arthur Aron）和同事發表了一項研究，探討怎樣讓陌生人之間產生親近感。兩兩一組的學生輪流回答三組問題，一組比一組私密；結束後，他們感到的親近程度明顯高於只是閒聊的對照組。' },
-          { p: '2015 年，《紐約時報》「Modern Love」專欄的一篇文章記錄了作者在約會時試這些問題，36問因此爆紅。從那以後，情侶、朋友和第一次約會的人都拿它來開啟一場更深的對話。' },
+          { p: '2015 年，《紐約時報》「Modern Love」專欄的一篇文章記錄了作者在約會時試這些問題，36問因此爆紅。' },
         ],
       },
       {
@@ -261,7 +257,7 @@ export default {
           },
           {
             example:
-              '舉個例子：第一個問題是「如果可以在世界上所有人中任意選擇，你想邀請誰共進晚餐？」小安說想見一位從沒見過的祖輩，阿杰說想請一位廚師。接下來想問的問題自然就冒出來了，這正是 36問的用意。',
+              '舉個例子：第一個問題是「如果可以在世界上所有人中任意選擇，你想邀請誰共進晚餐？」小安說想見一位從沒見過的祖輩，阿杰說想請一位廚師。接下來想問的問題自然就冒出來了。',
             shot: 'question',
           },
         ],
@@ -309,10 +305,8 @@ export default {
     },
     faq: [
       ['36問真的能讓人相愛嗎？', '沒那麼神奇。研究測量的是親近感，不是愛情，結論是這些問題確實能讓兩個人感覺更親近。之後會不會發展成別的，要看你們自己。'],
-      ['要玩多久？', '大約 45 分鐘，每組 15 分鐘左右。不用趕，有人一個問題就能聊很久。'],
       ['每個問題都必須回答嗎？', '不用。覺得太難就跳過。在 ChugChug 裡可以跳到任意一問，前面組裡跳過的問題不影響進入最後環節。'],
-      ['朋友之間可以玩嗎？', '可以。原研究本來就是讓陌生人兩兩配對，想更了解彼此的朋友也同樣適合。'],
-      ['最後要對視多久？', 'ChugChug 設的是 3 分鐘計時。很多人覺得這是整個過程裡最奇妙、也最難忘的部分。'],
+      ['最後要對視多久？', 'ChugChug 設的是 3 分鐘計時。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
     cta: {
@@ -332,7 +326,7 @@ export default {
     },
     h1: '36の質問のやり方：ふたりで向き合う対話ゲーム',
     lead:
-      '「36の質問」は、ふたりの人が親しくなる過程を調べた心理学の研究から生まれました。最初は軽く、だんだん踏み込んでいく質問に、約45分かけて交互に答えていきます。勝ち負けも点数もなし。ふだんなかなかできない会話をするためのものです。',
+      '「36の質問」は、ふたりの人が親しくなる過程を調べた心理学の研究から生まれました。最初は軽く、だんだん踏み込んでいく質問に、約45分かけて交互に答えていきます。勝ち負けも点数もありません。',
     hook: 'スマホは置いて、この1台だけ。36問すべてを順番に。',
     facts: [
       ['人数', '2人'],
@@ -346,7 +340,7 @@ export default {
         title: '質問の由来',
         blocks: [
           { p: '1997年、心理学者アーサー・アロンらは、初対面の人どうしに親しさを生み出す研究を発表しました。学生のペアに、だんだん踏み込んでいく3つのセットの質問に交互に答えてもらったところ、雑談だけをしたペアよりもずっと親しくなったと感じたのです。' },
-          { p: 'この質問が広く知られるようになったのは2015年。ニューヨーク・タイムズのコラム「Modern Love」で、筆者が実際にデートで試したエッセイが話題になりました。それ以来、カップルや友達、初デートのふたりが、深い会話のきっかけとして使っています。' },
+          { p: 'この質問が広く知られるようになったのは2015年。ニューヨーク・タイムズのコラム「Modern Love」で、筆者が実際にデートで試したエッセイが話題になりました。' },
         ],
       },
       {
@@ -364,7 +358,7 @@ export default {
           },
           {
             example:
-              '例：最初の質問は「世界中の誰とでも夕食を一緒にできるなら、誰を招きたいですか？」。アオイは会ったことのない祖父母と答え、ミナトは料理人と答えました。「どうしてその人？」と自然に話が広がります。それこそがこの質問のねらいです。',
+              '例：最初の質問は「世界中の誰とでも夕食を一緒にできるなら、誰を招きたいですか？」。アオイは会ったことのない祖父母と答え、ミナトは料理人と答えました。「どうしてその人？」と自然に話が広がります。',
             shot: 'question',
           },
         ],
@@ -412,10 +406,8 @@ export default {
     },
     faq: [
       ['36の質問で本当に恋に落ちる？', '魔法ではありません。研究で測ったのは恋愛感情ではなく親しさで、この質問がふたりの距離を確かに縮めることがわかりました。その先どうなるかは、ふたりしだいです。'],
-      ['どれくらい時間がかかる？', '約45分、1セット15分くらいが目安です。急ぐ必要はありません。1つの質問にじっくり時間をかけるふたりもいます。'],
       ['全部の質問に答えないといけない？', 'いいえ。答えにくい質問は飛ばしてかまいません。ChugChugではどの質問にも移動でき、前のセットで飛ばした質問があっても最後まで進めます。'],
-      ['友達どうしでもできる？', 'はい。もとの研究は初対面の人どうしのペアで行われたもので、お互いをもっと知りたい友達どうしにもぴったりです。'],
-      ['最後の見つめ合いはどれくらい？', 'ChugChugでは3分のタイマーが用意されています。いちばん不思議で、いちばん記憶に残る時間だと感じる人も多いです。'],
+      ['最後の見つめ合いはどれくらい？', 'ChugChugでは3分のタイマーが用意されています。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {

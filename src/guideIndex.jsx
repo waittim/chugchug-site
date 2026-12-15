@@ -85,7 +85,6 @@ const GuideIndexPage = ({ initialLang } = {}) => {
             <span className="guide-title__sub">{ui.index_sub.replace('{n}', String(GUIDE_INDEX.length))}</span>
           </h1>
           <span className="hero-rule" aria-hidden="true" />
-          <p className="guide-lead">{ui.index_lead}</p>
         </header>
 
         <ul className="guide-index__list">

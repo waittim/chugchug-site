@@ -25,7 +25,7 @@ export default {
     h1: 'Heads Up Rules: Charades with the Phone on Your Forehead',
     lead:
       'In Heads Up style charades, the guesser holds a phone to their forehead with the word facing out. Everyone else can see it; the guesser can\'t. Your team describes, acts or hums it, you shout guesses, and you tilt the phone to score before the timer runs out.',
-    hook: 'Phone on your forehead. Over 5,600 words on your phone.',
+    hook: 'Hold the phone to your forehead. Over 5,600 words to guess.',
     facts: [
       ['Players', '2 or more, best in teams'],
       ['You need', 'One phone'],
@@ -101,21 +101,18 @@ export default {
       id: 'in-the-app',
       title: 'Play Heads Up in ChugChug: over 5,600 words in 12 categories',
       intro:
-        'ChugChug turns one iPhone or iPad into the cards and the timer. Pick a category, hold the phone to your forehead, and tilt to score. No internet or account needed.',
+        'Pick a category, hold the iPhone or iPad to your forehead, and tilt to score. No internet or account needed.',
       steps: [
         { shot: 'round', title: 'Pick a category and the time', body: 'Tap Heads Up on the home screen and choose one of 12 categories, or Random Mode to mix them all. Set the round from 1 to 5 minutes and tap Start Round.' },
         { shot: 'word', title: 'Your team gives clues', body: 'Hold the phone sideways on your forehead, screen facing your team. Once it is upright, a 3, 2, 1 countdown starts and the first word appears for your team to read.' },
         { shot: 'correct', title: 'Got it? Tilt down', body: 'When you guess it, tilt the screen down toward the floor: it flashes green, scores a point, and the next word comes up.' },
         { shot: 'pass', title: 'Stuck? Tilt up to pass', body: 'Tilt the screen up toward the ceiling: it flashes red and skips to the next word. Passed words show as misses in the results.' },
-        { shot: 'results', title: 'See your score', body: 'When time is up, the phone shows how many you got right and lists every word, ticked or crossed, so the team can relive the misses.' },
+        { shot: 'results', title: 'See your score', body: 'When time is up, the phone shows how many you got right and lists every word, ticked or crossed.' },
       ],
       note: 'Prefer your own words? Custom Words takes one word or phrase per line, typed in or imported from a .txt file. On iPad, lock the screen rotation in Control Center first so the tilt is read correctly.',
     },
     faq: [
-      ['How many players do you need?', 'Two is enough: one guesses, one gives clues. With four or more, split into teams and keep score.'],
-      ['Which way do you tilt?', 'Screen down toward the floor for correct, screen up toward the ceiling to pass. Bring the phone back upright before the next word.'],
       ['How long is a round?', 'Anything from 1 to 5 minutes in ChugChug. One minute is quick and frantic; three minutes suits most groups.'],
-      ['Can we use our own words?', 'Yes. Custom Words in ChugChug takes your own list, one word or phrase per line, and you can import it from a .txt file.'],
       ['Is this the same as charades?', 'It is charades with a twist: in classic charades the actor knows the word and the team guesses; here the guesser wears the word and the whole team gives clues, talking allowed.'],
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
     ],
@@ -137,7 +134,7 @@ export default {
     h1: '猜词游戏规则：手机举到额头，队友来比划',
     lead:
       '猜词游戏，也叫你比我猜：猜的人把手机举在额头上，词朝外。所有人都看得到，只有你看不到。队友描述、表演或者哼唱，你大声猜，在计时结束前翻动手机计分。',
-    hook: '手机举到额头上。手机里有 5000 多个词。',
+    hook: '手机举到额头上就能玩，里面有 5000 多个词。',
     facts: [
       ['人数', '2 人以上，最好分队'],
       ['道具', '一部手机'],
@@ -213,21 +210,18 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩猜词游戏：12 个类别，5000 多个词',
       intro:
-        '吨吨吨把题卡和计时器装进了一部 iPhone 或 iPad。选好类别，把手机举到额头上，翻一下就计分。不需要联网，也不用注册账号。',
+        '选好类别，把 iPhone 或 iPad 举到额头上，翻一下就计分。不需要联网，也不用注册账号。',
       steps: [
         { shot: 'round', title: '选类别和时长', body: '在首页点“猜词游戏”，从 12 个类别里选一个，或者选“随机模式”把所有类别混在一起。回合时长可以设 1 到 5 分钟，然后点“开始游戏”。' },
         { shot: 'word', title: '队友给提示', body: '把手机横着举在额头上，屏幕朝向队友。手机立稳后会自动倒数 3、2、1，第一个词出现，队友就可以开始比划了。' },
         { shot: 'correct', title: '猜对了，往下翻', body: '猜对了，把屏幕朝地面往下翻：屏幕变绿，记一分，接着跳出下一个词。' },
         { shot: 'pass', title: '卡住了，往上翻', body: '实在猜不出，就把屏幕朝天花板往上翻：屏幕变红，直接换下一个词。跳过的词在成绩里算没猜出。' },
-        { shot: 'results', title: '看成绩', body: '时间到，手机会显示一共答对几个，并列出每个词是对是错，方便大家回味刚才没猜出来的那些。' },
+        { shot: 'results', title: '看成绩', body: '时间到，手机会显示一共答对几个，并列出每个词是对是错。' },
       ],
       note: '想用自己的词？“自定词条”支持每行一个词，可以直接粘贴，也可以从 txt 文件导入。用 iPad 玩的话，先在控制中心锁定屏幕旋转，倾斜才能被正确识别。',
     },
     faq: [
-      ['几个人玩合适？', '两个人就能玩：一个猜，一个提示。四个人以上就分队记分。'],
-      ['往哪边翻？', '屏幕朝地面下翻是答对，朝天花板上翻是跳过。每个词之间先把手机扶正。'],
       ['一轮多长时间？', '吨吨吨里可以设 1 到 5 分钟。1 分钟紧张刺激，3 分钟适合大多数人。'],
-      ['可以用自己出的词吗？', '可以。吨吨吨的“自定词条”支持自己的词表，每行一个词，还能从 txt 文件导入。'],
       ['和“你比我猜”节目里的玩法一样吗？', '思路一样：一个人猜，其他人提示。不同的是词显示在猜的人额头上的手机里，提示的人可以说话，也可以比划。'],
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
     ],
@@ -249,7 +243,7 @@ export default {
     h1: '猜詞遊戲規則：手機舉到額頭，隊友來比劃',
     lead:
       '猜詞遊戲，也叫你比我猜：猜的人把手機舉在額頭上，詞朝外。所有人都看得到，只有你看不到。隊友描述、表演或者哼唱，你大聲猜，在計時結束前翻動手機計分。',
-    hook: '手機舉到額頭上。手機裡有 5500 多個詞。',
+    hook: '手機舉到額頭上就能玩，裡面有 5500 多個詞。',
     facts: [
       ['人數', '2 人以上，最好分隊'],
       ['道具', '一支手機'],
@@ -325,21 +319,18 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩猜詞遊戲：12 個類別，5500 多個詞',
       intro:
-        'ChugChug 把題卡和計時器裝進了一支 iPhone 或 iPad。選好類別，把手機舉到額頭上，翻一下就計分。不需要連網，也不用註冊帳號。',
+        '選好類別，把 iPhone 或 iPad 舉到額頭上，翻一下就計分。不需要連網，也不用註冊帳號。',
       steps: [
         { shot: 'round', title: '選類別和時長', body: '在首頁點「猜詞遊戲」，從 12 個類別裡選一個，或者選「隨機模式」把所有類別混在一起。回合時長可以設 1 到 5 分鐘，然後點「開始遊戲」。' },
         { shot: 'word', title: '隊友給提示', body: '把手機橫著舉在額頭上，螢幕朝向隊友。手機立穩後會自動倒數 3、2、1，第一個詞出現，隊友就可以開始比劃了。' },
         { shot: 'correct', title: '猜對了，往下翻', body: '猜對了，把螢幕朝地面往下翻：螢幕變綠，記一分，接著跳出下一個詞。' },
         { shot: 'pass', title: '卡住了，往上翻', body: '實在猜不出，就把螢幕朝天花板往上翻：螢幕變紅，直接換下一個詞。跳過的詞在成績裡算沒猜出。' },
-        { shot: 'results', title: '看成績', body: '時間到，手機會顯示一共答對幾個，並列出每個詞是對是錯，方便大家回味剛才沒猜出來的那些。' },
+        { shot: 'results', title: '看成績', body: '時間到，手機會顯示一共答對幾個，並列出每個詞是對是錯。' },
       ],
       note: '想用自己的詞？「自定詞條」支援每行一個詞，可以直接貼上，也可以從 txt 檔案匯入。用 iPad 玩的話，先在控制中心鎖定螢幕旋轉，傾斜才能被正確識別。',
     },
     faq: [
-      ['幾個人玩合適？', '兩個人就能玩：一個猜，一個提示。四個人以上就分隊記分。'],
-      ['往哪邊翻？', '螢幕朝地面下翻是答對，朝天花板上翻是跳過。每個詞之間先把手機扶正。'],
       ['一輪多長時間？', 'ChugChug 裡可以設 1 到 5 分鐘。1 分鐘緊張刺激，3 分鐘適合大多數人。'],
-      ['可以用自己出的詞嗎？', '可以。ChugChug 的「自定詞條」支援自己的詞表，每行一個詞，還能從 txt 檔案匯入。'],
       ['和「你比我猜」節目裡的玩法一樣嗎？', '思路一樣：一個人猜，其他人提示。不同的是詞顯示在猜的人額頭上的手機裡，提示的人可以說話，也可以比劃。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
@@ -437,21 +428,18 @@ export default {
       id: 'in-the-app',
       title: 'ChugChugでお題当て：日本語のお題660問・11カテゴリ',
       intro:
-        'ChugChugを使えば、iPhoneやiPad 1台がお題カードとタイマーになります。カテゴリを選び、スマホをおでこに当てて、傾けて得点。インターネットもアカウントも不要です。',
+        'カテゴリを選び、iPhoneやiPadをおでこに当てて、傾けて得点。インターネットもアカウントも不要です。',
       steps: [
         { shot: 'round', title: 'カテゴリと時間を選ぶ', body: 'ホームでお題当てをタップし、11のカテゴリから1つ選びます。ごはんとおやつ、いきもの、カラオケ、居酒屋と乾杯など。全部まぜるなら「おまかせ」を。ラウンド時間を1〜5分で決めて「ラウンド開始」をタップします。' },
         { shot: 'word', title: 'チームがヒントを出す', body: 'スマホを横向きにしておでこに当て、画面をチームに向けます。まっすぐ構えると3、2、1のカウントダウンが始まり、最初のお題が表示されます。' },
         { shot: 'correct', title: '当たったら下に傾ける', body: '当たったら、画面を床に向けて下に傾けます。緑に光って「正解」と表示され、1点入って次のお題に進みます。' },
         { shot: 'pass', title: 'わからなければ上に傾けてパス', body: '画面を天井に向けて上に傾けると、赤く光って「パス」と表示され、次のお題に進みます。パスしたお題は、結果画面に不正解として残ります。' },
-        { shot: 'results', title: '結果を見る', body: '時間切れになると「時間切れ！」と正解の数が表示され、すべてのお題が○×付きで並びます。チームで惜しかったお題を振り返りましょう。' },
+        { shot: 'results', title: '結果を見る', body: '時間切れになると「時間切れ！」と正解の数が表示され、すべてのお題が○×付きで並びます。' },
       ],
       note: '自分たちのお題で遊びたいなら「オリジナルのお題」へ。1行に1つずつ入力するか、.txtファイルから読み込めます。iPadでは、傾きを正しく判定できるよう、先にコントロールセンターで画面の向きをロックしてください。',
     },
     faq: [
-      ['何人で遊べる？', '2人いれば遊べます。1人が当てて、1人がヒントを出します。4人以上ならチームに分かれて得点を競いましょう。'],
-      ['どっちに傾ければいい？', '画面を床に向けて下に傾けると正解、天井に向けて上に傾けるとパスです。次のお題の前に、スマホをまっすぐに戻します。'],
       ['1ラウンドはどれくらい？', 'ChugChugでは1〜5分で選べます。1分ならあわただしくスリリングに、たいていのグループには3分がちょうどいい長さです。'],
-      ['自分たちでお題を作れる？', 'はい。ChugChugの「オリジナルのお題」に、1行に1つずつお題を入力できます。.txtファイルからの読み込みにも対応しています。'],
       ['ジェスチャーゲームとはどう違う？', '一般的なジェスチャーゲームでは、演じる人がお題を知っていて、チームが当てます。お題当てでは、当てる人がおでこにお題を掲げ、チーム全員でヒントを出します。しゃべってもOKです。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
