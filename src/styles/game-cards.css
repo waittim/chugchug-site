@@ -350,6 +350,11 @@
   font-weight: 600;
 }
 
+/* Shown only on phones, where the card opens downward instead of turning over. */
+.game-card__chevron {
+  display: none;
+}
+
 .game-card__front strong {
   flex: 0 1 auto;
   min-width: 0;
@@ -480,17 +485,14 @@
 
   .games-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 10px;
+    perspective: none;
   }
 
   .game-card,
   .game-card-slot,
   .game-card--featured {
     grid-column: span 1;
-  }
-
-  .game-card {
-    aspect-ratio: 1.35 / 1;
   }
 
   .game-card--featured {
@@ -511,22 +513,122 @@
     aspect-ratio: auto;
   }
 
-  .game-card__face {
-    padding: 16px;
+  /* One column of flip cards tall enough for their rules left most of each front
+     empty, so here a card is a compact row and its rules open below the front in
+     place of turning over. The row height animates from 0fr to 1fr. */
+  .game-card {
+    aspect-ratio: auto;
+    perspective: none;
+  }
+
+  .game-card.is-pressed {
+    transform: scale(0.985);
+  }
+
+  .game-card__inner {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-rows: auto 0fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-card);
+    corner-shape: var(--corner-card);
     background: #161618;
+    /* The flip keeps driving an inline rotation, so a wider window still shows the right side. */
+    transform: none !important;
+    transform-style: flat !important;
+    will-change: auto;
+    transition: grid-template-rows 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .game-card.is-flipped .game-card__inner {
+    grid-template-rows: auto 1fr;
+  }
+
+  .game-card__face {
+    position: relative;
+    inset: auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backface-visibility: visible;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
-  .game-card__meta {
-    right: 16px;
-    bottom: 12px;
+  .game-card__face::after {
+    content: none;
   }
 
+  .game-card__front {
+    padding: 14px 16px;
+  }
+
+  /* With reduced motion the front is marked hidden once the card opens; here it stays. */
+  .game-card__front.game-card__face--hidden {
+    opacity: 1;
+  }
+
+  .game-card__back {
+    min-height: 0;
+    padding: 0 16px;
+    transform: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .game-card.is-flipped .game-card__back {
+    opacity: 1;
+    transition-delay: 60ms;
+  }
+
+  .game-card__back strong,
+  .game-card__back-label,
+  .game-card__return,
   .game-card__hint {
-    left: 16px;
-    right: auto;
-    bottom: 12px;
+    display: none;
+  }
+
+  .game-card__front strong {
+    font-size: 18px;
+  }
+
+  .game-card__meta {
+    position: static;
+    flex: none;
+    margin-left: auto;
+  }
+
+  .game-card__chevron {
+    display: block;
+    flex: none;
+    color: var(--muted-strong);
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .game-card.is-flipped .game-card__chevron {
+    transform: rotate(180deg);
+  }
+
+  .game-card__tagline {
+    margin-top: 6px;
+  }
+
+  .game-card__rules {
+    flex: none;
+    margin-top: 0;
+    padding: 12px 0 16px;
+    overflow: visible;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* Room under the rules for the full-guide link laid over the row's bottom edge. */
+  .game-card-slot .game-card__rules {
+    padding-bottom: 44px;
   }
 
   .game-card__guide {
@@ -534,12 +636,15 @@
     bottom: 16px;
   }
 
-  .game-card__rules {
-    font-size: 13px;
-    line-height: 1.55;
+  .game-card-slot.is-flipped:not(:has(.game-card.is-dragging)) .game-card__guide {
+    transition-delay: 160ms, 160ms;
   }
+}
 
-  .game-card__hint {
-    font-size: 12px;
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+  .game-card__inner,
+  .game-card__back,
+  .game-card__chevron {
+    transition: none;
   }
 }

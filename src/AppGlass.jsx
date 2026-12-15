@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { animate } from 'motion';
 import { useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, Clock3 } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Clock3 } from 'lucide-react';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import InAppGuideModal from './components/InAppGuideModal.jsx';
@@ -25,6 +25,9 @@ const FLICK_VELOCITY = 220; // px/s — bounce only for real flicks
 const COAST_MIN_VELOCITY = 8; // px/s — keep residual motion until drag commits
 const CARD_FLICK_VELOCITY = 480; // deg/s
 const CARD_DRAG_SCALE = 0.42; // deg per px
+// Matches the game-cards.css breakpoint where the cards become compact rows that open
+// in place, so a swipe there scrolls the page instead of turning the card.
+const COMPACT_CARDS_QUERY = '(max-width: 680px)';
 
 /** Apple Designing Fluid Interfaces projection (px/s → px delta) */
 function projectMomentum(initialVelocity, decelerationRate = 0.998) {
@@ -127,6 +130,7 @@ const GameCardFace = ({
               <Clock3 size={11} aria-hidden="true" />
               <span>{duration}</span>
             </span>
+            <ChevronDown className="game-card__chevron" size={18} aria-hidden="true" />
           </div>
           {tagline && <p className="game-card__tagline">{tagline}</p>}
           <span className="game-card__hint">{currentText.card_hint_front}</span>
@@ -308,8 +312,9 @@ const GameCard = ({
 
     if (!state.committed) {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
-      // If user is scrolling vertically, immediately release so page scrolls smoothly
-      if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+      // If user is scrolling vertically, immediately release so page scrolls smoothly.
+      // Compact rows open with a tap only, so any movement there is a scroll.
+      if (Math.abs(dy) > Math.abs(dx) * 1.15 || window.matchMedia(COMPACT_CARDS_QUERY).matches) {
         state.active = false;
         setIsPressed(false);
         setIsDragging(false);
