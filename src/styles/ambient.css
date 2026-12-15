@@ -86,3 +86,40 @@
     opacity: 0.7;
   }
 }
+
+/* iOS 26+ Safari keeps fixed layers out of the status bar and the toolbar:
+   top: 0 lands below the status bar and bottom: 0 above the toolbar, and
+   Safari fills those strips with a flat page colour. Fade the fixed glow out
+   at both edges so it meets those strips without a hard cut, and move the
+   two lights inward so their bright cores stay clear of the fade.
+   -webkit-touch-callout is only supported by WebKit on iPhone and iPad. */
+@supports (-webkit-touch-callout: none) {
+  .ambient--page,
+  .ambient--privacy {
+    --ambient-edge-fade: 56px;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--ambient-edge-fade),
+      #000 calc(100% - var(--ambient-edge-fade)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--ambient-edge-fade),
+      #000 calc(100% - var(--ambient-edge-fade)),
+      transparent
+    );
+  }
+
+  .ambient--page .ambient__light--primary,
+  .ambient--privacy .ambient__light--primary {
+    translate: 0 calc(var(--ambient-edge-fade) * 1.5);
+  }
+
+  .ambient--page .ambient__light--secondary,
+  .ambient--privacy .ambient__light--secondary {
+    translate: 0 calc(var(--ambient-edge-fade) * -1.5);
+  }
+}
