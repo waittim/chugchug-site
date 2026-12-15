@@ -108,6 +108,13 @@ button {
   overflow-wrap: anywhere;
 }
 
+/* Safari has no auto-phrase and would cut the hero subtitle mid-word ("パーテ / ィー"),
+   so its copy marks the phrase breaks with U+200B and keep-all holds it to them.
+   h1 matches the specificity of the :is() rule above, which this one follows. */
+:lang(ja) .hero-section h1.hero-subtitle {
+  word-break: keep-all;
+}
+
 /* Fact values are short; keep their last phrase from sitting alone ("…スマホ / 1台"). */
 :lang(ja) .guide-facts dd {
   text-wrap: pretty;
