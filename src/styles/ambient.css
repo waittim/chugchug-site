@@ -10,38 +10,56 @@
 .ambient__light {
   position: absolute;
   display: block;
+  aspect-ratio: 1;
   border-radius: 50%;
-  transform: translate3d(0, 0, 0);
+  /* top/right/bottom/left below place the centre of each light, not its box. */
+  transform: translate3d(50%, -50%, 0);
 }
 
+/* Each light is a circle whose glow falls off like light does: a soft core, then a
+   long tail that reaches zero, with no slope left, right at the circle's edge, so it
+   never shows a rim. The tail also drifts warmer, the way a glow dims in a dark
+   room. Sized on vmax so a tall phone gets the same share of the screen as a wide
+   desktop. */
 .ambient__light--primary {
-  width: min(85vw, 1100px);
-  height: min(58vw, 760px);
-  top: -20%;
-  right: -12%;
+  width: clamp(640px, 130vmax, 2000px);
+  top: 4%;
+  right: 8%;
   background: radial-gradient(
-    ellipse at 65% 35%,
-    rgba(241, 183, 78, 0.42) 0%,
-    rgba(241, 183, 78, 0.18) 32%,
-    rgba(241, 183, 78, 0.06) 55%,
-    transparent 74%
+    circle closest-side,
+    rgb(241 183 78 / 0.500) 0%,
+    rgb(241 180 77 / 0.454) 10%,
+    rgb(240 176 76 / 0.349) 20%,
+    rgb(240 173 76 / 0.241) 30%,
+    rgb(240 170 75 / 0.155) 40%,
+    rgb(240 166 74 / 0.094) 50%,
+    rgb(239 163 73 / 0.053) 60%,
+    rgb(239 160 72 / 0.026) 70%,
+    rgb(239 157 72 / 0.011) 80%,
+    rgb(238 153 71 / 0.002) 90%,
+    rgb(238 150 70 / 0) 100%
   );
-  filter: blur(28px);
 }
 
 .ambient__light--secondary {
-  width: min(80vw, 1000px);
-  height: min(56vw, 720px);
-  bottom: -18%;
-  left: -14%;
+  width: clamp(600px, 120vmax, 1850px);
+  bottom: 2%;
+  left: 6%;
+  transform: translate3d(-50%, 50%, 0);
   background: radial-gradient(
-    ellipse at 35% 65%,
-    rgba(216, 139, 197, 0.38) 0%,
-    rgba(216, 139, 197, 0.16) 32%,
-    rgba(216, 139, 197, 0.05) 55%,
-    transparent 74%
+    circle closest-side,
+    rgb(216 139 197 / 0.440) 0%,
+    rgb(214 138 198 / 0.399) 10%,
+    rgb(212 137 198 / 0.307) 20%,
+    rgb(210 136 199 / 0.212) 30%,
+    rgb(208 135 200 / 0.136) 40%,
+    rgb(206 134 200 / 0.083) 50%,
+    rgb(204 132 201 / 0.046) 60%,
+    rgb(202 131 202 / 0.023) 70%,
+    rgb(200 130 203 / 0.009) 80%,
+    rgb(198 129 203 / 0.002) 90%,
+    rgb(196 128 204 / 0) 100%
   );
-  filter: blur(32px);
 }
 
 .ambient--page {
@@ -49,77 +67,74 @@
   z-index: -1;
 }
 
-.ambient--soft .ambient__light--primary {
-  top: -10%;
-  right: -24%;
-  opacity: 0.55;
-}
-
-.ambient--games .ambient__light--primary {
-  top: 6%;
-  right: -30%;
-  opacity: 0.42;
-}
-
-.ambient--download .ambient__light--primary {
-  width: min(86vw, 1080px);
-  height: min(54vw, 680px);
-  top: -24%;
-  right: -10%;
-  opacity: 0.8;
-}
-
 .ambient--privacy {
   position: fixed;
 }
 
 .ambient--privacy .ambient__light--primary {
-  width: min(70vw, 860px);
-  height: min(40vw, 480px);
-  top: -20%;
-  right: -18%;
+  width: clamp(560px, 105vmax, 1600px);
   opacity: 0.7;
 }
 
+/* A phone is narrow, so the lights shrink to keep to their corners, and the rose one,
+   which sits behind the game list all the way down, is a little dimmer. */
 @media (max-width: 680px) {
   .ambient__light--primary {
+    width: 100vmax;
     opacity: 0.7;
+  }
+
+  .ambient__light--secondary {
+    width: 92vmax;
+    opacity: 0.75;
   }
 }
 
 /* iOS 26+ Safari keeps fixed layers out of the status bar and the toolbar:
    top: 0 lands below the status bar and bottom: 0 above the toolbar, and
    Safari fills those strips with a flat page colour. Fade the fixed glow out
-   at both edges so it meets those strips without a hard cut, and move the
-   two lights inward so their bright cores stay clear of the fade.
+   at both edges, slowly and eased so the fade itself shows no line, and move
+   the two lights inward so their bright cores stay clear of it.
    -webkit-touch-callout is only supported by WebKit on iPhone and iPad. */
 @supports (-webkit-touch-callout: none) {
   .ambient--page,
   .ambient--privacy {
-    --ambient-edge-fade: 56px;
+    --ambient-edge-fade: 120px;
     -webkit-mask-image: linear-gradient(
       to bottom,
-      transparent,
+      transparent 0,
+      rgb(0 0 0 / 0.1) calc(var(--ambient-edge-fade) * 0.25),
+      rgb(0 0 0 / 0.4) calc(var(--ambient-edge-fade) * 0.5),
+      rgb(0 0 0 / 0.8) calc(var(--ambient-edge-fade) * 0.75),
       #000 var(--ambient-edge-fade),
       #000 calc(100% - var(--ambient-edge-fade)),
-      transparent
+      rgb(0 0 0 / 0.8) calc(100% - var(--ambient-edge-fade) * 0.75),
+      rgb(0 0 0 / 0.4) calc(100% - var(--ambient-edge-fade) * 0.5),
+      rgb(0 0 0 / 0.1) calc(100% - var(--ambient-edge-fade) * 0.25),
+      transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
-      transparent,
+      transparent 0,
+      rgb(0 0 0 / 0.1) calc(var(--ambient-edge-fade) * 0.25),
+      rgb(0 0 0 / 0.4) calc(var(--ambient-edge-fade) * 0.5),
+      rgb(0 0 0 / 0.8) calc(var(--ambient-edge-fade) * 0.75),
       #000 var(--ambient-edge-fade),
       #000 calc(100% - var(--ambient-edge-fade)),
-      transparent
+      rgb(0 0 0 / 0.8) calc(100% - var(--ambient-edge-fade) * 0.75),
+      rgb(0 0 0 / 0.4) calc(100% - var(--ambient-edge-fade) * 0.5),
+      rgb(0 0 0 / 0.1) calc(100% - var(--ambient-edge-fade) * 0.25),
+      transparent 100%
     );
   }
 
   .ambient--page .ambient__light--primary,
   .ambient--privacy .ambient__light--primary {
-    translate: 0 calc(var(--ambient-edge-fade) * 1.5);
+    translate: 0 calc(var(--ambient-edge-fade) * 0.5);
   }
 
   .ambient--page .ambient__light--secondary,
   .ambient--privacy .ambient__light--secondary {
-    translate: 0 calc(var(--ambient-edge-fade) * -1.5);
+    translate: 0 calc(var(--ambient-edge-fade) * -0.5);
   }
 }
