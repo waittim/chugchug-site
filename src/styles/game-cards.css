@@ -535,6 +535,9 @@
     border-radius: var(--radius-card);
     corner-shape: var(--corner-card);
     background: #161618;
+    /* The wide cards' resting shadow, at fixed values: the flip still animates the
+       --card-shadow-* variables on this element, which would pulse it on every tap. */
+    box-shadow: 0 18px 36px -22px rgba(0, 0, 0, 0.72);
     /* The flip keeps driving an inline rotation, so a wider window still shows the right side. */
     transform: none !important;
     transform-style: flat !important;

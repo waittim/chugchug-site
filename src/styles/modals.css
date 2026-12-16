@@ -387,3 +387,23 @@
     border-color: rgba(255, 255, 255, 0.22);
   }
 }
+
+/* Phone game cards are framed by .game-card__inner, and their two faces are plain rows
+   inside it (game-cards.css), so the overrides above go on the frame there. */
+@media (max-width: 680px) and (prefers-reduced-transparency: reduce) {
+  .game-card__face {
+    background: none;
+  }
+}
+
+@media (max-width: 680px) and (prefers-contrast: more) {
+  .game-card__inner {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(12, 12, 13, 0.98);
+  }
+
+  .game-card__face {
+    border: 0;
+    background: none;
+  }
+}
