@@ -28,6 +28,9 @@ const CARD_DRAG_SCALE = 0.42; // deg per px
 // Matches the game-cards.css breakpoint where the cards become compact rows that open
 // in place, so a swipe there scrolls the page instead of turning the card.
 const COMPACT_CARDS_QUERY = '(max-width: 680px)';
+// A click this soon after a touch or mouse press on a card ends that press, which the
+// pointer handlers have already turned the card for.
+const POINTER_CLICK_WINDOW = 1000; // ms
 
 /** Apple Designing Fluid Interfaces projection (px/s → px delta) */
 function projectMomentum(initialVelocity, decelerationRate = 0.998) {
@@ -83,6 +86,11 @@ const ScreensControl = ({ direction, label, onNudge }) => {
   );
 };
 
+// Screen readers take a button's label and skip what is inside it, so the card's tagline
+// and rules are tied to the button by these ids.
+const cardTaglineId = (gameId) => `game-card-tagline-${gameId}`;
+const cardRulesId = (gameId) => `game-card-rules-${gameId}`;
+
 const GameCardFace = ({
   side,
   game,
@@ -115,7 +123,11 @@ const GameCardFace = ({
           </picture>
           <span className="game-card__shot-copy">
             <strong>{name}</strong>
-            {tagline && <p className="game-card__tagline">{tagline}</p>}
+            {tagline && (
+              <p className="game-card__tagline" id={cardTaglineId(game.id)}>
+                {tagline}
+              </p>
+            )}
             <span className="game-card__hint">{currentText.card_hint_front}</span>
           </span>
         </>
@@ -132,7 +144,11 @@ const GameCardFace = ({
             </span>
             <ChevronDown className="game-card__chevron" size={18} aria-hidden="true" />
           </div>
-          {tagline && <p className="game-card__tagline">{tagline}</p>}
+          {tagline && (
+            <p className="game-card__tagline" id={cardTaglineId(game.id)}>
+              {tagline}
+            </p>
+          )}
           <span className="game-card__hint">{currentText.card_hint_front}</span>
         </>
       ) : (
@@ -171,6 +187,7 @@ const GameCard = ({
   const springRef = useRef(null);
   const springVelocityRef = useRef(0);
   const settlingRef = useRef(false);
+  const lastPointerAtRef = useRef(-Infinity);
   const pointerRef = useRef({
     active: false,
     pointerId: null,
@@ -286,6 +303,7 @@ const GameCard = ({
 
   const handlePointerDown = (event) => {
     if (!event.isPrimary) return;
+    lastPointerAtRef.current = performance.now();
     cancelSpring();
     settlingRef.current = false;
     pointerRef.current = {
@@ -346,6 +364,7 @@ const GameCard = ({
   };
 
   const handlePointerEnd = (event) => {
+    lastPointerAtRef.current = performance.now();
     const state = pointerRef.current;
     if (!state.active || (event.pointerId != null && event.pointerId !== state.pointerId)) return;
     if (state.committed && state.targetEl && event.pointerId != null) {
@@ -381,6 +400,16 @@ const GameCard = ({
     settleTo(target, angularVelocity);
   };
 
+  // Enter, Space and screen readers press the button with a click and no pointer, so
+  // the card turns here for them.
+  const handleClick = () => {
+    if (performance.now() - lastPointerAtRef.current < POINTER_CLICK_WINDOW) return;
+    onFlipChange(game.id, !isFlipped);
+  };
+
+  const hasTagline = Boolean(game.tagline?.[lang] ?? game.tagline?.zh ?? game.tagline?.en);
+  const rules = game.rules?.[lang] ?? game.rules?.zh ?? game.rules?.en ?? '';
+
   const cardClass = [
     'game-card',
     isFeatured ? 'game-card--featured' : '',
@@ -393,72 +422,81 @@ const GameCard = ({
     .join(' ');
 
   return (
-    <button
-      type="button"
-      className={cardClass}
-      aria-label={cardLabel}
-      aria-expanded={isFlipped}
-      aria-pressed={isFlipped}
-      data-game-key={game.id}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
-    >
-      {reduceMotion ? (
-        <span className="game-card__inner game-card__inner--flat">
-          <GameCardFace
-            side="front"
-            hidden={isFlipped}
-            game={game}
-            lang={lang}
-            duration={duration}
-            name={name}
-            currentText={currentText}
-            isFeatured={isFeatured}
-            shot={shot}
-          />
-          <GameCardFace
-            side="back"
-            hidden={!isFlipped}
-            game={game}
-            lang={lang}
-            duration={duration}
-            name={name}
-            currentText={currentText}
-            isFeatured={isFeatured}
-            shot={shot}
-          />
-        </span>
-      ) : (
-        <span
-          ref={innerRef}
-          className="game-card__inner"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          <GameCardFace
-            side="front"
-            game={game}
-            lang={lang}
-            duration={duration}
-            name={name}
-            currentText={currentText}
-            isFeatured={isFeatured}
-            shot={shot}
-          />
-          <GameCardFace
-            side="back"
-            game={game}
-            lang={lang}
-            duration={duration}
-            name={name}
-            currentText={currentText}
-            isFeatured={isFeatured}
-            shot={shot}
-          />
-        </span>
-      )}
-    </button>
+    <>
+      <button
+        type="button"
+        className={cardClass}
+        aria-label={cardLabel}
+        aria-describedby={hasTagline ? cardTaglineId(game.id) : undefined}
+        aria-expanded={isFlipped}
+        aria-controls={cardRulesId(game.id)}
+        data-game-key={game.id}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onClick={handleClick}
+      >
+        {reduceMotion ? (
+          <span className="game-card__inner game-card__inner--flat">
+            <GameCardFace
+              side="front"
+              hidden={isFlipped}
+              game={game}
+              lang={lang}
+              duration={duration}
+              name={name}
+              currentText={currentText}
+              isFeatured={isFeatured}
+              shot={shot}
+            />
+            <GameCardFace
+              side="back"
+              hidden={!isFlipped}
+              game={game}
+              lang={lang}
+              duration={duration}
+              name={name}
+              currentText={currentText}
+              isFeatured={isFeatured}
+              shot={shot}
+            />
+          </span>
+        ) : (
+          <span
+            ref={innerRef}
+            className="game-card__inner"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            <GameCardFace
+              side="front"
+              game={game}
+              lang={lang}
+              duration={duration}
+              name={name}
+              currentText={currentText}
+              isFeatured={isFeatured}
+              shot={shot}
+            />
+            <GameCardFace
+              side="back"
+              game={game}
+              lang={lang}
+              duration={duration}
+              name={name}
+              currentText={currentText}
+              isFeatured={isFeatured}
+              shot={shot}
+            />
+          </span>
+        )}
+      </button>
+      {/* The rules again outside the button, where a screen reader reads them once the card
+          is open. Sighted readers get the copy drawn inside the card. */}
+      <p id={cardRulesId(game.id)} className="visually-hidden" hidden={!isFlipped}>
+        {rules}
+      </p>
+    </>
   );
 };
 
@@ -1217,12 +1255,10 @@ const App = ({ initialLang } = {}) => {
               const isFlipped = flippedIds.has(game.id);
               const isFeatured = false;
               const name = game.name[lang] ?? game.name.zh ?? game.name.en;
-              const hintText = isFlipped ? currentText.card_hint_back : currentText.card_hint_front;
-              const baseLabel = (currentText.a11y_game_card || '{name}, duration {duration}')
+              // No "tap for rules" hint here: the button says whether it is open.
+              const cardLabel = (currentText.a11y_game_card || '{name}, duration {duration}')
                 .replace('{name}', name)
                 .replace('{duration}', String(duration));
-              const joiner = { en: ', ', ja: '、' }[lang] ?? '，';
-              const cardLabel = hintText ? `${baseLabel}${joiner}${hintText}` : baseLabel;
               const card = (
                 <GameCard
                   key={game.id}
