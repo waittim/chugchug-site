@@ -16,7 +16,7 @@ import { GAMES } from './content/games.jsx';
 import { HOME_COPY } from './content/home.js';
 import { GUIDE_SLUG_BY_GAME, guidePage } from './content/guideSlugs.js';
 import { getInitialLang, getLanguageHref, getLocalizedPath } from './i18n.js';
-import { HOME_META } from './seo.js';
+import { HOME_META } from './pageMeta.js';
 import { APP_STORE_URL, ITMS_APP_STORE_URL, isInAppBrowser } from './utils/inAppBrowser.js';
 
 const DRAG_THRESHOLD = 10;
@@ -1014,7 +1014,7 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
                 key={isDuplicate ? 'duplicate' : 'primary'}
                 aria-hidden={isDuplicate || undefined}
               >
-                {screenshots.map((shot, index) => (
+                {screenshots.map((shot) => (
                   <figure
                     key={`${isDuplicate ? 'duplicate' : 'primary'}-${shot.id}`}
                     className="phone-frame"
@@ -1028,7 +1028,7 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
                         alt={isDuplicate ? '' : shot.alt}
                         loading="eager"
                         decoding="async"
-                        fetchpriority={index === 0 && !isDuplicate ? 'high' : 'auto'}
+                        fetchpriority="low"
                         draggable={false}
                         onError={(event) => {
                           event.currentTarget.src = `${baseUrl}placeholder.svg`;

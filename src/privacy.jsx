@@ -7,7 +7,7 @@ import AmbientLights from './components/AmbientLights.jsx';
 import { SUPPORT_EMAIL } from './contact.js';
 import { PRIVACY_COPY } from './content/privacy.js';
 import { getInitialLang, getLanguageHref, getLocalizedPath } from './i18n.js';
-import { PRIVACY_META } from './seo.js';
+import { PRIVACY_META } from './pageMeta.js';
 import './nunito-font.css';
 import './index.css';
 
