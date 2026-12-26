@@ -286,9 +286,13 @@
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-/* The front sets the resting height. Only the visible back contributes its
-   natural height, so a long rule never needs a scroll area inside a button. */
+/* Size every row to the tallest face in the grid. Both faces contribute
+   even when hidden, so flipping never moves other cards. */
 @media not all and (max-width: 680px) {
+  .games-grid {
+    grid-auto-rows: 1fr;
+  }
+
   .game-card__face {
     grid-area: 1 / 1;
   }
@@ -298,12 +302,7 @@
     padding-bottom: 48px;
   }
 
-  .game-card__inner:not([data-show-back]) .game-card__back {
-    position: absolute;
-    inset: 0;
-    visibility: hidden;
-  }
-
+  .game-card__inner:not([data-show-back]) .game-card__back,
   .game-card__inner[data-show-back] .game-card__front {
     visibility: hidden;
   }

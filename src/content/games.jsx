@@ -27,10 +27,10 @@ export const GAMES = [
     icon: <Search size={32} />,
     duration: '15m',
     rules: {
-      zh: '每人拿到词：多数相同，卧底不同。\n轮流描述但不能说出词。\n每一轮投票淘汰，直到找出卧底或卧底活到最后。',
-      'zh-Hant': '每人拿到詞：多數相同，臥底不同。\n輪流描述但不能說出詞。\n每一輪投票淘汰，直到找出臥底或臥底活到最後。',
-      en: 'Everyone gets a word: most same, undercover different.\nTake turns describing without saying the word.\nVote each round to eliminate until finding the undercover or they survive to the end.',
-      ja: '全員にお題が配られます。多くの人は同じ言葉、ウルフだけが少し違う言葉です。\n順番に自分のお題を説明します。お題そのものは言いません。\n毎ラウンド投票で1人が脱落。ウルフを全員見つけるか、ウルフが最後まで残るまで続けます。',
+      zh: '卧底的词略有不同。轮流描述，别说原词。\n每轮投票淘汰一人，找出所有卧底。',
+      'zh-Hant': '臥底的詞略有不同。輪流描述，別說出原詞。\n每輪投票淘汰一人，找出所有臥底。',
+      en: 'Spies get a slightly different word. Take turns giving clues without saying your word.\nVote out one player each round to catch all the spies.',
+      ja: 'ウルフだけお題が少し違います。お題を言わずに順番にヒントを出そう。\n投票で1人ずつ脱落。ウルフを全員見つけよう。',
     },
   },
   {
@@ -99,10 +99,10 @@ export const GAMES = [
     icon: <Dices size={32} />,
     duration: '2m',
     rules: {
-      zh: '5 骰=牌型；大小：1（Ace）>6>5>4>3>2。\n同时按住摇骰比牌，输家可锁定部分骰子重摇未锁定的骰子。\n若翻盘则胜负互换；否则输家出局。\n循环直到有人救场失败，最后留下者获胜！',
-      'zh-Hant': '5 骰=牌型；大小：1（Ace）>6>5>4>3>2。\n同時按住搖骰比牌，輸家可鎖定部分骰子重搖未鎖定的骰子。\n若翻盤則勝負互換；否則輸家出局。\n循環直到有人救場失敗，最後留下者獲勝！',
-      en: '5 dice form a hand; rank: 1 (Ace) > 6 > 5 > 4 > 3 > 2.\nRoll together; compare hands. Loser may lock dice and re-roll the rest.\nIf the new hand beats the winner, swap roles; otherwise the loser is out.\nRepeat until someone can’t save - last player standing wins.',
-      ja: 'サイコロ5個で役を作ります。出目の強さは1（エース）> 6 > 5 > 4 > 3 > 2。\n同時に振って役を比べます。負けた側はサイコロを固定して、残りを振り直せます。\n振り直した役が相手を上回れば立場が逆転。届かなければ負けです。\n逆転できなくなるまで続け、最後に残った人の勝ち。',
+      zh: '双方各摇 5 颗骰子比牌型。\n落后者可锁定部分骰子，重摇其余骰子。\n反超就换对方重摇，否则落后者出局。',
+      'zh-Hant': '雙方各搖 5 顆骰子比牌型。\n落後的一方可鎖定部分骰子，重搖其餘骰子。\n超前就換對方重搖，否則落後的一方出局。',
+      en: 'Roll five dice each and compare poker hands.\nIf you’re behind, lock any dice and reroll the rest.\nTake the lead and your opponent rerolls. Otherwise, you’re out.',
+      ja: 'サイコロを5個ずつ振って役を比べます。\n負けている側は残したい出目を固定し、残りを振り直します。\n逆転したら相手の番。できなければ負けです。',
     },
   },
   {
