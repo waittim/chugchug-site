@@ -33,15 +33,12 @@
 }
 
 .hero-section {
-  height: 100dvh;
   min-height: 100dvh;
-  max-height: 100dvh;
   padding: max(6.5rem, calc(env(safe-area-inset-top, 0px) + 5.5rem)) 0 max(4.5rem, calc(env(safe-area-inset-bottom, 0px) + 3.5rem));
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
 .hero-copy {
@@ -446,8 +443,10 @@
 
 .screens-dot {
   position: relative;
-  flex: 0 0 28px;
-  width: 28px;
+  display: grid;
+  place-items: center;
+  flex: 1 1 28px;
+  max-width: var(--touch-min);
   height: 44px;
   padding: 0;
   border: none;
@@ -460,7 +459,7 @@
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(244, 241, 235, 0.28);
+  background: rgba(244, 241, 235, 0.52);
   transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background 200ms ease;
 }
 
@@ -471,6 +470,14 @@
 .screens-dot.is-active .screens-dot__mark {
   transform: scaleX(2.7);
   background: var(--gold);
+}
+
+.screens-count {
+  display: none;
+  min-width: 4.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .screens-pause {
@@ -512,11 +519,12 @@
 }
 
 .phone-frame {
+  /* Give WebKit a definite flex width. Otherwise it can count the intrinsic
+     image width in the loop while painting much narrower phone frames. */
+  --frame-height: min(64dvh, calc(100dvh - 12rem), 820px);
   position: relative;
-  width: auto;
-  height: min(64dvh, calc(100dvh - 12rem));
-  max-height: 820px;
-  aspect-ratio: 719 / 1500;
+  width: calc(var(--frame-height) * 719 / 1500);
+  height: var(--frame-height);
   margin: 0;
   flex: 0 0 auto;
   overflow: hidden;
@@ -1244,11 +1252,7 @@
 
 @media (max-width: 680px) {
   .hero-section {
-    height: auto;
-    max-height: none;
-    min-height: 100dvh;
     padding: max(6.25rem, calc(env(safe-area-inset-top, 0px) + 5.25rem)) 0 max(2.75rem, calc(env(safe-area-inset-bottom, 0px) + 2rem));
-    overflow: visible;
   }
 
   .screens-section {
@@ -1305,6 +1309,14 @@
     margin: 4px auto 0;
   }
 
+  .screens-pagination {
+    display: none;
+  }
+
+  .screens-count {
+    display: block;
+  }
+
   .screens-group {
     --screen-gap: 14px;
     padding: 0;
@@ -1312,9 +1324,7 @@
   }
 
   .phone-frame {
-    width: auto;
-    height: min(58dvh, 620px);
-    max-height: none;
+    --frame-height: min(58dvh, 184vw, 620px);
   }
 
   .download-section {
@@ -1352,5 +1362,33 @@
 
   .download-facts {
     margin-top: 24px;
+  }
+}
+
+/* A landscape phone can be wider than the tablet breakpoint. Reserve the
+   fixed nav's space and let longer translations extend the section. */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero-section {
+    padding-block: max(92px, calc(env(safe-area-inset-top, 0px) + 84px))
+      max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px));
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 16dvh, 96px);
+  }
+
+  .hero-mark .hero-rule,
+  .hero-subtitle,
+  .store-button--hero {
+    margin-top: 12px;
+  }
+
+  .hero-subtitle {
+    max-width: 100%;
+    font-size: 18px;
+  }
+
+  .phone-frame {
+    --frame-height: max(18vw, 50dvh);
   }
 }

@@ -60,9 +60,12 @@ html[data-page="privacy"] {
   align-items: start;
 }
 
-.privacy-header {
-  position: sticky;
-  top: 130px;
+/* Short windows must be able to scroll through the full introduction. */
+@media (min-width: 901px) and (min-height: 540px) {
+  .privacy-header {
+    position: sticky;
+    top: 130px;
+  }
 }
 
 .privacy-header h1 {
@@ -160,7 +163,6 @@ html[data-page="privacy"] {
   }
 
   .privacy-header {
-    position: static;
     max-width: 680px;
   }
 }

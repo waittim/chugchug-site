@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { ArrowLeft, ChevronDown, ListOrdered } from 'lucide-react';
 import SiteHeader from './components/SiteHeader.jsx';
@@ -106,31 +107,21 @@ const Shot = ({ base, shot, alt, hero = false, landscape = false }) => (
   </picture>
 );
 
-// Which section is being read (for the contents highlight), and whether the
-// contents list has scrolled away (for the phone "contents" button).
+// Highlight the section being read in the contents list.
 function useReadingPosition(ids, tocRef) {
   const [activeId, setActiveId] = useState(null);
-  const [tocGone, setTocGone] = useState(false);
 
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined;
-    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    const reading = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveId(entry.target.id);
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    sections.forEach((section) => reading.observe(section));
-    return () => reading.disconnect();
-  }, [ids]);
-
-  // A scroll check, not an observer: jumping straight past the list (an anchor
-  // link) never crosses the viewport edge, so an observer would not fire.
-  useEffect(() => {
+    const toc = tocRef.current;
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean).reverse();
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (tocRef.current) setTocGone(tocRef.current.getBoundingClientRect().bottom < 0);
+      // Read just below the anchor landing point, even in short landscape windows.
+      const offset = parseFloat(getComputedStyle(toc).scrollMarginTop);
+      const line = offset + Math.min(72, window.innerHeight * 0.08);
+      const current = sections.find((section) => section.getBoundingClientRect().top <= line);
+      if (current) setActiveId(current.id);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -143,9 +134,20 @@ function useReadingPosition(ids, tocRef) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [tocRef]);
+  }, [ids, tocRef]);
 
-  return { activeId, tocGone };
+  useEffect(() => {
+    // Scroll only the sticky list. Scrolling the document would undo the anchor jump.
+    const toc = tocRef.current;
+    const item = toc.querySelector('a[aria-current]')?.parentElement;
+    if (!item || toc.scrollHeight <= toc.clientHeight || toc.contains(document.activeElement)) return;
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+    if (top < toc.scrollTop) toc.scrollTop = top;
+    else if (bottom > toc.scrollTop + toc.clientHeight) toc.scrollTop = bottom - toc.clientHeight;
+  }, [activeId, tocRef]);
+
+  return activeId;
 }
 
 const GuidePage = ({ initialLang, slug, guide }) => {
@@ -171,7 +173,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
   // Rules first; how to play it in the app comes after the tips, then the FAQ.
   const contents = [...content.sections, content.app, { id: 'faq', title: ui.faq_title }];
   const [contentIds] = useState(() => contents.map((item) => item.id));
-  const { activeId, tocGone } = useReadingPosition(contentIds, tocRef);
+  const activeId = useReadingPosition(contentIds, tocRef);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -204,7 +206,8 @@ const GuidePage = ({ initialLang, slug, guide }) => {
   );
 
   const openContents = () => {
-    setTocOpen(true);
+    // The first link cannot receive focus until the collapsed list is visible.
+    flushSync(() => setTocOpen(true));
     tocRef.current?.scrollIntoView({ block: 'start' });
     tocRef.current?.querySelector('a')?.focus({ preventScroll: true });
   };
@@ -218,6 +221,10 @@ const GuidePage = ({ initialLang, slug, guide }) => {
       <AmbientLights variant="privacy" />
 
       <SiteHeader brand={brand} brandHref={homePath} navLabel={ui.a11y_nav} className="privacy-nav">
+        <button type="button" className="guide-toc-jump" aria-controls="guide-toc-list" onClick={openContents}>
+          <ListOrdered size={17} aria-hidden="true" />
+          <span>{ui.contents_short}</span>
+        </button>
         <a href={homePath} className="privacy-back glass-pill" aria-label={ui.back}>
           <ArrowLeft size={15} aria-hidden="true" />
           <span className="privacy-back__label">{ui.back}</span>
@@ -235,7 +242,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
             <h1 className="guide-title">
               <span className="guide-title__main">
                 {title.accent && <span className="guide-title__accent">{title.accent}</span>}
-                {title.rest}
+                {title.rest && <span>{title.rest}</span>}
               </span>
               {title.sub && (
                 <>
@@ -413,13 +420,6 @@ const GuidePage = ({ initialLang, slug, guide }) => {
           { href: `mailto:${SUPPORT_EMAIL}`, label: ui.footer_contact },
         ]}
       />
-
-      {tocGone && (
-        <button type="button" className="guide-toc-jump glass-pill" onClick={openContents}>
-          <ListOrdered size={17} aria-hidden="true" />
-          <span>{ui.contents}</span>
-        </button>
-      )}
 
       <InAppGuideModal
         isOpen={showInAppGuide}

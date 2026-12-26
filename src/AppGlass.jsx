@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { animate } from 'motion';
-import { useReducedMotion } from 'motion/react';
 import { ChevronDown, ChevronLeft, ChevronRight, Clock3 } from 'lucide-react';
 import SiteHeader from './components/SiteHeader.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
@@ -31,6 +30,17 @@ const COMPACT_CARDS_QUERY = '(max-width: 680px)';
 // A click this soon after a touch or mouse press on a card ends that press, which the
 // pointer handlers have already turned the card for.
 const POINTER_CLICK_WINDOW = 1000; // ms
+
+// The prerendered page includes the pause control. Hydrate that same tree
+// before applying the visitor's motion preference to the controls and cards.
+const reduceMotionQuery = typeof window !== 'undefined'
+  ? window.matchMedia('(prefers-reduced-motion: reduce)')
+  : null;
+
+function subscribeToMotionPreference(onChange) {
+  reduceMotionQuery.addEventListener('change', onChange);
+  return () => reduceMotionQuery.removeEventListener('change', onChange);
+}
 
 /** Apple Designing Fluid Interfaces projection (px/s → px delta) */
 function projectMomentum(initialVelocity, decelerationRate = 0.998) {
@@ -209,6 +219,9 @@ const GameCard = ({
     const sheen = Math.min(1, Math.max(0, value / 180));
     const sheenOpacity = Math.abs(Math.sin(rad)) * 0.9;
 
+    // WebKit can paint a mirrored back even with backface-visibility: hidden.
+    // Switch faces edge-on, including during a drag that reverses direction.
+    el.toggleAttribute('data-show-back', Math.cos(rad) < 0);
     const sx = 1 + stretch;
     el.style.transform = stretch
       ? `translate3d(0, 0, ${elevation.toFixed(1)}px) rotateY(${value}deg) scaleX(${sx})`
@@ -438,7 +451,7 @@ const GameCard = ({
         onClick={handleClick}
       >
         {reduceMotion ? (
-          <span className="game-card__inner game-card__inner--flat">
+          <span className="game-card__inner game-card__inner--flat" data-show-back={isFlipped ? '' : undefined}>
             <GameCardFace
               side="front"
               hidden={isFlipped}
@@ -513,7 +526,6 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
     const marquee = marqueeRef.current;
     if (!marquee) return undefined;
 
-    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const autoSpeed = 34;
     const resumeDelayMs = 1500;
 
@@ -538,27 +550,20 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
 
     let cachedLoopWidth = 0;
     let cachedSnapInterval = 0;
+    let centerOffset = 0;
 
     const measureLayout = () => {
       const primary = marquee.querySelector('.screens-group:not(.screens-group--clone)');
-      if (!primary) return;
-      cachedLoopWidth = primary.offsetWidth || marquee.scrollWidth / 2 || 0;
-      const frame = primary.querySelector('.phone-frame');
-      if (frame) {
-        const gap = parseFloat(getComputedStyle(primary).columnGap || getComputedStyle(primary).gap) || 0;
-        cachedSnapInterval = frame.getBoundingClientRect().width + gap;
-      }
+      const frame = primary?.querySelector('.phone-frame');
+      if (!frame || !primary.offsetWidth) return;
+      const position = cachedSnapInterval ? offset / cachedSnapInterval : 0;
+      // The trailing padding equals one gap, so each frame owns one interval.
+      cachedLoopWidth = primary.offsetWidth;
+      cachedSnapInterval = cachedLoopWidth / screenshots.length;
+      centerOffset = (marquee.parentElement.clientWidth - frame.offsetWidth) / 2;
+      offset = position * cachedSnapInterval;
+      applyOffset();
     };
-
-    measureLayout();
-    window.addEventListener('resize', measureLayout);
-
-    let resizeObserver = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => measureLayout());
-      const primary = marquee.querySelector('.screens-group:not(.screens-group--clone)');
-      if (primary) resizeObserver.observe(primary);
-    }
 
     const setWillChange = (enabled) => {
       marquee.style.willChange = enabled ? 'transform' : 'auto';
@@ -568,26 +573,14 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
       marquee.style.setProperty('--marquee-stretch', String(value));
     };
 
-    const getLoopWidth = () => {
-      if (cachedLoopWidth > 0) return cachedLoopWidth;
-      measureLayout();
-      return cachedLoopWidth || marquee.scrollWidth / 2 || 0;
-    };
-
-    const getSnapInterval = () => {
-      if (cachedSnapInterval > 0) return cachedSnapInterval;
-      measureLayout();
-      return cachedSnapInterval || 0;
-    };
-
     const nearestSnapPoint = (position) => {
-      const interval = getSnapInterval();
+      const interval = cachedSnapInterval;
       if (interval <= 0) return position;
       return Math.round(position / interval) * interval;
     };
 
     const updateActiveIndex = (currentOffset) => {
-      const interval = getSnapInterval();
+      const interval = cachedSnapInterval;
       if (interval <= 0) return;
       const count = screenshots.length;
       if (count <= 0) return;
@@ -600,11 +593,23 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
     };
 
     const applyOffset = () => {
-      const loopWidth = getLoopWidth();
-      if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
-      marquee.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      if (!cachedLoopWidth) return;
+      offset = ((offset % cachedLoopWidth) + cachedLoopWidth) % cachedLoopWidth;
+      // Keep the active frame at the center. Wrap the painted strip separately
+      // so the previous screenshots remain visible to the left of frame one.
+      const left = (offset - centerOffset + cachedLoopWidth) % cachedLoopWidth;
+      marquee.style.transform = `translate3d(${-left}px, 0, 0)`;
       updateActiveIndex(offset);
     };
+
+    measureLayout();
+    window.addEventListener('resize', measureLayout);
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(measureLayout);
+      const primary = marquee.querySelector('.screens-group:not(.screens-group--clone)');
+      if (primary) resizeObserver.observe(primary);
+    }
 
     const stopCoast = () => {
       if (coastRafId) cancelAnimationFrame(coastRafId);
@@ -847,7 +852,8 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
       cancelSpring();
       stopCoast();
       stopAuto();
-      if (!reduceMotionQuery.matches) scheduleAutoResume();
+      if (reduceMotionQuery.matches) springTo(nearestSnapPoint(offset), 0);
+      else scheduleAutoResume();
     };
 
     marqueeApiRef.current = {
@@ -855,7 +861,7 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
         cancelSpring();
         stopCoast();
         stopAuto();
-        const interval = getSnapInterval() || Math.min(window.innerWidth * 0.42, 300);
+        const interval = cachedSnapInterval;
         const origin = nearestSnapPoint(offset);
         springTo(origin + direction * interval, 0, finishInteraction);
       },
@@ -863,22 +869,24 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
         cancelSpring();
         stopCoast();
         stopAuto();
-        const interval = getSnapInterval() || Math.min(window.innerWidth * 0.42, 300);
+        const interval = cachedSnapInterval;
         const count = screenshots.length;
         if (interval <= 0 || count <= 0) return;
         const currentIdx = ((Math.round(offset / interval) % count) + count) % count;
         let diff = targetIdx - currentIdx;
         if (diff > count / 2) diff -= count;
         if (diff < -count / 2) diff += count;
-        const targetOffset = offset + diff * interval;
+        const targetOffset = nearestSnapPoint(offset) + diff * interval;
         springTo(targetOffset, 0, finishInteraction);
       },
       setPaused: (paused) => {
         userPausedRef.current = paused;
         if (paused) {
           stopAuto();
+          springTo(nearestSnapPoint(offset), 0);
           return;
         }
+        cancelSpring();
         hold.focus = false;
         resumeAt = 0;
         startAuto();
@@ -1065,6 +1073,10 @@ const ScreensSection = ({ screenshots, currentText, baseUrl, reduceMotion = fals
               </button>
             ))}
           </div>
+          <span className="screens-count">
+            <span className="visually-hidden">{currentText.a11y_screens_pagination} </span>
+            {activeScreenIndex + 1} / {screenshots.length}
+          </span>
           <ScreensControl
             direction={1}
             label={currentText.a11y_screens_next}
@@ -1091,7 +1103,11 @@ const App = ({ initialLang } = {}) => {
   const [lang] = useState(() => initialLang || getInitialLang());
   const [flippedIds, setFlippedIds] = useState(() => new Set());
   const [showInAppGuide, setShowInAppGuide] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => reduceMotionQuery.matches,
+    () => false,
+  );
   const currentText = HOME_COPY[lang] ?? HOME_COPY.en;
   const isChinese = lang === 'zh' || lang === 'zh-Hant';
   const brand = lang === 'zh' ? '吨吨吨 · ChugChug' : 'ChugChug';
