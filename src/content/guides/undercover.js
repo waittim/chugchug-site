@@ -2,7 +2,8 @@
 // Undercover nearby fixtures (word: memorizing, vote: guest-voting, result: result).
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'undercover',
   alternateNames: ['Who Is the Spy', 'Who Is Undercover', 'Undercover', '谁是卧底', '誰是臥底', 'ワードウルフ'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -10,7 +11,7 @@ export default {
 
   en: {
     name: 'Undercover',
-    summary: "Most players share a word, but the undercover's is slightly different. Take turns describing yours, then vote out whoever sounds off.",
+    summary: "Most players get the same word. The spies get a slightly different one. Take turns describing yours, then vote out whoever sounds off.",
     meta: {
       title: 'Undercover Rules: How to Play Who Is the Spy | ChugChug',
       description:
@@ -38,7 +39,7 @@ export default {
               'Everyone looks at their own word in secret. Nobody is told whether they are a civilian or a spy.',
               'Going around the table, each player describes their word in one sentence without saying it.',
               'After everyone has spoken, discuss and vote. The player with the most votes is out.',
-              'Keep playing round by round. Civilians win when every spy is out; spies win when there are as many spies left as civilians.',
+              'Keep describing and voting until one side wins. Civilians win when all spies are out. Spies win when they equal or outnumber the remaining civilians.',
             ],
           },
           {
@@ -86,7 +87,7 @@ export default {
           {
             ul: [
               'The player with the most votes is out. They stay quiet and watch the rest of the game.',
-              'If the top votes are tied, vote again among the tied players only.',
+              'If there’s a tie for the most votes, everyone still in the game votes again. Only the tied players can receive votes.',
               'Civilians win as soon as every spy is out.',
               'Spies win when the number of spies left equals or beats the number of civilians.',
             ],
@@ -143,11 +144,11 @@ export default {
       intro:
         'ChugChug picks the word pair and the spies, and shows each player their word on their own iPhone or iPad. Clues are still said out loud; votes are cast on the phones. Nearby devices connect over the local network, so no internet is needed.',
       steps: [
-        { shot: 'word', title: 'Hold to see your secret word', body: 'Start a nearby room, choose Undercover, and friends join with the room code. Each phone shows a scrambled word: hold the fingerprint to decrypt it, then tap I\'ve memorized it. Clues start once everyone has.' },
-        { shot: 'vote', title: 'Describe, then vote on your phone', body: 'Take turns describing your word out loud. When the host starts the vote, everyone picks a player on their own phone and can change it until they confirm. A tie goes to a revote among the tied players.' },
+        { shot: 'word', title: 'Hold to see your secret word', body: 'Start a nearby room, choose Undercover, and friends join with the room code. Each phone shows a scrambled word: press and hold the fingerprint icon to reveal your word, then tap I\'ve memorized it. Once everyone confirms, take turns giving clues.' },
+        { shot: 'vote', title: 'Describe, then vote on your phone', body: 'Take turns describing your word out loud. When the host starts the vote, everyone picks a player on their own phone and can change it until they confirm. If there’s a tie for first place, everyone still in the game votes again, choosing only from the tied players.' },
         { shot: 'result', title: 'See who the spy was', body: 'The player with the most votes is out and watches from then on. When one side wins, every phone shows both words and who held which. The host takes everyone back to the room for the next game.' },
       ],
-      note: 'Only one phone? Tap Undercover on the home screen and pass the phone around: hold to see your word, tap Remembered and hand it on; after each vote, tap the player who is out. ChugChug has about 400 word pairs in each language.',
+      note: 'Only one phone? Tap Undercover on the home screen. Hold the fingerprint icon to see your word, tap Remembered and pass the phone on. After each vote, tap the player who’s out. ChugChug has about 400 word pairs in English.',
     },
     faq: [
       ['Is ChugChug free?', 'Yes. ChugChug is a free download on the App Store, with no ads and no account required.'],
@@ -188,7 +189,7 @@ export default {
               '每人偷偷看自己的词。没有人会被告知自己是平民还是卧底。',
               '按顺序轮流，每人用一句话描述自己的词，不能直接说出这个词。',
               '所有人说完后讨论并投票，得票最多的人出局。',
-              '一轮一轮继续。平民把卧底全部投出去就赢；卧底人数追平平民，卧底就赢。',
+              '继续轮流描述和投票。卧底全部出局，平民就赢。剩下的卧底人数达到或超过平民人数，卧底就赢。',
             ],
           },
           {
@@ -220,7 +221,7 @@ export default {
         blocks: [
           {
             ul: [
-              '只说一句话，不能说出词本身。多数桌也不许说词里的字、谐音或者英文翻译。',
+              '只说一句话，不能说出词本身。很多人还会约定，不能说出词里的字，也不能用谐音或英文翻译来提示。',
               '说的内容要符合自己的词，最好同时也能套到相近的词上。',
               '先听别人怎么说。如果大部分人的描述都跟你的词对不太上，你可能就是卧底。',
               '别重复别人说过的描述，听起来像在抄。',
@@ -236,7 +237,7 @@ export default {
           {
             ul: [
               '得票最多的人出局，之后只能旁观，不能再发言。',
-              '最高票并列时，只在并列的人里重新投票。',
+              '如果多人并列最高票，所有还没出局的人都要重新投票，只能投给并列的这几个人。',
               '卧底全部出局，平民获胜。',
               '剩下的卧底人数等于或多于平民，卧底获胜。',
             ],
@@ -278,7 +279,7 @@ export default {
           {
             ul: [
               '平民：描述要让其他平民认出你是自己人，又不能具体到让卧底猜出平民的词。',
-              '卧底：一旦怀疑自己是卧底，就猜出平民的词，照着那个词去描述。',
+              '卧底：如果觉得自己是卧底，先听听大家怎么说，猜猜平民拿到了什么词，再试着描述那个词。',
               '第一个发言最难，说得宽泛一点，细节留到后面几轮。',
               '注意谁说话犹豫、谁的描述跟别人很像，跟着说的往往心虚。',
               '别太跳也别太沉默，用模糊描述跟着大家的节奏走。',
@@ -293,11 +294,11 @@ export default {
       intro:
         '吨吨吨会自动选词、安排卧底，每个人的词只显示在自己的 iPhone 或 iPad 上。描述照样当面说，投票在手机上完成。附近的设备通过本地网络连接，不需要互联网。',
       steps: [
-        { shot: 'word', title: '按住指纹，看自己的词', body: '开一个附近联机房间，选择谁是卧底，朋友输入房间密码加入。开局后每部手机上的词都是打乱的，按住指纹解密，记住后点“我记住了”。所有人确认后自动开始讨论。' },
-        { shot: 'vote', title: '轮流描述，在手机上投票', body: '大家轮流口头描述自己的词。房主点“开始投票”后，每人在自己的手机上选一个人，确认前可以改。出现平票时，只在并列的人里重投。' },
+        { shot: 'word', title: '按住指纹图标查看自己的词', body: '房主创建附近联机房间，选择“谁是卧底”。其他人输入房间密码加入。开局后，按住屏幕上的指纹图标查看自己的词，记住后点“我记住了”。所有人确认后自动开始讨论。' },
+        { shot: 'vote', title: '轮流描述，在手机上投票', body: '大家轮流口头描述自己的词。房主点“开始投票”后，每人在自己的手机上选一个人，确认前可以改。如果最高票并列，所有还没出局的人都要重投，只能投给并列的玩家。' },
         { shot: 'result', title: '揭晓谁是卧底', body: '得票最多的人出局，之后旁观。分出胜负后，每部手机都会亮出平民词、卧底词和每个人拿到的词。房主可以带大家回到房间，再开一局。' },
       ],
-      note: '只有一部手机？直接在首页点谁是卧底，一部手机轮流传：按住指纹看词，点“我记住了”再传给下一位；每轮投完票，在手机上点选出局的人。吨吨吨每种语言都有约 400 组词。',
+      note: '只有一部手机？在首页点“谁是卧底”，把手机轮流传给大家。按住指纹图标查看自己的词，点“我记住了”，再传给下一位。每轮投票后，在手机上点选出局的人。简体中文版有约 400 组词。',
     },
     faq: [
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
@@ -338,7 +339,7 @@ export default {
               '每人偷偷看自己的詞。沒有人會被告知自己是平民還是臥底。',
               '依序輪流，每人用一句話描述自己的詞，不能直接說出這個詞。',
               '所有人說完後討論並投票，得票最多的人出局。',
-              '一輪一輪繼續。平民把臥底全部投出去就贏；臥底人數追平平民，臥底就贏。',
+              '繼續輪流描述和投票。臥底全部出局，平民就贏。剩下的臥底人數達到或超過平民人數時，臥底就贏。',
             ],
           },
           {
@@ -370,7 +371,7 @@ export default {
         blocks: [
           {
             ul: [
-              '只說一句話，不能說出詞本身。多數人也不准說詞裡的字、諧音或英文翻譯。',
+              '只說一句話，不能說出自己的詞。也可以事先約好，不能說出詞裡的字，或用諧音、英文翻譯提示。',
               '說的內容要符合自己的詞，最好同時也能套到相近的詞上。',
               '先聽別人怎麼說。如果大部分人的描述都跟你的詞對不太上，你可能就是臥底。',
               '別重複別人說過的描述，聽起來像在抄。',
@@ -386,7 +387,7 @@ export default {
           {
             ul: [
               '得票最多的人出局，之後只能旁觀，不能再發言。',
-              '最高票並列時，只在並列的人裡重新投票。',
+              '如果有多人並列最高票，所有還沒出局的人都要重新投票，只能投給並列的這幾個人。',
               '臥底全部出局，平民獲勝。',
               '剩下的臥底人數等於或多於平民，臥底獲勝。',
             ],
@@ -428,7 +429,7 @@ export default {
           {
             ul: [
               '平民：描述要讓其他平民認出你是自己人，又不能具體到讓臥底猜出平民的詞。',
-              '臥底：一旦懷疑自己是臥底，就猜出平民的詞，照著那個詞去描述。',
+              '臥底：懷疑自己是臥底時，先聽聽大家怎麼說，試著猜猜平民拿到的詞，再照著它描述。',
               '第一個發言最難，說得廣一點，細節留到後面幾輪。',
               '注意誰說話猶豫、誰的描述跟別人很像，跟著說的往往心虛。',
               '別太招搖也別太沉默，用模糊描述跟著大家的節奏走。',
@@ -443,11 +444,11 @@ export default {
       intro:
         'ChugChug 會自動選詞、安排臥底，每個人的詞只顯示在自己的 iPhone 或 iPad 上。描述照樣當面說，投票在手機上完成。附近的裝置透過區域網路連線，不需要網際網路。',
       steps: [
-        { shot: 'word', title: '按住指紋，看自己的詞', body: '開一個附近連線房間，選擇誰是臥底，朋友輸入房間密碼加入。開局後每支手機上的詞都是打亂的，按住指紋解密，記住後點「我記住了」。所有人確認後自動開始討論。' },
-        { shot: 'vote', title: '輪流描述，在手機上投票', body: '大家輪流口頭描述自己的詞。房主點「開始投票」後，每人在自己的手機上選一個人，確認前可以改。出現平票時，只在並列的人裡重投。' },
+        { shot: 'word', title: '按住指紋圖示查看自己的詞', body: '房主建立附近連線房間，選擇「誰是臥底」。其他人輸入房間密碼加入。開局後，按住螢幕上的指紋圖示查看自己的詞，記住後點「我記住了」。所有人確認後自動開始討論。' },
+        { shot: 'vote', title: '輪流描述，在手機上投票', body: '大家輪流口頭描述自己的詞。房主點「開始投票」後，每人在自己的手機上選一個人，確認前可以改。如果最高票並列，所有還沒出局的人都要重投，只能投給並列的玩家。' },
         { shot: 'result', title: '揭曉誰是臥底', body: '得票最多的人出局，之後旁觀。分出勝負後，每支手機都會亮出平民詞、臥底詞和每個人拿到的詞。房主可以帶大家回到房間，再開一局。' },
       ],
-      note: '只有一支手機？直接在首頁點誰是臥底，一支手機輪流傳：按住指紋看詞，點「我記住了」再傳給下一位；每輪投完票，在手機上點選出局的人。ChugChug 每種語言都有約 400 組詞。',
+      note: '只有一支手機？在首頁點「誰是臥底」，大家輪流傳手機。按住指紋圖示查看自己的詞，點「我記住了」，再傳給下一位。每輪投票後，在手機上點選出局的人。繁體中文版有約 400 組詞。',
     },
     faq: [
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
@@ -536,7 +537,7 @@ export default {
           {
             ul: [
               'いちばん票を集めた人が脱落します。脱落した人はしゃべらずに、残りのゲームを見守ります。',
-              '最多得票が同点なら、同点の人だけを対象にもう一度投票します。',
+              '最多票を獲得した人が複数いたら、残っている全員で、その人たちの中から1人を選んで再投票します。',
               'ウルフが全員脱落した時点で市民の勝ちです。',
               '残ったウルフの数が市民と同じか、それより多くなったらウルフの勝ちです。',
             ],
@@ -580,7 +581,7 @@ export default {
             ul: [
               '市民：ほかの市民に仲間だと伝わるくらい具体的に、でもウルフにお題を見抜かれない程度にとどめましょう。',
               'ウルフ：自分がウルフかもと思ったら、市民のお題を推理して、そちらに合わせて説明しましょう。',
-              'いちばん最初に話すのがいちばん難しい役です。説明はざっくりにして、細かいことは次の周に回しましょう。',
+              '最初に話す人は、ヒントがなくて大変です。説明はざっくりにして、細かいことは次の周に回しましょう。',
               '言いよどむ人や、ほかの人の説明とそっくりな人に注目。人の話に乗っかっていることがよくあります。',
               '話しすぎず、黙りすぎず。周りのペースに合わせたあいまいな説明がいちばん目立ちません。',
             ],
@@ -595,10 +596,10 @@ export default {
         'ChugChugがお題の組み合わせとウルフを決め、それぞれのお題を本人のiPhoneやiPadにだけ表示します。説明はこれまでどおり口で言い、投票はスマホで行います。近くの端末どうしはローカルネットワークでつながるので、インターネットは不要です。',
       steps: [
         { shot: 'word', title: '長押しで自分のお題を見る', body: 'ホームの「⋯」から「近くで対戦を始める」を選んでルームを作り、ワードウルフを選びます。友達はルームコードで参加します。お題は伏せて表示されるので、指紋マークを長押しして確認し、「覚えた」をタップ。全員がそろうと話し合いが始まります。' },
-        { shot: 'vote', title: '順番に説明して、スマホで投票', body: '順番に、口で自分のお題を説明します。ホストが「投票を始める」をタップしたら、各自の端末で1人を選びます。「投票を確定」するまでは選び直せます。同点なら、同点の人だけを対象にもう一度投票します。' },
+        { shot: 'vote', title: '順番に説明して、スマホで投票', body: '順番に、口で自分のお題を説明します。ホストが「投票を始める」をタップしたら、各自の端末で1人を選びます。「投票を確定」するまでは選び直せます。最多票が同数なら、残っている全員が、最多票の人だけを対象に再投票します。' },
         { shot: 'result', title: 'ウルフは誰だった？', body: 'いちばん票を集めた人は脱落し、それ以降は観戦になります。勝敗が決まると、全員の端末に市民のお題とウルフのお題、そして誰がどちらだったかが表示されます。ホストは「ルームに戻る」で次のゲームへ進めます。' },
       ],
-      note: 'スマホが1台しかない？ ホームでワードウルフをタップし、1台を回して遊べます。長押しでお題を見て「覚えた」をタップし、次の人に渡しましょう。投票のあとは、脱落した人をタップします。日本語のお題は約180組あります。',
+      note: 'スマホが1台しかない？ ホームでワードウルフをタップし、1台を回して遊べます。指紋マークを長押ししてお題を見て「覚えた」をタップし、次の人に渡しましょう。投票のあとは、脱落した人をタップします。日本語のお題は約180組あります。',
     },
     faq: [
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],

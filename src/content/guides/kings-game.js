@@ -2,7 +2,8 @@
 // nearby fixtures (choose: king-choice; command and reveal: king-first-peek).
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'king',
   alternateNames: ["King's Game", 'Ousama Game', '王様ゲーム', '国王游戏', '國王遊戲'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -10,7 +11,7 @@ export default {
 
   en: {
     name: "King's Game",
-    summary: "The King doesn't know who holds which number but gives orders by number anyway, and whoever is called has to do it.",
+    summary: "The King gives orders by number without knowing who holds each one. Players can follow the order or take the agreed forfeit.",
     meta: {
       title: "King's Game Rules: How to Play, With Order Ideas | ChugChug",
       description:
@@ -19,7 +20,7 @@ export default {
     },
     h1: "King's Game Rules: How to Play",
     lead:
-      'King\'s Game is a party game of secret numbers and royal orders. Everyone draws a lot: one person gets the King, everyone else a number. The King, not knowing who holds which number, gives an order such as "2 and 4 swap seats", and the numbers named have to do it.',
+      'In King’s Game, everyone draws a slip. One person is the King. The others each get a secret number. The King calls out an order like “2 and 4, swap seats!” Those players can swap seats or take the forfeit agreed on before the game.',
     hook: 'No cards or chopsticks? Your phones deal the numbers.',
     facts: [
       ['Players', '2–12 in the app; best with 4 or more'],
@@ -38,12 +39,12 @@ export default {
               'Shuffle, and everyone draws one in secret without showing it.',
               'Whoever drew the King says so. Everyone else keeps their number hidden.',
               'The King gives an order using numbers only, such as "3 sings a chorus" or "1 and 4 swap seats". The King doesn\'t know who holds which number.',
-              'The numbers named reveal themselves and carry out the order. Then everyone puts their lots back and draws again.',
+              'The players called show their numbers and follow the order or take the agreed forfeit. Collect the slips and draw again.',
             ],
           },
           {
             example:
-              'Example: five players. Blair draws the King, and the other four draw 1 to 4. Blair says "1 and 2 swap seats until the next round." Everyone turns over their card: 1 is the Host and 2 is Alex, so they swap.',
+              'Example: three people are playing in Nearby mode. Blair draws the King and says, “1 and 2, swap seats until the next round.” The cards reveal that the host is 1, Alex is 2 and Blair is 3. The host and Alex swap seats.',
             shot: 'reveal',
           },
         ],
@@ -84,7 +85,7 @@ export default {
               'Anyone can pass on an order by taking a forfeit the group agreed on.',
               'No photos, posts or looking through phones without consent.',
               'No orders that are dangerous, illegal or cost someone money.',
-              'The King\'s word is final, but the table can veto an order that goes too far.',
+              'The group can veto an order that goes too far.',
             ],
           },
         ],
@@ -106,7 +107,7 @@ export default {
     ],
     app: {
       id: 'in-the-app',
-      title: "Play King's Game in ChugChug: no cards, no peeking",
+      title: "Play King's Game in ChugChug: share one phone or play in Nearby mode",
       intro:
         'ChugChug has two ways to play. In Local mode everyone shares one phone, so only one person needs the app. In Nearby mode everyone picks a face-down card on their own iPhone or iPad. Either way the King also has a hidden number, and orders are given out loud.',
       groups: [
@@ -123,7 +124,7 @@ export default {
           intro: 'Nearby devices connect over the local network, so no internet is needed.',
           steps: [
             { shot: 'choose', title: 'Pick a face-down card', body: 'Start a nearby room for King\'s Game, and friends join with the room code. Each round, everyone picks one face-down card. Your choice is final for the round. 2–12 players.' },
-            { shot: 'command', title: 'Hold to peek: the K is the King', body: 'Hold your card to peek and release to hide it. Whoever sees the K is the King. The King\'s own number stays face down, hidden even from the King. The King gives the order out loud, then taps Order Given once everyone has picked.' },
+            { shot: 'command', title: 'Hold to check your card', body: 'Press and hold your card to see it. Let go to hide it. Whoever sees the K is the King. The King\'s own number stays face down, hidden even from the King. The King gives the order out loud, then taps Order Given once everyone has picked.' },
             { shot: 'reveal', title: 'Reveal everyone\'s number', body: 'Every phone shows who holds which number, with the King\'s hidden number laid over the K. Carry out the order, then the host taps Next Round to deal again.' },
           ],
         },
@@ -141,16 +142,16 @@ export default {
 
   zh: {
     name: '国王游戏',
-    summary: '国王不知道谁是几号，只能按号码下命令，被点到的人必须照做。',
+    summary: '国王按号码下命令，不知道会点到谁。被点到的人可以照做，也可以按约定跳过。',
     meta: {
       title: '国王游戏规则详解：怎么玩、国王怎么下命令 | 吨吨吨',
       description:
-        '国王游戏完整规则：抽到国王的人按号码下命令，被点到号码的人照做。附命令怎么出、命令点子、开局约定和常见玩法，以及用吨吨吨 App 不用扑克牌也能开局的方法。',
-      ogDescription: '国王游戏完整规则、命令点子和开局约定，以及只用手机就能开局的方法。',
+        '国王游戏怎么玩？从抽签到揭晓号码，跟着示例玩一轮。附命令示例、开局约定、常见玩法和吨吨吨 App 的两种游戏模式。',
+      ogDescription: '国王游戏规则、命令示例和开局约定。没带扑克牌也能用手机玩。',
     },
     h1: '国王游戏规则：怎么玩、国王怎么下命令',
     lead:
-      '国王游戏是聚会上很受欢迎的抽签游戏。每人抽一张签，抽到国王的人当国王，其他人拿到号码。国王不知道谁是几号，只能按号码下命令，比如“2 号和 4 号换座位”，被点到的人必须照做。',
+      '大家各抽一张签，一人当国王，其他人各拿一个号码。国王不知道谁是几号，只能按号码下命令，比如“2 号和 4 号换座位”。被点到的人可以照做，也可以按开局前的约定跳过。',
     hook: '没带扑克牌？手机直接发号。',
     facts: [
       ['人数', '2–12 人（App），4 人以上更好玩'],
@@ -166,33 +167,33 @@ export default {
           {
             ol: [
               '准备一张国王签，再给其他每人准备一张号码签。5 个人就是国王加 1 到 4 号。用扑克牌最方便：一张 K，加上 A、2、3、4。',
-              '洗好后每人抽一张，偷偷看，不给别人看。',
+              '把签打乱，每人抽一张，只看自己的签。',
               '抽到国王的人亮明身份，其他人藏好自己的号码。',
               '国王只能按号码下命令，比如“3 号唱一段副歌”“1 号和 4 号换座位”。国王不知道谁拿的是几号。',
-              '被点到的号码亮出来，照命令去做。然后收回所有签，重新抽下一轮。',
+              '被点到的人亮出号码，照做或接受事先约好的替代惩罚。收回所有签，下一轮重新抽。',
             ],
           },
           {
             example:
-              '举个例子：5 个人，聪明胡萝卜抽到国王，其他 4 个人抽到 1 到 4 号。国王说“1 号和 2 号换座位，到下一轮为止”。大家亮牌，1 号是房主，2 号是勇敢番茄，两人换座位。',
+              '举个例子：3 个人用手机联机，聪明胡萝卜抽到国王，说“1 号和 2 号换座位，到下一轮为止”。亮牌后，房主是 1 号，勇敢番茄是 2 号，国王自己是 3 号。房主和勇敢番茄换座位。',
             shot: 'reveal',
           },
         ],
       },
       {
         id: 'orders',
-        title: '命令怎么出',
+        title: '国王怎么下命令？',
         blocks: [
-          { p: '好的命令短、有点糗、看着热闹，而且谁抽到都能做。' },
+          { p: '命令要简短，带点玩笑，最好在场的每个人都能轻松做到。' },
           {
             ul: [
               '只说号码，不点名：国王只能说“2 号做……”，不能说“小王做……”。',
               '点两个号码比点一个好玩，随机凑对最容易出效果。',
               '一条命令最好一分钟内做完，下一轮才接得上。',
-              '记住谁都可能抽到，包括你最好的朋友，或者你的领导。',
+              '想想这条命令落到自己头上，你愿不愿意做。',
             ],
           },
-          { p: '几个命令点子：' },
+          { p: '想不到下什么命令？试试这几条。' },
           {
             ul: [
               '1 号和 3 号换座位，到下一轮为止。',
@@ -215,7 +216,7 @@ export default {
               '不想做可以跳过，接受大家约好的替代惩罚。',
               '拍照、发朋友圈、翻别人手机，都要先征得同意。',
               '不出危险、违法或者让人破费的命令。',
-              '国王的话算数，但命令太过分时，大家可以一起否决。',
+              '命令太过分时，大家可以一起否决。',
             ],
           },
         ],
@@ -226,7 +227,7 @@ export default {
         blocks: [
           {
             ul: [
-              '国王也有暗号：号码签比其他人多准备一张，多出来的那张背面朝上留给国王。国王可能不知不觉点到自己，只好亲自执行。吨吨吨的本机和附近联机都是这样玩的。',
+              '国王也有隐藏号码：多准备一张号码签，背面朝上留给国王。这样一来，国王也可能点到自己。吨吨吨的两种模式都采用这个玩法。',
               '手指选国王：所有人把手指放在同一部手机上，随机选出一根手指当国王，下完命令再揭晓号码。吨吨吨的“本机”模式就是这样。',
               '筷子签：日本的经典玩法，在筷子一端写上国王和数字，插在杯子里大家一起抽。',
               '命令清单：国王想不出命令时，从事先准备好的清单里抽一条。',
@@ -237,7 +238,7 @@ export default {
     ],
     app: {
       id: 'in-the-app',
-      title: '用吨吨吨玩国王游戏：不用扑克牌，也没法偷看',
+      title: '用吨吨吨玩国王游戏：共用一部手机或附近联机',
       intro:
         '吨吨吨有两种玩法：“本机”大家共用一部手机，只要一个人装了 App 就能玩；“附近联机”每人在自己的 iPhone 或 iPad 上选一张盖着的牌。两种玩法里，国王都有一个连自己都不知道的号码，命令照样当面说。',
       groups: [
@@ -246,7 +247,7 @@ export default {
           steps: [
             { shot: 'local-mode', title: '选“本机”', body: '在首页点“国王游戏”，选“本机”。2–12 人共用一部手机，只要一个人装了 App。' },
             { shot: 'local-king', title: '手指按住，皇冠选出国王', body: '所有人把一根手指按在屏幕上，保持不动。倒计时结束，皇冠落在谁的手指上，谁就是国王。每个人都有号码，国王也有，但这时谁都看不到。国王口头下命令。' },
-            { shot: 'local-reveal', title: '揭晓号码', body: '点“确认命令后揭晓序号”，每个圆圈里都会出现号码。这一局国王是 2 号，点到 2 号就得亲自执行。照命令执行，再点“重新开始”进入下一轮。' },
+            { shot: 'local-reveal', title: '揭晓号码', body: '点“确认命令后揭晓序号”，每个圆圈里都会出现号码。这一局国王是 2 号。如果命令里有 2 号，国王就点到了自己。本轮结束后，点“重新开始”进入下一轮。' },
           ],
         },
         {
@@ -254,12 +255,12 @@ export default {
           intro: '附近的设备通过本地网络连接，不需要互联网。',
           steps: [
             { shot: 'choose', title: '选一张盖着的牌', body: '为国王游戏开一个附近联机房间，朋友输入房间密码加入。每轮开始，每人选一张盖着的牌，选定后本轮不能更换。支持 2–12 人。' },
-            { shot: 'command', title: '按住看牌，抽到 K 的是国王', body: '按住自己的牌偷看，松开就盖回去。看到 K 的人就是国王。国王自己的号码也盖着，连国王都看不到。国王口头下命令，等所有人都选好牌后，点“已下达命令”。' },
-            { shot: 'reveal', title: '揭晓所有人的号码', body: '每部手机都会亮出谁是几号，国王的暗号叠在 K 上面。照命令执行，然后房主点“下一轮”重新发牌。' },
+            { shot: 'command', title: '按住看牌，抽到 K 的是国王', body: '按住自己的牌查看，松手后牌就会盖回去。看到 K 的人就是国王。国王自己的号码也盖着，连国王都看不到。国王口头下命令，等所有人都选好牌后，点“已下达命令”。' },
+            { shot: 'reveal', title: '揭晓所有人的号码', body: '每部手机都会亮出谁是几号，国王的号码牌会叠在 K 上面。本轮结束后，房主点“下一轮”重新发牌。' },
           ],
         },
       ],
-      note: '本机模式里，揭晓之前谁都不知道自己的号码，命令落到谁头上全凭运气；附近联机则可以偷看自己的牌，和传统玩法一样。',
+      note: '选“本机”时，大家要等到揭晓才知道自己的号码。选“附近联机”时，每个人都能先看自己的牌，但国王的号码仍然保密。',
     },
     faq: [
       ['吨吨吨要付费吗？', '吨吨吨可以在 App Store 免费下载，没有广告，也不用注册账号。'],
@@ -272,16 +273,16 @@ export default {
 
   'zh-Hant': {
     name: '國王遊戲',
-    summary: '國王不知道誰是幾號，只能按號碼下命令，被點到的人必須照做。',
+    summary: '國王按號碼下命令，不知道會點到誰。被點到的人可以照做，也可以照約定跳過。',
     meta: {
       title: '國王遊戲規則教學：怎麼玩、國王怎麼下命令 | ChugChug',
       description:
-        '國王遊戲完整規則：抽到國王的人按號碼下命令，被點到號碼的人照做。附命令怎麼出、命令點子、開局約定和常見玩法，以及用 ChugChug App 不用撲克牌也能開局的方法。',
-      ogDescription: '國王遊戲完整規則、命令點子和開局約定，以及只用手機就能開局的方法。',
+        '國王遊戲怎麼玩？從抽籤、下命令到揭曉號碼，跟著範例玩一輪。附命令範例、開局約定、常見玩法和 ChugChug App 的兩種遊戲模式。',
+      ogDescription: '國王遊戲規則、命令範例和開局約定。沒帶撲克牌也能用手機玩。',
     },
     h1: '國王遊戲規則：怎麼玩、國王怎麼下命令',
     lead:
-      '國王遊戲是聚會上很受歡迎的抽籤遊戲。每人抽一張籤，抽到國王的人當國王，其他人拿到號碼。國王不知道誰是幾號，只能按號碼下命令，例如「2 號和 4 號換座位」，被點到的人必須照做。',
+      '大家各抽一張籤，一人當國王，其他人各拿一個號碼。國王不知道誰是幾號，只能按號碼下命令，例如「2 號和 4 號換座位」。被點到的人可以照做，也可以照事先的約定跳過。',
     hook: '沒帶撲克牌？手機直接發號。',
     facts: [
       ['人數', '2–12 人（App），4 人以上更好玩'],
@@ -297,33 +298,33 @@ export default {
           {
             ol: [
               '準備一張國王籤，再給其他每人準備一張號碼籤。5 個人就是國王加 1 到 4 號。用撲克牌最方便：一張 K，加上 A、2、3、4。',
-              '洗好後每人抽一張，偷偷看，不給別人看。',
+              '把籤打亂，每人抽一張，只看自己的籤。',
               '抽到國王的人亮明身分，其他人藏好自己的號碼。',
               '國王只能按號碼下命令，例如「3 號唱一段副歌」「1 號和 4 號換座位」。國王不知道誰拿的是幾號。',
-              '被點到的號碼亮出來，照命令去做。然後收回所有籤，重新抽下一輪。',
+              '被點到的人亮出號碼，照做或接受事先約好的替代懲罰。收回所有籤，下一輪重新抽。',
             ],
           },
           {
             example:
-              '舉個例子：5 個人，聰明胡蘿蔔抽到國王，其他 4 個人抽到 1 到 4 號。國王說「1 號和 2 號換座位，到下一輪為止」。大家亮牌，1 號是房主，2 號是勇敢番茄，兩人換座位。',
+              '舉個例子：3 個人用手機連線，聰明胡蘿蔔抽到國王，說「1 號和 2 號換座位，到下一輪為止」。亮牌後，房主是 1 號，勇敢番茄是 2 號，國王自己是 3 號。房主和勇敢番茄交換座位。',
             shot: 'reveal',
           },
         ],
       },
       {
         id: 'orders',
-        title: '命令怎麼出',
+        title: '國王怎麼下命令？',
         blocks: [
-          { p: '好的命令短、有點糗、看起來熱鬧，而且誰抽到都能做。' },
+          { p: '命令要簡短，帶點玩笑，最好在場的每個人都能輕鬆做到。' },
           {
             ul: [
               '只說號碼，不點名：國王只能說「2 號做……」，不能說「小王做……」。',
               '點兩個號碼比點一個好玩，隨機湊對最容易有效果。',
               '一條命令最好一分鐘內做完，下一輪才接得上。',
-              '記住誰都可能抽到，包括你最好的朋友，或是你的主管。',
+              '想想這條命令要是落到自己頭上，你願不願意做。',
             ],
           },
-          { p: '幾個命令點子：' },
+          { p: '想不到要下什麼命令？試試這幾條。' },
           {
             ul: [
               '1 號和 3 號換座位，到下一輪為止。',
@@ -346,7 +347,7 @@ export default {
               '不想做可以跳過，接受大家約好的替代懲罰。',
               '拍照、發到社群、翻別人手機，都要先徵得同意。',
               '不出危險、違法或讓人破費的命令。',
-              '國王的話算數，但命令太過分時，大家可以一起否決。',
+              '命令太過分時，大家可以一起否決。',
             ],
           },
         ],
@@ -357,7 +358,7 @@ export default {
         blocks: [
           {
             ul: [
-              '國王也有暗號：號碼籤比其他人多準備一張，多出來的那張背面朝上留給國王。國王可能不知不覺點到自己，只好親自執行。ChugChug 的本機和附近連線都是這樣玩的。',
+              '國王也有隱藏號碼：多準備一張號碼籤，背面朝上留給國王。這樣一來，國王也可能點到自己。ChugChug 的兩種模式都採用這個玩法。',
               '手指選國王：所有人把手指放在同一支手機上，隨機選出一根手指當國王，下完命令再揭曉號碼。ChugChug 的「本機」模式就是這樣。',
               '筷子籤：日本的經典玩法，在筷子一端寫上國王和數字，插在杯子裡大家一起抽。',
               '命令清單：國王想不出命令時，從事先準備好的清單裡抽一條。',
@@ -368,7 +369,7 @@ export default {
     ],
     app: {
       id: 'in-the-app',
-      title: '用 ChugChug 玩國王遊戲：不用撲克牌，也沒辦法偷看',
+      title: '用 ChugChug 玩國王遊戲：共用一支手機或附近連線',
       intro:
         'ChugChug 有兩種玩法：「本機」大家共用一支手機，只要一個人裝了 App 就能玩；「附近連線」每人在自己的 iPhone 或 iPad 上選一張蓋著的牌。兩種玩法裡，國王都有一個連自己都不知道的號碼，命令照樣當面說。',
       groups: [
@@ -377,7 +378,7 @@ export default {
           steps: [
             { shot: 'local-mode', title: '選「本機」', body: '在首頁點「國王遊戲」，選「本機」。2–12 人共用一支手機，只要一個人裝了 App。' },
             { shot: 'local-king', title: '手指按住，皇冠選出國王', body: '所有人把一根手指按在螢幕上，保持不動。倒數結束，皇冠落在誰的手指上，誰就是國王。每個人都有號碼，國王也有，但這時誰都看不到。國王口頭下命令。' },
-            { shot: 'local-reveal', title: '揭曉號碼', body: '點「確認命令後揭曉序號」，每個圓圈裡都會出現號碼。這一局國王是 2 號，點到 2 號就得親自執行。照命令執行，再點「重新開始」進入下一輪。' },
+            { shot: 'local-reveal', title: '揭曉號碼', body: '點「確認命令後揭曉序號」，每個圓圈裡都會出現號碼。這一局國王是 2 號。如果命令裡有 2 號，國王就點到了自己。這一輪結束後，點「重新開始」進入下一輪。' },
           ],
         },
         {
@@ -385,12 +386,12 @@ export default {
           intro: '附近的裝置透過區域網路連線，不需要網際網路。',
           steps: [
             { shot: 'choose', title: '選一張蓋著的牌', body: '為國王遊戲開一個附近連線房間，朋友輸入房間密碼加入。每輪開始，每人選一張蓋著的牌，選定後本輪不能更換。支援 2–12 人。' },
-            { shot: 'command', title: '按住看牌，抽到 K 的是國王', body: '按住自己的牌偷看，放開就蓋回去。看到 K 的人就是國王。國王自己的號碼也蓋著，連國王都看不到。國王口頭下命令，等所有人都選好牌後，點「已下達命令」。' },
-            { shot: 'reveal', title: '揭曉所有人的號碼', body: '每支手機都會亮出誰是幾號，國王的暗號疊在 K 上面。照命令執行，然後房主點「下一輪」重新發牌。' },
+            { shot: 'command', title: '按住看牌，抽到 K 的是國王', body: '按住自己的牌查看，放開後牌就會蓋回去。看到 K 的人就是國王。國王自己的號碼也蓋著，連國王都看不到。國王口頭下命令，等所有人都選好牌後，點「已下達命令」。' },
+            { shot: 'reveal', title: '揭曉所有人的號碼', body: '每支手機都會亮出誰是幾號，國王的號碼牌會疊在 K 上面。這一輪結束後，房主點「下一輪」重新發牌。' },
           ],
         },
       ],
-      note: '本機模式裡，揭曉之前誰都不知道自己的號碼，命令落到誰頭上全憑運氣；附近連線則可以偷看自己的牌，和傳統玩法一樣。',
+      note: '選「本機」時，大家要等到揭曉才知道自己的號碼。選「附近連線」時，每個人都能先看自己的牌，但國王的號碼仍然保密。',
     },
     faq: [
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
@@ -403,7 +404,7 @@ export default {
 
   ja: {
     name: '王様ゲーム',
-    summary: '王様は誰が何番か知らないまま、番号で命令します。指名された番号の人は必ず従います。',
+    summary: '王様は誰が何番か知らないまま、番号で命令します。指名された人は命令に従うか、みんなで決めた罰ゲームに替えられます。',
     meta: {
       title: '王様ゲームのルールと遊び方：命令の例・約束ごと | ChugChug',
       description:
@@ -431,12 +432,12 @@ export default {
               'よく混ぜて、「王様だーれだ！」の掛け声で全員がこっそり1本ずつ引きます。',
               '王様を引いた人は名乗り出ます。ほかの人は自分の番号を隠したままです。',
               '王様は「3番がサビを歌う」「1番と4番が席を交換」のように、番号だけを使って命令します。王様は誰が何番かを知りません。',
-              '指名された番号の人が名乗り出て、命令を実行します。くじを戻して、また引きます。',
+              '指名された人は番号を見せて、命令に従うか、みんなで決めた罰ゲームを選びます。くじを戻して次のラウンドへ進みます。',
             ],
           },
           {
             example:
-              '例：かしこいにんじんがKを引いて王様に。「1番と2番は、次のラウンドまで席を交換！」と命令しました。全員のカードを公開すると、1番はホスト、2番は勇敢なトマト。2人は席を交換します。王様の番号は3番だったので、今回は自分の命令を免れました。',
+              '例：3人で「近くで遊ぶ」を選びました。かしこいにんじんがKを引いて王様に。「1番と2番は、次のラウンドまで席を交換！」と命令しました。全員のカードを公開すると、1番はホスト、2番は勇敢なトマト。2人は席を交換します。王様の番号は3番だったので、今回は自分の命令を免れました。',
             shot: 'reveal',
           },
         ],
@@ -477,7 +478,7 @@ export default {
               'みんなで決めた罰ゲームに替えれば、誰でも命令をパスできる。',
               '撮影、投稿、スマホをのぞくことは、本人のOKなしではしない。',
               '危ないこと、法に触れること、誰かにお金がかかることは命令しない。',
-              '王様の命令は絶対。ただし、行き過ぎた命令はみんなで却下できる。',
+              '行き過ぎた命令はみんなで却下できる。',
             ],
           },
         ],

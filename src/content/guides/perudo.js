@@ -2,7 +2,8 @@
 // app's Perudo fixtures.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'perudo',
   alternateNames: ["Liar's Dice", 'Dudo', 'Perudo', '大话骰', '吹牛骰子', 'ライアーズダイス', 'ペルード'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -36,8 +37,8 @@ export default {
             ol: [
               'Everyone rolls five dice and looks only at their own.',
               'The first player makes a bid about the whole table, such as "four 3s": there are at least four dice showing 3 across everyone\'s hands.',
-              'The next player must bid higher: a bigger quantity, or the same quantity of a higher face.',
-              'If you think the last bid is a bluff, call it ("Dudo!" or "Liar!"). Everyone reveals their dice and counts.',
+              'To raise the bid, name more dice or keep the same number of dice and name a higher face.',
+              'Anyone who doubts the last bid can call “Dudo!” or “Liar!” Reveal the dice and count the dice that match the bid, including any wild 1s.',
               'If there are at least as many as bid, the caller loses. If there are fewer, the bidder loses. The loser takes the round\'s forfeit and a new round begins.',
             ],
           },
@@ -67,7 +68,7 @@ export default {
         id: 'calling',
         title: 'Calling a bluff',
         blocks: [
-          { p: 'Instead of raising, any player who doubts the last bid can call. Everyone reveals and counts the face that was bid:' },
+          { p: 'Once everyone has rolled, any player can challenge the latest bid. Reveal all the dice and count those showing the face named in the bid. If 1s are wild for this bid, count them too.' },
           {
             ul: [
               'Count is equal to or higher than the bid: the bid was honest, so the caller loses.',
@@ -111,7 +112,7 @@ export default {
         blocks: [
           {
             ul: [
-              'Know the average. With wild ones, each face from 2 to 6 shows up on about one die in three. With 20 dice on the table, expect about 6 or 7 of any face.',
+              'Know the average. With wild 1s, about one die in three counts towards a bid on any given face from 2 to 6. With 20 dice, that’s about 6 or 7 matches.',
               'Add your own hand. If you hold two 4s and a 1, you already have three "4s". The other 15 dice add about five more, so expect roughly eight.',
               'Bid what you hold to keep room to raise later; bid a face you don\'t have now and then to throw others off.',
               'The further a bid runs above the average, the more likely it gets called. Either you really hold it, or you are betting nobody dares.',
@@ -132,7 +133,7 @@ export default {
         { shot: 'roll', title: 'Hold to roll', body: 'Hold the button and release to stop, or just shake your phone. Your five dice appear only on your screen; nobody else can see them.' },
         { shot: 'single', title: 'Rolled a single hand? Reroll once', body: 'If all five dice are different (a "single hand"), you can hold to reroll once before the reveal.' },
         { shot: 'ready', title: 'Take turns bidding', body: 'When everyone has rolled, the app says "Take turns bidding". Call your bids out loud around the table.' },
-        { shot: 'revealed', title: 'Tap Reveal to call a bluff', body: 'Anyone who doubts the last bid taps Reveal and confirms. Every phone shows all hands at once, marked with who called. Count, settle the round, and the host taps Restart for the next one.' },
+        { shot: 'revealed', title: 'Tap Reveal to call a bluff', body: 'Once everyone has rolled, any player can tap Reveal and confirm to challenge the last bid. Every phone shows all hands at once, marked with who called. Count, settle the round, and the host taps Restart for the next one.' },
       ],
       note: 'Agree before you start whether 1s are wild. ChugChug handles rolling, hiding and revealing; the counting is up to your table. You can also cast the room to a TV: it shows question marks until someone reveals. Rather skip the room? Everyone can open Dice instead and pick 5 dice, then hold the button or shake the phone to roll. Check your own dice and keep the screen hidden; when someone calls a bluff, everyone turns their phone around to count.',
     },
@@ -148,7 +149,7 @@ export default {
 
   zh: {
     name: '大话骰',
-    summary: '每人只看自己的骰子，轮流往大了报全场有几个几，不信就开。',
+    summary: '只看自己的骰子，轮流报点，比如“全场至少有 4 个 3”。不信就喊“开”！',
     meta: {
       title: '大话骰规则详解：怎么玩、怎么报点、怎么开 | 吨吨吨',
       description:
@@ -157,7 +158,7 @@ export default {
     },
     h1: '大话骰规则：怎么玩、怎么报点、怎么开',
     lead:
-      '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数一共有几颗。',
+      '大话骰也叫吹牛骰子，是聚会和酒桌上最常见的骰子游戏。每人摇 5 颗骰子，只看自己的点数，轮流猜全场某个点数至少有几颗。',
     hook: '没带骰盅？每人一部手机就能开局。',
     facts: [
       ['人数', '2–6 人'],
@@ -174,9 +175,9 @@ export default {
             ol: [
               '每人 5 颗骰子，摇好后只看自己的，不给别人看。',
               '第一个人开始报点：猜全场（所有人的骰子加起来）某个点数至少有几颗，比如“4 个 3”。',
-              '下一个人必须报得更大：数量更多，或者数量相同但点数更大。',
-              '觉得上一个人在吹牛，就喊“开”。所有人亮出骰子一起数。',
-              '实际数量不少于报的数量，喊开的人输；少于报的数量，被开的人输。输的人接受惩罚，开始下一局。',
+              '继续报点时，要么增加数量，要么保持数量不变、提高点数。',
+              '觉得有人报得太高，谁都可以喊“开”。大家亮出骰子，按事先约好的规则数一数。',
+              '数量够，喊“开”的人输。数量不够，最后报点的人输。输的人接受惩罚，大家开始下一局。',
             ],
           },
           {
@@ -190,7 +191,7 @@ export default {
         id: 'bidding',
         title: '报点规则详解',
         blocks: [
-          { p: '报点的格式是“几个几”，意思是“全场至少有这么多颗这个点数”。每次报点都要比上一次大：' },
+          { p: '比如有人报“4 个 3”，意思是全场至少有 4 颗骰子是 3 点。下一位可以增加数量，也可以提高点数。' },
           {
             ul: [
               '加数量，点数随便换：“4 个 3”之后可以报“5 个 2”或“5 个 6”。',
@@ -198,18 +199,18 @@ export default {
               '不能往小报：“4 个 3”之后不能报“4 个 2”，也不能报“3 个 6”。',
             ],
           },
-          { p: '有的桌会约定起报的最小数量，比如不少于人数，避免开局报得太小。' },
+          { p: '有些人会约定第一次报点的最低数量。比如 4 个人玩，起码要报 4 颗。' },
         ],
       },
       {
         id: 'calling',
         title: '开骰：谁输？',
         blocks: [
-          { p: '轮到你时，如果不想往上报、又觉得上家在吹牛，就喊“开”。所有人亮骰，只数被报的那个点数：' },
+          { p: '所有人摇好骰子后，任何玩家都可以喊“开”，质疑上一个人的报点。大家亮出骰子，数一数报的点数有几颗。如果这次报点时 1 点算万能，也要把 1 点算进去。' },
           {
             ul: [
-              '实际数量大于或等于报的数量：上家说的是真的，喊开的人输。',
-              '实际数量小于报的数量：上家在吹牛，被开的人输。',
+              '实际数量达到或超过报的数量，喊“开”的人输。',
+              '实际数量少于报的数量，最后报点的人输。',
             ],
           },
           { p: '大话骰通常一局一罚：输的人接受惩罚，然后所有人重新摇 5 颗骰子。南美的 Perudo 则是输一次少一颗骰子，见下文“其他玩法”。' },
@@ -219,11 +220,11 @@ export default {
         id: 'wild-ones',
         title: '1 点万能和“斋”',
         blocks: [
-          { p: '大多数桌上 1 点是万能的，可以当作任何点数。有人报“5 个 4”时，场上的 1 也都算作 4。' },
+          { p: '大多数玩法里，1 点是万能的，可以当作任何点数。有人报“5 个 4”时，场上的 1 也都算作 4。' },
           {
             ul: [
-              '报“斋”：在报点后面加个“斋”，比如“4 个 4 斋”，表示这一口 1 点不算万能，只数真正的 4。斋更难成立，很多桌允许斋的数量报得少一些，具体怎么换算各桌规矩不同。',
-              '直接报 1：比如“3 个 1”。很多桌的规矩是，有人报过 1 之后，这一局 1 就不再当万能。',
+              '报“斋”：比如报“4 个 4 斋”，这次就只数 4 点，1 点不算。因为能算的骰子少了，有些人允许少报几颗，具体少报多少要事先说好。',
+              '直接报 1：比如“3 个 1”。有些人约定，一旦有人报过 1，这一局里 1 就只能当 1。',
               '1 不万能：也有人从头到尾都不把 1 当万能，这样数量要报得保守很多。',
             ],
           },
@@ -251,7 +252,7 @@ export default {
               '先算平均数：1 点万能时，2 到 6 任意一个点数，平均每 3 颗骰子出现 1 颗。4 个人 20 颗骰子，某个点数平均大约有 6 到 7 颗。',
               '加上自己的骰子：你手上有 2 颗 4 和 1 颗 1，就已经有 3 个“4”；其余 15 颗平均还有 5 个，全场大约 8 个。',
               '多报自己手里多的点数，给自己留出往上加的余地；偶尔报一个自己没有的点数，可以干扰别人的判断。',
-              '报得离平均数越远，越容易被开。报到明显超过平均数时，要么你手里真的有，要么你在赌别人不敢开。',
+              '报的数量超出平均数越多，别人就越可能喊“开”。想好再加，尤其是自己手里也没几颗的时候。',
               '1 不万能（斋）时，平均每 6 颗才出现 1 颗，数量要报得保守得多。',
             ],
           },
@@ -269,7 +270,7 @@ export default {
         { shot: 'roll', title: '按住摇骰', body: '按住按钮摇骰，松开就停；也可以直接摇手机。你的 5 颗骰子只显示在自己的屏幕上，别人看不到。' },
         { shot: 'single', title: '摇出单骰，可以重摇一次', body: '5 颗骰子点数各不相同叫“单骰”。摇出单骰的人，开骰前可以按住“按住重摇”再摇一次。' },
         { shot: 'ready', title: '轮流报点', body: '所有人都摇好后，屏幕会提示“请依次报点”。大家围着桌子轮流口头报点。' },
-        { shot: 'revealed', title: '不信就点“开骰”', body: '谁不信上一个人，就点“开骰”并确认。所有人的骰子会同时亮在每个人的手机上，还会标出是谁开的。数完分出输赢，房主点“重新开始”进入下一局。' },
+        { shot: 'revealed', title: '不信就点“开骰”', body: '所有人都摇好后，任何玩家都可以点“开骰”并确认。所有人的骰子会同时亮在每个人的手机上，还会标出是谁开的。数完分出输赢，房主点“重新开始”进入下一局。' },
       ],
       note: '1 点算不算万能，开局前大家约定好。吨吨吨负责摇骰、藏骰和亮骰，数数和判输赢由你们自己来。房间画面还可以投到电视上，开骰前电视只显示问号，不会泄露点数。不想建房间也行：每人打开“骰子”，数量选 5，按住按钮或摇动手机摇骰，自己看一眼就把屏幕盖好；有人开的时候，大家把手机亮出来一起数。',
     },
@@ -285,7 +286,7 @@ export default {
 
   'zh-Hant': {
     name: '吹牛骰子',
-    summary: '每人只看自己的骰子，輪流往大了喊全場有幾個幾，不信就開。',
+    summary: '只看自己的骰子，輪流喊點，例如「全場至少有 4 個 3」。不信就喊「開」！',
     meta: {
       title: '吹牛骰子（大話骰）規則教學：怎麼玩、怎麼喊、怎麼開 | ChugChug',
       description:
@@ -294,7 +295,7 @@ export default {
     },
     h1: '吹牛骰子規則：怎麼玩、怎麼喊、怎麼開',
     lead:
-      '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數一共有幾顆。',
+      '吹牛骰子也叫大話骰，是聚會和酒桌上最常見的骰子遊戲。每人搖 5 顆骰子，只看自己的點數，輪流猜全場某個點數至少有幾顆。',
     hook: '沒帶骰盅？每人一支手機就能開局。',
     facts: [
       ['人數', '2–6 人'],
@@ -311,9 +312,9 @@ export default {
             ol: [
               '每人 5 顆骰子，搖好後只看自己的，不給別人看。',
               '第一個人開始喊點：猜全場（所有人的骰子加起來）某個點數至少有幾顆，例如「4 個 3」。',
-              '下一個人必須喊得更大：數量更多，或者數量相同但點數更大。',
-              '覺得上一個人在吹牛，就喊「開」。所有人亮出骰子一起數。',
-              '實際數量不少於喊的數量，喊開的人輸；少於喊的數量，被開的人輸。輸的人接受懲罰，開始下一局。',
+              '繼續喊點時，可以增加數量，或是維持數量不變、提高點數。',
+              '覺得有人喊得太高，誰都可以喊「開」。大家亮出骰子，照事先約好的規則數一數。',
+              '數量夠，喊「開」的人輸。數量不夠，最後喊點的人輸。輸的人接受懲罰，大家開始下一局。',
             ],
           },
           {
@@ -327,7 +328,7 @@ export default {
         id: 'bidding',
         title: '喊點規則詳解',
         blocks: [
-          { p: '喊點的格式是「幾個幾」，意思是「全場至少有這麼多顆這個點數」。每次喊點都要比上一次大：' },
+          { p: '例如有人喊「4 個 3」，意思是全場至少有 4 顆骰子是 3 點。下一位可以增加數量，也可以提高點數。' },
           {
             ul: [
               '加數量，點數隨便換：「4 個 3」之後可以喊「5 個 2」或「5 個 6」。',
@@ -342,11 +343,11 @@ export default {
         id: 'calling',
         title: '開骰：誰輸？',
         blocks: [
-          { p: '輪到你時，如果不想往上喊、又覺得上家在吹牛，就喊「開」。所有人亮骰，只數被喊的那個點數：' },
+          { p: '所有人搖好骰子後，任何玩家都可以喊「開」，質疑上一個人喊的數量。大家亮出骰子，數一數喊的點數有幾顆。這次喊點如果適用 1 點萬用的規則，就把 1 點也算進去。' },
           {
             ul: [
-              '實際數量大於或等於喊的數量：上家說的是真的，喊開的人輸。',
-              '實際數量小於喊的數量：上家在吹牛，被開的人輸。',
+              '實際數量達到或超過喊的數量，喊「開」的人輸。',
+              '實際數量少於喊的數量，最後喊點的人輸。',
             ],
           },
           { p: '吹牛骰子通常一局一罰：輸的人接受懲罰，然後所有人重新搖 5 顆骰子。南美的 Perudo 則是輸一次少一顆骰子，見下文「其他玩法」。' },
@@ -359,8 +360,8 @@ export default {
           { p: '大多數玩法裡 1 點是萬用的，可以當作任何點數。有人喊「5 個 4」時，場上的 1 也都算作 4。' },
           {
             ul: [
-              '直接喊 1：例如「3 個 1」。很多人的規矩是，1 一旦被喊掉，這一局 1 就只能當 1，不再萬用。',
-              '喊「齋」：在喊點後面加個「齋」，例如「4 個 4 齋」，表示這一口的 1 不當萬用，只數真正的 4。齋比較難成立，所以很多人允許齋的數量喊少一點，怎麼換算各桌規矩不同。',
+              '直接喊 1：例如「3 個 1」。有些人約好，一旦有人喊過 1，這一局裡 1 就只能當 1。',
+              '喊「齋」：例如喊「4 個 4 齋」，這次就只算 4 點，不算 1 點。因為能算的骰子少了，有些人允許少喊幾顆，能少喊幾顆要先說好。',
               '1 不萬用：也有人從頭到尾都不把 1 當萬用，這樣數量要喊得保守很多。',
             ],
           },
@@ -388,7 +389,7 @@ export default {
               '先算平均數：1 點萬用時，2 到 6 任意一個點數，平均每 3 顆骰子出現 1 顆。4 個人 20 顆骰子，某個點數平均大約有 6 到 7 顆。',
               '加上自己的骰子：你手上有 2 顆 4 和 1 顆 1，就已經有 3 個「4」；其餘 15 顆平均還有 5 個，全場大約 8 個。',
               '多喊自己手上多的點數，給自己留往上加的空間；偶爾喊一個自己沒有的點數，可以干擾別人的判斷。',
-              '喊得離平均數越遠，越容易被開。喊到明顯超過平均數時，要麼你手上真的有，要麼你在賭別人不敢開。',
+              '喊的數量超過平均數越多，別人就越可能喊「開」。如果自己手上也沒幾顆，加碼前最好先想一想。',
               '1 不萬用（齋）時，平均每 6 顆才出現 1 顆，數量要喊得保守得多。',
             ],
           },
@@ -406,7 +407,7 @@ export default {
         { shot: 'roll', title: '按住搖骰', body: '按住按鈕搖骰，放開就停；也可以直接搖手機。你的 5 顆骰子只顯示在自己的螢幕上，別人看不到。' },
         { shot: 'single', title: '搖出單骰，可以重搖一次', body: '5 顆骰子點數各不相同叫「單骰」。搖出單骰的人，開骰前可以按住「按住重搖」再搖一次。' },
         { shot: 'ready', title: '輪流喊點', body: '所有人都搖好後，螢幕會提示「請依次報點」。大家圍著桌子輪流口頭喊點。' },
-        { shot: 'revealed', title: '不信就點「開骰」', body: '誰不信上一個人，就點「開骰」並確認。所有人的骰子會同時亮在每個人的手機上，還會標出是誰開的。數完分出輸贏，房主點「重新開始」進入下一局。' },
+        { shot: 'revealed', title: '不信就點「開骰」', body: '所有人都搖好後，任何人都可以點「開骰」並確認。所有人的骰子會同時亮在每個人的手機上，還會標出是誰開的。數完分出輸贏，房主點「重新開始」進入下一局。' },
       ],
       note: '1 點算不算萬用，開局前大家約定好。ChugChug 負責搖骰、藏骰和亮骰，數數和判輸贏由你們自己來。房間畫面還可以投放到電視上，開骰前電視只顯示問號，不會洩露點數。不想建房間也行：每人打開「骰子」，數量選 5，按住按鈕或搖動手機搖骰，自己看一眼就把螢幕蓋好；有人開的時候，大家把手機亮出來一起數。',
     },
@@ -422,7 +423,7 @@ export default {
 
   ja: {
     name: 'ライアーズダイス',
-    summary: '自分のサイコロだけを見て、場にある出目の数を順番に競り上げます。怪しいと思ったら「ライアー」。',
+    summary: '自分の出目だけを見て、全員で同じ目が何個以上あるかを順番に宣言します。怪しいと思ったら「ダウト！」。',
     meta: {
       title: 'ライアーズダイス（ペルード）のルールと遊び方 | ChugChug',
       description:
@@ -449,7 +450,7 @@ export default {
               '全員がサイコロを5個振り、自分の出目だけを見ます。',
               '最初の人は、テーブル全体について「4の目が3個」のように宣言します。全員の出目を合わせると、4の目が少なくとも3個ある、という意味です。',
               '次の人は、それより上の宣言をします。個数を増やすか、同じ個数で目を上げます。',
-              '前の宣言がはったりだと思ったら、公開を迫ります（「ダウト！」「ドゥド！」）。全員がサイコロを見せて数えます。',
+              '前の宣言が怪しいと思ったら、誰でも「ダウト！」と言えます。全員でサイコロを見せて数えましょう。',
               '宣言どおりの個数以上あれば、公開を迫った人の負け。足りなければ、宣言した人の負けです。負けた人がそのラウンドの罰ゲームを受け、次のラウンドに進みます。',
             ],
           },
@@ -479,7 +480,7 @@ export default {
         id: 'calling',
         title: 'はったりを見抜く',
         blocks: [
-          { p: '宣言を上げる代わりに、前の宣言を疑う人は誰でも公開を迫れます。全員がサイコロを見せ、宣言された目を数えます。' },
+          { p: '全員が振り終わったら、誰でも「ダウト！」と言って直前の宣言を確かめられます。全員のサイコロを公開して、宣言された目を数えます。1がワイルドなら、1の目も数に含めます。' },
           {
             ul: [
               '宣言の個数以上あった：宣言は正しかったので、公開を迫った人の負け。',
@@ -526,7 +527,7 @@ export default {
               '平均を知っておく：1がワイルドなら、2〜6のどの目も、サイコロ3個に1個くらいの割合で出ます。テーブルに20個あれば、どの目もだいたい6〜7個です。',
               '自分の手を足す：自分が4を2個と1を1個持っているなら、すでに「4」は3個。残り15個からさらに5個くらい出るので、合計はおよそ8個と見込めます。',
               '自分の持っている目を宣言すれば、あとで上げる余裕が残ります。ときには持っていない目を宣言して、周りを惑わせましょう。',
-              '平均から離れた宣言ほど、公開を迫られやすくなります。本当に持っているのか、誰も迫ってこないと賭けているのかのどちらかです。',
+              '平均を大きく上回る個数を宣言するほど、ほかの人に疑われやすくなります。手元にその目が少ないときは特に慎重に。',
               '1をワイルドにしないなら、ある目が出るのはサイコロ6個に1個だけ。個数は控えめにしましょう。',
             ],
           },
@@ -543,8 +544,8 @@ export default {
         { shot: 'code', title: '友達はコードで参加', body: 'ほかの人も同じように開き、近くのルームの一覧からルームを選んでルームコードを入力します。全員が「準備完了」を押したら、ホストが「ゲーム開始」をタップします。2〜6人で遊べます。' },
         { shot: 'roll', title: '長押しで振る', body: 'ボタンを長押しして、離すと止まります。端末を振ってもOKです。5個の出目は自分の画面にだけ表示され、ほかの人には見えません。' },
         { shot: 'single', title: '出目がばらばらなら1回だけ振り直し', body: '5個の出目がすべて異なる場合は、公開の前に一度だけ長押しで振り直せます。' },
-        { shot: 'ready', title: '順番に宣言する', body: '全員が振り終わると「順番に出目を宣言してください」と表示されます。テーブルを回りながら、声に出して宣言しましょう。' },
-        { shot: 'revealed', title: '「公開」ではったりを見抜く', body: '前の宣言を疑う人が「公開」をタップして確定すると、すべての端末に全員の出目が一斉に表示され、誰が公開したかもわかります。数えて勝敗を決めたら、ホストが「やり直す」で次のラウンドへ。' },
+        { shot: 'ready', title: '順番に宣言する', body: '全員が振り終わると「順番に出目を宣言してください」と表示されます。席順に、一人ずつ声に出して宣言しましょう。' },
+        { shot: 'revealed', title: '「公開」ではったりを見抜く', body: '全員が振り終われば、誰でも「公開」をタップできます。確定すると、すべての端末に全員の出目が一斉に表示され、誰が公開したかもわかります。数えて勝敗を決めたら、ホストが「やり直す」で次のラウンドへ。' },
       ],
       note: '1をワイルドにするかは、始める前に決めておきましょう。ChugChugが受け持つのは振る、隠す、公開するところまでで、数えるのはみんなの役目です。ルームをテレビに映すこともでき、誰かが公開するまでは「？」が表示されます。ルームを作らずに遊びたいなら、全員がサイコロを開いて5個を選び、ボタンを長押しするか端末を振って振りましょう。自分の出目を確認したら画面を隠し、誰かがはったりを見抜こうとしたら、全員がスマホを見せて数えます。',
     },

@@ -2,7 +2,7 @@
 // Plain data, so the prerender script can import it in Node. Each guide lives in
 // guides/<slug>.js; the browser loads only the one it shows (see game.jsx).
 //
-// A guide: { updated, gameId, alternateNames, shotDir, heroShot, landscape?, portraitShots?, en, zh, 'zh-Hant', ja }.
+// A guide: { published, updated, gameId, alternateNames, shotDir, heroShot, landscape?, portraitShots?, en, zh, 'zh-Hant', ja }.
 // `landscape` marks games whose app UI runs sideways; their screenshots are 1041×480.
 // `portraitShots` lists the steps of such a game that show an upright screen (480×1041).
 // Per language: name, summary, meta, h1, lead, hook, facts, sections, app, faq, cta.

@@ -3,7 +3,8 @@
 // They were captured from the normal UI at the Party level.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'truth',
   alternateNames: ['Truth or Dare', 'T or D', '真心话大冒险', '真心話大冒險', '真実か挑戦か'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -39,7 +40,7 @@ export default {
               'Sit in a circle and decide who goes first.',
               'On your turn, choose Truth or Dare. Can\'t decide? Leave it to chance: flip a coin, or tap Spin in the middle of the ChugChug screen.',
               'Truth: answer the question honestly. Dare: do the challenge right away.',
-              'If you won\'t do either, take the forfeit your group agreed on before you started.',
+              'If you want to skip a question or a dare, take the forfeit your group agreed on before the game.',
               'Then it\'s the next player\'s turn, going round the circle.',
             ],
           },
@@ -54,12 +55,12 @@ export default {
         id: 'levels',
         title: 'Pick a level that fits the room',
         blocks: [
-          { p: 'Agree on the level before you start, and go with the most cautious person at the table.' },
+          { p: 'Choose a level everyone feels comfortable with before you start.' },
           {
             ul: [
               'Soft: easy, getting-to-know-you questions and harmless dares. Good for new friends and mixed groups.',
               'Party: goofy dares with some light physical contact. Good for friends who know each other well.',
-              'Hot: private questions and bold challenges. Only for close friends and adults who have all opted in.',
+              'Hot: private questions and bold challenges. Choose this level only if everyone is an adult, knows the others well and wants to play.',
             ],
           },
           { p: 'These are the three levels in ChugChug, each with its own questions and dares.' },
@@ -101,7 +102,7 @@ export default {
         blocks: [
           {
             ul: [
-              'Open questions beat yes-or-no ones: "What\'s the most…" gets a story, "Have you ever…" often gets one word.',
+              'Want a story? Try asking “What happened the last time you were late?” You’ll learn more than you would by asking “Have you ever been late?”',
               'Good dares can be done right there, in under a minute, with no props.',
               'Match the room: what\'s funny among old friends can be awkward at a work party.',
               'Keep turns moving. A long silence kills the game faster than a skipped question.',
@@ -161,7 +162,7 @@ export default {
               '大家围坐一圈，定好谁先来。',
               '轮到你时，选真心话或大冒险。拿不定主意就交给命运：抛硬币，或者点吨吨吨屏幕中间的“命运”。',
               '真心话：老实回答问题。大冒险：马上完成挑战。',
-              '两样都不想做，就接受开局前约好的惩罚。',
+              '不想回答问题或接受挑战时，可以跳过，改为接受事先约好的惩罚。',
               '然后轮到下一个人，按顺序转一圈。',
             ],
           },
@@ -176,12 +177,12 @@ export default {
         id: 'levels',
         title: '选一个合适的尺度',
         blocks: [
-          { p: '开局前先定好尺度，以最保守的那个人为准。' },
+          { p: '开局前，先聊聊哪些话题和挑战大家都能接受。' },
           {
             ul: [
               '走心局：轻松破冰的问题和无伤大雅的挑战，适合刚认识的朋友。',
               '派对局：稍微有点搞怪和身体接触，适合彼此熟悉的朋友。',
-              '热辣局：比较隐私的问题和大胆的挑战，只适合关系很近、都同意参加的成年人。',
+              '热辣局：更私密的问题和更大胆的挑战，只适合关系很近、都同意参加的成年人。',
             ],
           },
           { p: '这是吨吨吨里的三个等级，每个等级都有自己的真心话和大冒险题目。' },
@@ -194,7 +195,7 @@ export default {
           { p: '第一轮开始前，先说好这几条：' },
           {
             ul: [
-              '约好一个跳过用的替代惩罚，谁不想答都不用为难。',
+              '先说好跳过时要做什么，比如讲个笑话。无论抽到真心话还是大冒险，都可以跳过。',
               '大冒险需要别人配合时，对方自愿参加。',
               '拍照、发朋友圈、分享私人内容前，先征得同意。',
               '不做危险、违法或者让人破费的挑战。',
@@ -223,7 +224,7 @@ export default {
         blocks: [
           {
             ul: [
-              '开放式问题比“是不是”的问题好：“你最……的一次是什么”能引出一个故事，“你有没有……”往往只换来一个字。',
+              '想听故事，可以把“你有没有迟到过？”换成“你迟到最久的那次，发生了什么？”',
               '好的大冒险当场就能做，一分钟内完成，不需要道具。',
               '看场合出题：老朋友之间好笑的事，放在公司聚餐可能就很尴尬。',
               '节奏要快。冷场比跳过一道题更伤气氛。',
@@ -242,7 +243,7 @@ export default {
         { shot: 'truth', title: '回答真心话', body: '题目会铺满整个屏幕，大家都看得清。老实回答，然后点“完成”，把手机交给下一个人。' },
         { shot: 'dare', title: '或者完成大冒险', body: '大冒险都是当场就能做的小挑战。实在不想做，就接受大家约好的惩罚，然后点“完成”。' },
       ],
-      note: 'App 里的规则也写着开局约定：不想答或做，可以用约好的替代惩罚跳过；搭档自愿参加；拍照或分享私人内容前先征得同意。想换等级，退出后重新选一个就行。',
+      note: 'App 的规则页也会提醒大家，跳过时按约定接受替代惩罚，需要搭档时先问对方愿不愿意。拍照或分享私人内容前，要先征得同意。想换等级，退出后重新选一个就行。',
     },
     faq: [
       ['几个人玩合适？', '2 个人以上就能玩。两个人更像聊天，5 到 10 个人最热闹。'],
@@ -283,7 +284,7 @@ export default {
               '大家圍坐一圈，決定誰先來。',
               '輪到你時，選真心話或大冒險。拿不定主意就交給命運：擲硬幣，或點 ChugChug 畫面中間的「命運」。',
               '真心話：老實回答問題。大冒險：馬上完成挑戰。',
-              '兩樣都不想做，就接受開局前約好的懲罰。',
+              '不想回答問題或接受挑戰時，可以跳過，改成接受事先約好的懲罰。',
               '然後輪到下一個人，依序轉一圈。',
             ],
           },
@@ -298,12 +299,12 @@ export default {
         id: 'levels',
         title: '選一個合適的尺度',
         blocks: [
-          { p: '開局前先定好尺度，以最保守的那個人為準。' },
+          { p: '開始前，先聊聊哪些話題和挑戰大家都能接受。' },
           {
             ul: [
               '走心局：輕鬆破冰的問題和無傷大雅的挑戰，適合剛認識的朋友。',
               '派對局：稍微有點搞怪和肢體接觸，適合彼此熟悉的朋友。',
-              '熱辣局：比較隱私的問題和大膽的挑戰，只適合關係很近、都同意參加的成年人。',
+              '熱辣局：更私密的問題和更大膽的挑戰，只適合關係很近、都同意參加的成年人。',
             ],
           },
           { p: '這是 ChugChug 裡的三個等級，每個等級都有自己的真心話和大冒險題目。' },
@@ -316,7 +317,7 @@ export default {
           { p: '第一輪開始前，先說好這幾條：' },
           {
             ul: [
-              '約好一個跳過用的替代懲罰，誰不想答都不用為難。',
+              '先說好跳過時要做什麼，例如講個笑話。無論抽到真心話還是大冒險，都可以跳過。',
               '大冒險需要別人配合時，對方自願參加。',
               '拍照、發到社群、分享私人內容前，先徵得同意。',
               '不做危險、違法或讓人破費的挑戰。',
@@ -345,7 +346,7 @@ export default {
         blocks: [
           {
             ul: [
-              '開放式問題比「是不是」的問題好：「你最……的一次是什麼」能引出一個故事，「你有沒有……」往往只換來一個字。',
+              '想聽故事，可以把「你有沒有遲到過？」換成「你遲到最久的那次，發生了什麼事？」',
               '好的大冒險當場就能做，一分鐘內完成，不需要道具。',
               '看場合出題：老朋友之間好笑的事，放在公司聚餐可能就很尷尬。',
               '節奏要快。冷場比跳過一題更傷氣氛。',
@@ -364,7 +365,7 @@ export default {
         { shot: 'truth', title: '回答真心話', body: '題目會鋪滿整個螢幕，大家都看得清楚。老實回答，然後點「完成」，把手機交給下一個人。' },
         { shot: 'dare', title: '或者完成大冒險', body: '大冒險都是當場就能做的小挑戰。真的不想做，就接受大家約好的懲罰，然後點「完成」。' },
       ],
-      note: 'App 裡的規則也寫著開局約定：不想答或做，可以用約好的替代懲罰跳過；搭檔自願參加；拍照或分享私人內容前先徵得同意。想換等級，退出後重新選一個就行。',
+      note: 'App 的規則頁也會提醒大家，跳過時按約定接受替代懲罰，需要搭檔時先問對方願不願意。拍照或分享私人內容前，要先徵得同意。想換等級，退出後重新選一個就行。',
     },
     faq: [
       ['幾個人玩合適？', '2 個人以上就能玩。兩個人比較像聊天，5 到 10 個人最熱鬧。'],
@@ -405,7 +406,7 @@ export default {
               '輪になって座り、最初の人を決めます。',
               '自分の番になったら、真実か挑戦かを選びます。迷ったら運まかせ。コインを投げるか、ChugChugの画面中央にある「回す」をタップします。',
               '真実：質問に正直に答えます。挑戦：お題にその場ですぐ挑みます。',
-              'どちらもやりたくないときは、始める前にみんなで決めた罰ゲームを受けます。',
+              '質問に答えたくないときや、挑戦をパスしたいときは、みんなで決めた罰ゲームに替えられます。',
               '終わったら、輪の順に次の人の番です。',
             ],
           },
@@ -420,7 +421,7 @@ export default {
         id: 'levels',
         title: 'その場に合ったレベルを選ぶ',
         blocks: [
-          { p: '始める前にレベルを決めておき、いちばん慎重な人に合わせましょう。' },
+          { p: '始める前に、全員が安心して楽しめるレベルを選びましょう。' },
           {
             ul: [
               'ソフト：初対面でも答えやすい質問と、誰でもできるお題。知り合ったばかりのメンバーや、いろいろな人が集まる場に。',
@@ -467,7 +468,7 @@ export default {
         blocks: [
           {
             ul: [
-              'はい・いいえで終わらない質問にする：「いちばん○○だったのは？」ならエピソードが出てきますが、「○○したことある？」は一言で終わりがちです。',
+              '話が広がる質問をしてみましょう。「遅刻したことある？」を「この前遅刻したとき、何があったの？」に変えるだけで、エピソードを引き出せます。',
               'いいお題は、その場で、1分以内に、道具なしでできるものです。',
               'メンバーに合わせる：古い友達同士なら笑えることも、職場の飲み会では気まずくなることがあります。',
               'テンポよく回す：長い沈黙は、パスよりもずっと場を冷やします。',
@@ -493,7 +494,7 @@ export default {
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],
     cta: {
-      title: '次のラウンドは、スマホに聞いてもらおう',
+      title: '次のラウンドのお題は、スマホにおまかせ',
       body: 'ChugChugをダウンロードして、真実か挑戦か、ワードウルフ、ライアーズダイスなどのパーティーゲームをスマホで。',
     },
   },

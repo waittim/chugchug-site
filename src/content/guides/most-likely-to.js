@@ -6,7 +6,8 @@
 // sideways.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'execution',
   alternateNames: ['Most Likely To', 'Who\'s Most Likely To', '公开处刑', '公開處刑', '谁最可能', '誰最可能', 'いちばん○○な人', '指差しゲーム'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -24,7 +25,7 @@ export default {
     },
     h1: 'Most Likely To Rules: How to Play',
     lead:
-      'Most Likely To is the party game where the group votes with fingers. Someone reads a prompt like "Who is most likely to sing at a funeral?", everyone counts down, and on "point" the whole table points at the person who fits best. The most-pointed player takes the penalty.',
+      'Most Likely To is the party game where the group votes with fingers. Someone reads a prompt like "Who is most likely to sing at a funeral?", everyone counts down, and on "point" the whole table points at the person who fits best. The player with the most votes takes the penalty.',
     hook: 'Three, two, one, point. Over 950 prompts on your phone.',
     facts: [
       ['Players', '3 or more'],
@@ -43,7 +44,7 @@ export default {
               'One person reads a "Who is most likely to…" prompt out loud.',
               'Count down together: three, two, one.',
               'On "point", everyone points at the player who fits best, all at the same time. You can\'t point at yourself.',
-              'The player with the most fingers on them takes the penalty. In a tie, everyone tied takes it, and so does anyone who didn\'t point.',
+              'The player with the most votes takes the penalty. If several players tie for the most votes, they all take it. Anyone who didn’t point also takes the penalty.',
               'Read the next prompt and go again.',
             ],
           },
@@ -66,12 +67,12 @@ export default {
         id: 'levels',
         title: 'Pick an intensity that fits the room',
         blocks: [
-          { p: 'The prompts decide how spicy the game gets. Agree on a level before you start, and go with the most cautious person at the table.' },
+          { p: 'Choose a level everyone feels comfortable with before you start.' },
           {
             ul: [
               'Mild: friendly prompts about harmless quirks, like who sings loudest in the shower. Good for new friends and mixed groups.',
               'Savage: prompts that roast bad habits and questionable choices. For friends who can take a joke.',
-              'Wicked: the bold ones. Only for close friends and adults who have all opted in.',
+              'Wicked: the bold ones. Choose this level only if everyone is an adult, knows the others well and wants to play.',
             ],
           },
           { p: 'These are the three levels in ChugChug, each with its own set of prompts.' },
@@ -99,9 +100,9 @@ export default {
           {
             ul: [
               'Explain yourself: everyone who pointed gives a one-sentence reason. The reasons are often funnier than the votes.',
-              'Defense speech: the most-pointed player gets 20 seconds to argue. If the table changes its mind, the penalty goes to the runner-up.',
+              'Defense speech: the player with the most votes gets 20 seconds to argue. If the table changes its mind, the penalty goes to the runner-up.',
               'Scoreboard: no penalties during the game; keep a tally, and whoever has the most votes at the end does one final forfeit.',
-              'Secret ballot: for touchier prompts, everyone writes a name on paper and reveals at once.',
+              'Paper vote: write down the name of the person you’re voting for. Show your slips at the same time.',
             ],
           },
         ],
@@ -129,7 +130,7 @@ export default {
       steps: [
         { shot: 'question', title: 'Read the prompt aloud', body: 'Tap Most Likely To on the home screen and choose Mild, Savage or Wicked. Put the phone where everyone can see it, and one person reads the prompt aloud.' },
         { shot: 'countdown', title: 'Tap 3, 2, 1', body: 'The phone counts down for the whole table, so nobody can wait to see where the others point.' },
-        { shot: 'point', title: 'Point!', body: 'When POINT! appears, everyone points at once. The most-pointed players and anyone who didn\'t point take the penalty. Tap the screen for the next prompt.' },
+        { shot: 'point', title: 'Point!', body: 'When POINT! appears, everyone points at once. The player with the most votes takes the penalty, as does anyone who didn’t point. If several players tie for the most votes, they all take it. Tap the screen for the next prompt.' },
       ],
       note: 'ChugChug brings the prompts and the countdown; counting fingers and handing out penalties is up to your table. To change the intensity, close the game and pick another. You can also cast it to a TV so the whole room sees the prompt.',
     },
@@ -168,7 +169,7 @@ export default {
         blocks: [
           {
             ol: [
-              '开局前约好惩罚：喝一口、做个小惩罚，或者在记分板上记一分。',
+              '开局前约好惩罚，比如喝一口饮料、做个鬼脸或记一分。',
               '一个人大声读出一道“谁最可能……”的题目。',
               '大家一起倒数：3、2、1。',
               '喊到“指”的瞬间，所有人同时指向最符合题目的人。不能指自己。',
@@ -178,7 +179,7 @@ export default {
           },
           {
             example:
-              '举个例子：题目是“谁最可能在买咖啡时非要在杯子上写一个奇怪的名字？”3、2、1，指！四根手指指向小林，小周还在犹豫没出手。小林因为“人设太准”受罚，小周因为没指人也一起受罚，然后读下一题。',
+              '举个例子：题目是“谁最可能在买咖啡时非要在杯子上写一个奇怪的名字？”3、2、1，指！有 4 个人指向小林，小周还在犹豫。小林得票最多，小周没指人，两人都要受罚。接着读下一题。',
             shot: 'point',
           },
         ],
@@ -195,7 +196,7 @@ export default {
         id: 'levels',
         title: '选一个合适的强度',
         blocks: [
-          { p: '题目决定了游戏有多“狠”。开局前先定好强度，以最保守的那个人为准。' },
+          { p: '题目决定了游戏有多“狠”。开局前，选一档每个人都能接受的强度。' },
           {
             ul: [
               '人畜无害：调侃无伤大雅的小怪癖，比如谁最可能在浴室开演唱会，适合刚认识的朋友。',
@@ -230,7 +231,7 @@ export default {
               '说出理由：每个指人的人用一句话说明为什么，理由往往比结果还好笑。',
               '申辩环节：被指最多的人有 20 秒为自己辩护，说服大家改判的话，惩罚交给票数第二的人。',
               '记分模式：游戏中不罚，只记票数，最后票数最多的人接受一个终极惩罚。',
-              '匿名投票：遇到敏感的题，每人把名字写在纸上，同时亮出来。',
+              '纸条投票：每人把自己选的名字写在纸条上，倒数后一起亮出来。',
             ],
           },
         ],
@@ -297,7 +298,7 @@ export default {
         blocks: [
           {
             ol: [
-              '開局前約好懲罰：喝一口、做個小懲罰，或者在記分板上記一分。',
+              '開始前先約好懲罰，例如喝一口飲料、扮個鬼臉或記一分。',
               '一個人大聲讀出一道「誰最可能……」的題目。',
               '大家一起倒數：3、2、1。',
               '喊到「指」的瞬間，所有人同時指向最符合題目的人。不能指自己。',
@@ -307,7 +308,7 @@ export default {
           },
           {
             example:
-              '舉個例子：題目是「誰最可能聽到熟悉的前奏就帶頭合唱，順便給每個人分配聲部？」3、2、1，指！四根手指指向小林，小周還在猶豫沒出手。小林因為「人設太準」受罰，小周因為沒指人也一起受罰，然後讀下一題。',
+              '舉個例子：題目是「誰最可能聽到熟悉的前奏就帶頭合唱，順便給每個人分配聲部？」3、2、1，指！有 4 個人指向小林，小周還在猶豫。小林得票最多，小周沒指人，兩人都要受罰。接著讀下一題。',
             shot: 'point',
           },
         ],
@@ -324,7 +325,7 @@ export default {
         id: 'levels',
         title: '選一個合適的強度',
         blocks: [
-          { p: '題目決定了遊戲有多「狠」。開局前先定好強度，以最保守的那個人為準。' },
+          { p: '題目決定了遊戲有多「狠」。開始前，選一個大家都能接受的強度。' },
           {
             ul: [
               '人畜無害：調侃無傷大雅的小怪癖，比如誰最可能在浴室開演唱會，適合剛認識的朋友。',
@@ -359,7 +360,7 @@ export default {
               '說出理由：每個指人的人用一句話說明為什麼，理由往往比結果還好笑。',
               '申辯環節：被指最多的人有 20 秒為自己辯護，說服大家改判的話，懲罰交給票數第二的人。',
               '記分模式：遊戲中不罰，只記票數，最後票數最多的人接受一個終極懲罰。',
-              '匿名投票：遇到敏感的題，每人把名字寫在紙上，同時亮出來。',
+              '紙條投票：每人寫下想投給誰，倒數後一起亮出紙條。',
             ],
           },
         ],
@@ -453,7 +454,7 @@ export default {
         id: 'levels',
         title: 'その場に合ったレベルを選ぶ',
         blocks: [
-          { p: 'お題しだいで、ゲームの刺激はがらりと変わります。始める前にレベルを決めておき、いちばん慎重な人に合わせましょう。' },
+          { p: '始める前に、全員が安心して楽しめるレベルを選びましょう。' },
           {
             ul: [
               'マイルド：料理上手、気配り上手など、相手のいいところを選ぶやさしいお題。知り合ったばかりのメンバーや、いろいろな人が集まる場に。',
@@ -472,7 +473,7 @@ export default {
           {
             ul: [
               '罰ゲームの内容と、お酒を飲まない罰ゲームにいつでも替えてよいこと。',
-              '合図のあとは指を動かさない。乗り換えはなしです。',
+              '合図のあとは、指差す相手を変えないでください。',
               '誰かが本当に気にしていることに触れるお題は飛ばします。',
               '同じ人ばかり選ばれるなら、票がばらけそうなお題に進みましょう。',
             ],
@@ -488,7 +489,7 @@ export default {
               '理由をひと言：指差した全員が、選んだ理由をひと言ずつ言います。票より理由のほうが笑えることも。',
               '弁明タイム：いちばん多く指された人に20秒の弁明タイム。みんなが考えを変えたら、罰ゲームは2位の人へ。',
               'スコア制：途中の罰ゲームはなしで票数を記録し、最後にいちばん票を集めた人が罰ゲームを1回。',
-              '無記名投票：きわどいお題では、全員が紙に名前を書いて、いっせいに見せます。',
+              '紙で投票：投票したい人の名前を紙に書き、合図でいっせいに見せます。',
             ],
           },
         ],

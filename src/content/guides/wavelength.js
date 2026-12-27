@@ -5,7 +5,8 @@
 // Each language's worked example follows the round shown in its own screenshots.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'wavelength',
   alternateNames: ['Wavelength', '心电感应', '心電感應', '以心伝心', 'ウェーブレングス'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -80,7 +81,7 @@ export default {
               '16 or more: FAIL.',
             ],
           },
-          { p: 'The app does not keep a running score. Agree before you start what each result means, such as a forfeit for FAIL. Want points? Give 4, 3 and 2 for the three bands and play to 10.' },
+          { p: 'The app does not keep a running score. Agree before you start what each result means, such as a forfeit for FAIL. Want points? Try 4 points for PERFECT, 3 for GOOD, 2 for OKAY and 0 for FAIL. First to 10 wins.' },
         ],
       },
       {
@@ -96,13 +97,13 @@ export default {
       id: 'in-the-app',
       title: 'Play Wavelength in ChugChug: one phone, no board',
       intro:
-        'ChugChug picks the pair and the target, hides the target until the Psychic holds it up, and measures the error for you. 188 pairs in English, and no internet needed.',
+        'ChugChug picks the pair and the target, shows the target while the Psychic holds down VIEW, and measures the error for you. 188 pairs in English, and no internet needed.',
       steps: [
         { shot: 'pair', title: 'The Psychic checks the pair', body: 'Tap Wavelength on the home screen; the game runs sideways. Only the Psychic looks: the screen shows a pair of opposites. Tap NEW PAIR for a different one, or START GAME.' },
         { shot: 'view', title: 'Press and hold VIEW', body: 'The Psychic holds the VIEW button in the middle of the dial. Coloured bands show where the target is; let go and they disappear.' },
         { shot: 'memory', title: 'Memorized? Hand it over', body: 'After you let go, the app asks Did you memorize it? Tap SHOW AGAIN for another look, or I MEMORIZED IT. Then give your clue and turn the phone to the group.' },
         { shot: 'guess', title: 'The group places the pointer', body: 'Drag the pointer around the dial to where you think the target is, then tap CONFIRM in the middle.' },
-        { shot: 'result', title: 'Reveal, then pass it on', body: 'The bands reappear around your pointer with the verdict: PERFECT, GOOD, OKAY or FAIL. Tap NEXT ROUND for a new pair and hand the phone to the next Psychic.' },
+        { shot: 'result', title: 'Reveal, then pass it on', body: 'The coloured bands reveal the target, and the app shows your result: PERFECT, GOOD, OKAY or FAIL. Tap NEXT ROUND for a new pair and hand the phone to the next Psychic.' },
       ],
       note: 'Playing with a bigger group? Cast Wavelength to a TV so the whole room can see the dial. While the Psychic peeks at the target, the TV shows that the target is hidden.',
     },
@@ -117,16 +118,16 @@ export default {
 
   zh: {
     name: '心电感应',
-    summary: '出题人偷看目标落在两个极端之间的哪里，只给一个例子，其他人转动指针来猜。',
+    summary: '只有出题人知道目标在哪儿。其他人凭一条提示转动指针，离目标越近越好。',
     meta: {
       title: '心电感应（Wavelength）规则：怎么出题、怎么猜 | 吨吨吨',
       description:
-        '心电感应（Wavelength）完整规则：出题人偷看两个极端之间的目标位置，只给一个例子，其他人转动指针去猜。附出题技巧、误差判定和计分方法，以及用吨吨吨一部手机就能玩的方法。',
+        '心电感应（Wavelength）怎么玩？出题人只能给一条提示，其他人转动指针猜目标位置。通过一局示例，学会怎么给提示、判断误差和计分。用吨吨吨，一部手机就能玩。',
       ogDescription: '心电感应（Wavelength）规则、出题技巧和误差判定，一部手机就是拨盘。',
     },
-    h1: '心电感应规则：一个例子，看你们有多默契',
+    h1: '心电感应规则：只凭一条提示，你们能猜多准？',
     lead:
-      '心电感应（英文叫 Wavelength）是一个考验默契的聚会游戏。出题人偷偷看到目标落在两个极端之间的哪里，比如“冷 ↔ 热”，然后只给一个例子。其他人根据这个例子，把指针转到他们认为的位置。',
+      '假如拨盘两端是“冷”和“热”，听到“温开水”，你会把指针转到哪儿？《心电感应》（Wavelength）考验的就是这份默契。只有出题人知道目标位置，其他人要根据提示一起猜。',
     hook: '不用买桌游，一部手机就是拨盘。',
     facts: [
       ['人数', '2 人以上，同处一室'],
@@ -141,33 +142,33 @@ export default {
         blocks: [
           {
             ol: [
-              '选一位出题人（也叫发报员）。只有出题人看屏幕，上面是一组相反的词，比如“冷 ↔ 热”。',
-              '出题人偷偷查看目标落在两端之间的哪个位置，看完藏起来。',
-              '出题人给一个例子：一个刚好落在这个程度的东西。目标略微偏向“热”，可以说“温开水”。',
-              '其他人一起讨论，把指针转到他们认为的目标位置，然后锁定。',
-              '揭晓目标，指针离得越近，结果越好。然后换下一个人当出题人。',
+              '选一位出题人（也叫发报员）。出题人先看拨盘两端的词，比如“冷”和“热”。',
+              '出题人单独查看目标位置，记住后把目标隐藏起来。',
+              '出题人只能举一个例子作为提示。比如目标靠近“冷”这一端，就可以说“冰镇西瓜”。',
+              '其他人根据提示讨论目标在哪儿，商量好后转动指针，锁定位置。',
+              '揭晓目标。指针离目标越近，成绩越好。下一轮换人出题。',
             ],
           },
           {
             example:
-              '举个例子：词组是“放松 ↔ 紧张”，目标在偏放松的一侧，大约 29。出题人说：“排队等奶茶。”大家觉得排队多少有点急，把指针拖到了 38 左右。揭晓：差了不到 10，结果是“顶级”。',
+              '比如这一局，拨盘两端是“放松”和“紧张”。目标在 29 左右，偏向“放松”。出题人给的提示是“排队等奶茶”。大家觉得排队多少有点着急，把指针转到了 38 左右。最后相差约 9，成绩是“顶级”。',
             shot: 'result',
           },
         ],
       },
       {
         id: 'clues',
-        title: '怎么出一个好例子',
+        title: '怎么给出好提示',
         blocks: [
           {
             ul: [
-              '说一个具体的东西、人、地方或场景。不能说数字或方向，“70 左右”“偏右一点”都是犯规。',
-              '不要直接用拨盘两端的词。',
-              '选在场所有人都知道的东西。一段共同回忆，比如“我们上次自驾游”，在熟人局里往往是最好的例子。',
-              '例子说出口后就不能再补充，其他人争论时也要绷住表情。',
+              '选大家都熟悉的人、物品、地点或场景。和朋友玩时，也可以用共同的回忆，比如“我们上次自驾游”。',
+              '同样是偏向“热”，程度也有区别。目标刚过中点，可以说“温开水”。如果目标几乎到了“热”这一端，“刚出锅的汤”就更贴切。',
+              '不能直接说出拨盘两端的词，也不能用数字或方向提示大家。“70 左右”和“偏右一点”都算犯规。',
+              '给完提示就不能再补充。大家讨论时，小心别用表情泄露答案。',
             ],
           },
-          { p: '猜的人：把想法说出来。拿两端做参照（“这比开会发言还紧张吗？”），大家商量好再锁定指针。' },
+          { p: '轮到你猜时，可以把提示和熟悉的场景比一比。比如，排队等奶茶和开会发言，哪个更让你紧张？说说你的理由，再和大家一起决定指针停在哪儿。' },
         ],
       },
       {
@@ -177,13 +178,13 @@ export default {
           { p: '拨盘从 0 到 100。吨吨吨会算出指针离目标有多远，给出四档结果：' },
           {
             ul: [
-              '误差 0–3：夯，正中中心区。',
+              '误差 0–3：夯。',
               '误差 4–9：顶级。',
               '误差 10–15：NPC。',
               '误差 16 以上：拉完了。',
             ],
           },
-          { p: 'App 不会累计分数。开局前约定好每档结果对应什么，比如“拉完了”就接受惩罚。想计分的话，三档分别记 4、3、2 分，先到 10 分的获胜。' },
+          { p: 'App 不会累计分数。你们可以自行约定计分方式，比如“夯”得 4 分，“顶级”得 3 分，“NPC”得 2 分，“拉完了”得 0 分。先拿到 10 分就赢。也可以不计分，只约定拿到“拉完了”就接受惩罚。' },
         ],
       },
       {
@@ -203,9 +204,9 @@ export default {
       steps: [
         { shot: 'pair', title: '出题人确认词组', body: '在首页点“心电感应”，游戏会横过来显示。只有出题人看屏幕：上面是一组相反的词。点“更换词组”换一组，满意了就点“开始游戏”。' },
         { shot: 'view', title: '长按“查看”', body: '出题人按住拨盘中间的“查看”，彩色区域就是目标的位置；一松手就消失。' },
-        { shot: 'memory', title: '记住了就交出去', body: '松手后会问“记住目标位置了吗?”。点“再看一次”可以再看，点“我记住了”进入下一步。然后说出你的例子，把手机转给大家。' },
+        { shot: 'memory', title: '给出提示，把手机交给大家', body: '没看清可以点“再看一次”。记住目标位置后，点“我记住了”，说出提示，再把手机交给大家。' },
         { shot: 'guess', title: '大家拖动指针', body: '在拨盘上拖动指针，转到你们认为的目标位置，然后点中间的“确认”。' },
-        { shot: 'result', title: '揭晓，换人出题', body: '彩色区域会重新出现在指针周围，并给出结果：夯、顶级、NPC 或拉完了。点“下一轮”换一组词，手机交给下一位出题人。' },
+        { shot: 'result', title: '揭晓，换人出题', body: '彩色区域会再次标出目标位置。App 根据指针离目标的距离给出结果：夯、顶级、NPC 或拉完了。点“下一轮”换一组词，手机交给下一位出题人。' },
       ],
       note: '人多的时候，可以把心电感应投到电视上，让全场都看到拨盘。出题人查看目标时，电视上会提示目标暂不显示，不会泄露位置。',
     },
@@ -220,16 +221,16 @@ export default {
 
   'zh-Hant': {
     name: '心電感應',
-    summary: '出題人偷看目標落在兩個極端之間的哪裡，只給一個例子，其他人轉動指針來猜。',
+    summary: '只有出題人知道目標在哪裡。其他人憑一個提示轉動指針，離目標越近越好。',
     meta: {
       title: '心電感應（Wavelength）規則：怎麼出題、怎麼猜 | ChugChug',
       description:
-        '心電感應（Wavelength）完整規則：出題人偷看兩個極端之間的目標位置，只給一個例子，其他人轉動指針去猜。附出題技巧、誤差判定和計分方法，以及用 ChugChug 一支手機就能玩的方法。',
+        '心電感應（Wavelength）怎麼玩？出題人只能給一個提示，其他人轉動指針猜目標位置。跟著範例學會怎麼給提示、判斷誤差和計分。用 ChugChug，一支手機就能玩。',
       ogDescription: '心電感應（Wavelength）規則、出題技巧和誤差判定，一支手機就是轉盤。',
     },
-    h1: '心電感應規則：一個例子，看你們有多默契',
+    h1: '心電感應規則：只憑一個提示，你們能猜多準？',
     lead:
-      '心電感應（英文叫 Wavelength）是一個考驗默契的派對遊戲。出題人偷偷看到目標落在兩個極端之間的哪裡，例如「冷 ↔ 熱」，然後只給一個例子。其他人根據這個例子，把指針轉到他們認為的位置。',
+      '如果轉盤兩端是「冷」和「熱」，聽到「溫開水」，你會把指針轉到哪裡？《心電感應》（Wavelength）考驗的就是這份默契。只有出題人知道目標位置，其他人要根據提示一起猜。',
     hook: '不用買桌遊，一支手機就是轉盤。',
     facts: [
       ['人數', '2 人以上，同處一室'],
@@ -244,33 +245,33 @@ export default {
         blocks: [
           {
             ol: [
-              '選一位出題人（也叫發報員）。只有出題人看螢幕，上面是一組相反的詞，例如「冷 ↔ 熱」。',
-              '出題人偷偷查看目標落在兩端之間的哪個位置，看完藏起來。',
-              '出題人給一個例子：一個剛好落在這個程度的東西。目標稍微偏向「熱」，可以說「溫開水」。',
-              '其他人一起討論，把指針轉到他們認為的目標位置，然後鎖定。',
-              '揭曉目標，指針離得越近，結果越好。然後換下一個人當出題人。',
+              '選一位出題人（也叫發報員）。出題人先看轉盤兩端的詞，例如「冷」和「熱」。',
+              '出題人單獨查看目標位置，記住後把目標隱藏起來。',
+              '出題人只能舉一個例子當作提示。例如目標靠近「冷」這一端，就可以說「冰西瓜」。',
+              '其他人根據提示討論目標在哪裡，商量好後轉動指針，鎖定位置。',
+              '揭曉目標。指針離目標越近，成績越好。下一輪換人出題。',
             ],
           },
           {
             example:
-              '舉個例子：詞組是「路人感 ↔ 明星感」，目標很靠明星感那一側，大約 83。出題人說：「選秀節目冠軍。」大家把指針拖到 82 左右。揭曉：幾乎正中目標，落在中心區，結果是「夯」。',
+              '以這一局為例，轉盤兩端是「路人感」和「明星感」。目標在 83 左右，偏向「明星感」。出題人給的提示是「選秀節目冠軍」。大家把指針轉到 82 左右，幾乎正中目標，成績是「夯」。',
             shot: 'result',
           },
         ],
       },
       {
         id: 'clues',
-        title: '怎麼出一個好例子',
+        title: '怎麼給出好提示',
         blocks: [
           {
             ul: [
-              '說一個具體的東西、人、地方或場景。不能說數字或方向，「70 左右」「偏右一點」都是犯規。',
-              '不要直接用轉盤兩端的詞。',
-              '選在場所有人都知道的東西。一段共同回憶，例如「我們上次去墾丁」，在熟人局裡往往是最好的例子。',
-              '例子說出口後就不能再補充，其他人爭論時也要忍住表情。',
+              '選大家都熟悉的人、物品、地點或情境。和朋友玩時，也可以用共同的回憶，例如「我們上次去墾丁」。',
+              '同樣是偏向「熱」，程度也有差別。目標剛過中點，可以說「溫開水」。如果目標幾乎到了「熱」這一端，「剛煮好的湯」就更貼切。',
+              '不能直接說出轉盤兩端的詞，也不能用數字或方向提示大家。「70 左右」和「偏右一點」都算犯規。',
+              '給完提示就不能再補充。大家討論時，小心別讓表情洩漏答案。',
             ],
           },
-          { p: '猜的人：把想法說出來。拿兩端當參考（「這比網紅還有明星感嗎？」），大家商量好再鎖定指針。' },
+          { p: '輪到你猜時，可以把提示和熟悉的人事物比一比。例如，選秀節目冠軍和網紅，誰比較有明星感？說說你的理由，再和大家一起決定指針停在哪裡。' },
         ],
       },
       {
@@ -280,13 +281,13 @@ export default {
           { p: '轉盤從 0 到 100。ChugChug 會算出指針離目標有多遠，給出四檔結果：' },
           {
             ul: [
-              '誤差 0–3：夯，正中中心區。',
+              '誤差 0–3：夯。',
               '誤差 4–9：超猛。',
               '誤差 10–15：普。',
               '誤差 16 以上：爛爆。',
             ],
           },
-          { p: 'App 不會累計分數。開局前約定好每檔結果代表什麼，例如「爛爆」就接受懲罰。想計分的話，三檔分別記 4、3、2 分，先到 10 分的獲勝。' },
+          { p: 'App 不會累計分數。你們可以自行約定計分方式，例如「夯」得 4 分、「超猛」得 3 分、「普」得 2 分、「爛爆」得 0 分。先拿到 10 分就贏。也可以不計分，只約好拿到「爛爆」就接受懲罰。' },
         ],
       },
       {
@@ -306,9 +307,9 @@ export default {
       steps: [
         { shot: 'pair', title: '出題人確認詞組', body: '在首頁點「心電感應」，遊戲會橫過來顯示。只有出題人看螢幕：上面是一組相反的詞。點「更換詞組」換一組，滿意了就點「開始遊戲」。' },
         { shot: 'view', title: '長按「查看」', body: '出題人按住轉盤中間的「查看」，彩色區域就是目標的位置；一放開就消失。' },
-        { shot: 'memory', title: '記住了就交出去', body: '放開後會問「記住目標位置了嗎?」。點「再看一次」可以再看，點「我記住了」進入下一步。然後說出你的例子，把手機轉給大家。' },
+        { shot: 'memory', title: '給出提示，把手機交給大家', body: '沒看清楚可以點「再看一次」。記住目標位置後，點「我記住了」，說出提示，再把手機交給大家。' },
         { shot: 'guess', title: '大家拖動指針', body: '在轉盤上拖動指針，轉到你們認為的目標位置，然後點中間的「確認」。' },
-        { shot: 'result', title: '揭曉，換人出題', body: '彩色區域會重新出現在指針周圍，並給出結果：夯、超猛、普或爛爆。點「下一輪」換一組詞，手機交給下一位出題人。' },
+        { shot: 'result', title: '揭曉，換人出題', body: '彩色區域會再次顯示目標位置。App 會根據指針和目標的距離顯示結果：夯、超猛、普或爛爆。點「下一輪」換一組詞，手機交給下一位出題人。' },
       ],
       note: '人多的時候，可以把心電感應投放到電視上，讓全場都看到轉盤。出題人查看目標時，電視上會提示目標暫不顯示，不會洩露位置。',
     },
@@ -389,7 +390,7 @@ export default {
               'ずれ16以上：はずれ。',
             ],
           },
-          { p: 'アプリは得点を集計しません。それぞれの結果で何をするか、たとえば「はずれなら罰ゲーム」のように、始める前に決めておきましょう。得点制にしたいなら、3つの帯に4点、3点、2点をつけて、先に10点を取ったら勝ちにします。' },
+          { p: 'アプリは得点を集計しません。得点制なら、たとえば「パーフェクト」は4点、「お見事」は3点、「あと少し」は2点、「はずれ」は0点。先に10点取ったら勝ちです。点数をつけずに「はずれなら罰ゲーム」と決めても楽しめます。' },
         ],
       },
       {
@@ -411,7 +412,7 @@ export default {
         { shot: 'view', title: '「見る」を長押し', body: 'ヒント役はダイヤルの中央にある「見る」を長押しします。色の帯が目標の位置を示し、指を離すと消えます。' },
         { shot: 'memory', title: '覚えたら渡す', body: '指を離すと「覚えましたか？」と聞かれます。もう一度確認するなら「もう一度見る」、大丈夫なら「覚えた」をタップ。ヒントを出して、スマホをみんなに向けます。' },
         { shot: 'guess', title: 'みんなで針を合わせる', body: '目標がありそうな位置まで、ダイヤルの針をドラッグします。決まったら中央の「確定」をタップします。' },
-        { shot: 'result', title: '結果を見て、次の人へ', body: '針のまわりに色の帯が現れ、パーフェクト、お見事、あと少し、はずれのいずれかが表示されます。「次のラウンド」をタップすると新しいお題になるので、次のヒント役にスマホを渡しましょう。' },
+        { shot: 'result', title: '結果を見て、次の人へ', body: '目標の位置に色の帯が再び現れ、パーフェクト、お見事、あと少し、はずれのいずれかが表示されます。「次のラウンド」をタップすると新しいお題になるので、次のヒント役にスマホを渡しましょう。' },
       ],
       note: '大人数で遊ぶなら、以心伝心をテレビに映せば部屋の全員でダイヤルを見られます。ヒント役が目標を確認している間、テレビには目標が隠れていることだけが表示されます。',
     },

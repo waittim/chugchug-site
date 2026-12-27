@@ -19,23 +19,23 @@ const GUIDE_COUNT = GUIDE_SLUGS.length;
 export const GUIDE_INDEX_META = {
   en: {
     title: `Party Game Rules: How to Play ${GUIDE_COUNT} Games | ChugChug`,
-    description: `Rules for ${GUIDE_COUNT} party games, from Undercover and Perudo to Truth or Dare and Kings Cup: how to play, tips, FAQs, and how to play each one with just a phone in ChugChug.`,
-    ogDescription: `Rules for ${GUIDE_COUNT} party games, with tips, FAQs and how to play each one on your phone.`,
+    description: `How to play ${GUIDE_COUNT} party games, including Undercover, Perudo, Truth or Dare and Kings Cup. Find rules, examples, tips and step-by-step instructions for ChugChug.`,
+    ogDescription: `Rules, tips and examples for ${GUIDE_COUNT} party games, plus instructions for playing in ChugChug.`,
   },
   zh: {
     title: `聚会游戏规则大全：${GUIDE_COUNT} 款游戏怎么玩 | 吨吨吨`,
-    description: `谁是卧底、大话骰、真心话大冒险、小姐牌等 ${GUIDE_COUNT} 款聚会游戏的完整规则：怎么玩、技巧和常见问题，以及用吨吨吨一部手机就能开局的方法。`,
-    ogDescription: `${GUIDE_COUNT} 款聚会游戏的完整规则、技巧和常见问题，一部手机就能开局。`,
+    description: `谁是卧底、大话骰、真心话大冒险、小姐牌等 ${GUIDE_COUNT} 款聚会游戏怎么玩？查看游戏规则、示例、技巧和常见问题，跟着截图学会用吨吨吨开局。`,
+    ogDescription: `${GUIDE_COUNT} 款聚会游戏的规则、示例、技巧和常见问题，附吨吨吨操作步骤。`,
   },
   'zh-Hant': {
     title: `派對遊戲規則大全：${GUIDE_COUNT} 款遊戲怎麼玩 | ChugChug`,
-    description: `誰是臥底、吹牛骰子、真心話大冒險、小姐牌等 ${GUIDE_COUNT} 款派對遊戲的完整規則：怎麼玩、技巧和常見問題，以及用 ChugChug 一部手機就能開局的方法。`,
-    ogDescription: `${GUIDE_COUNT} 款派對遊戲的完整規則、技巧和常見問題，一部手機就能開局。`,
+    description: `誰是臥底、吹牛骰子、真心話大冒險、小姐牌等 ${GUIDE_COUNT} 款派對遊戲怎麼玩？查看遊戲規則、範例、技巧和常見問題，跟著截圖學會用 ChugChug 開始遊戲。`,
+    ogDescription: `${GUIDE_COUNT} 款派對遊戲的規則、範例、技巧和常見問題，附 ChugChug 操作步驟。`,
   },
   ja: {
     title: `パーティーゲームのルール一覧：${GUIDE_COUNT}種類の遊び方 | ChugChug`,
-    description: `ワードウルフ、ライアーズダイス、王様ゲーム、キングスカップなど、${GUIDE_COUNT}種類のパーティーゲームのルールを解説。遊び方とコツ、よくある質問、スマホ1台で遊べるChugChugでの始め方まで。`,
-    ogDescription: `${GUIDE_COUNT}種類のパーティーゲームのルール、コツとよくある質問。スマホ1台で始められます。`,
+    description: `ワードウルフ、ライアーズダイス、王様ゲーム、キングスカップなど、${GUIDE_COUNT}種類のパーティーゲームのルールとコツを紹介。ChugChugでの遊び方も画面例を使って解説します。`,
+    ogDescription: `${GUIDE_COUNT}種類のパーティーゲームのルール、コツ、よくある質問とChugChugでの遊び方。`,
   },
 };
 
@@ -79,7 +79,7 @@ function buildGuideJsonLd(slug, lang, website) {
         url,
         mainEntityOfPage: url,
         inLanguage: locale.htmlLang,
-        datePublished: guide.updated,
+        datePublished: guide.published ?? guide.updated,
         dateModified: guide.updated,
         image: guideOgImage(slug, lang),
         author: brand,

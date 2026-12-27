@@ -5,7 +5,8 @@
 // pack has no song category, so its screenshots come from ジェスチャー (gestures).
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'charades',
   alternateNames: ['Heads Up', 'Charades', 'Forehead charades', '猜词游戏', '猜詞遊戲', '你比我猜', 'お題当て', 'ヘッズアップ'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -20,11 +21,11 @@ export default {
       title: 'Heads Up Rules: How to Play Charades with Your Phone | ChugChug',
       description:
         'How to play Heads Up style charades: hold the phone to your forehead, your team gives clues, tilt down for correct and up to pass. Clue rules, team play, variants and tips, plus over 5,600 words in 12 categories in the ChugChug iPhone app.',
-      ogDescription: 'Phone on your forehead, team gives clues, tilt to score. Over 5,600 words on your phone.',
+      ogDescription: 'Your team gives clues. Tilt the phone down to score or up to pass. Over 5,600 words on your phone.',
     },
     h1: 'Heads Up Rules: Charades with the Phone on Your Forehead',
     lead:
-      'In Heads Up style charades, the guesser holds a phone to their forehead with the word facing out. Everyone else can see it; the guesser can\'t. Your team describes, acts or hums it, you shout guesses, and you tilt the phone to score before the timer runs out.',
+      'In Heads Up style charades, the guesser holds a phone to their forehead with the word facing out. Everyone else can see it; the guesser can\'t. Your team describes, acts or hums it, you shout guesses, and you tilt the phone down to score or up to pass before the timer runs out.',
     hook: 'Hold the phone to your forehead. Over 5,600 words to guess.',
     facts: [
       ['Players', '2 or more, best in teams'],
@@ -44,7 +45,7 @@ export default {
               'Teammates give clues: describe it, act it out, or hum it if it\'s a song. Nobody may say the word, any part of it, or a translation of it.',
               'Guessed it? Tilt the screen down toward the floor for a point. Stuck? Tilt it up toward the ceiling to pass.',
               'When time runs out, count the correct words. Then the next guesser, or the other team, takes a turn.',
-              'After everyone has had a go, the team with the most correct words wins.',
+              'In team play, once everyone has had a turn, the team with the most correct guesses wins.',
             ],
           },
           {
@@ -101,7 +102,7 @@ export default {
       id: 'in-the-app',
       title: 'Play Heads Up in ChugChug: over 5,600 words in 12 categories',
       intro:
-        'Pick a category, hold the iPhone or iPad to your forehead, and tilt to score. No internet or account needed.',
+        'Pick a category, hold the iPhone or iPad to your forehead, and tilt down to score or up to pass. No internet or account needed.',
       steps: [
         { shot: 'round', title: 'Pick a category and the time', body: 'Tap Heads Up on the home screen and choose one of 12 categories, or Random Mode to mix them all. Set the round from 1 to 5 minutes and tap Start Round.' },
         { shot: 'word', title: 'Your team gives clues', body: 'Hold the phone sideways on your forehead, screen facing your team. Once it is upright, a 3, 2, 1 countdown starts and the first word appears for your team to read.' },
@@ -129,7 +130,7 @@ export default {
       title: '猜词游戏（你比我猜）规则：手机举到额头怎么玩 | 吨吨吨',
       description:
         '猜词游戏完整玩法：猜的人把手机举在额头上，队友描述、表演或哼唱，下翻答对、上翻跳过。附提示规则、组队方法、常见玩法和得分技巧，以及吨吨吨 App 里 12 个类别、5000 多个词。',
-      ogDescription: '手机举到额头，队友来比划，翻一下就得分。手机里有 5000 多个词。',
+      ogDescription: '手机举到额头，队友来比划，猜对往下翻，跳过往上翻。手机里有 5000 多个词。',
     },
     h1: '猜词游戏规则：手机举到额头，队友来比划',
     lead:
@@ -153,7 +154,7 @@ export default {
               '队友给提示：可以描述、做动作，歌名的话还可以哼。不能说出词里的任何一个字，也不能翻译成别的语言。',
               '猜对了，把屏幕朝地面下翻，得一分；卡住了，把屏幕朝天花板上翻，跳过。',
               '时间到，数一数答对几个，然后换下一个人或者另一队。',
-              '所有人都轮过之后，答对最多的队获胜。',
+              '分队玩时，等所有人都猜过一轮，答对总数最多的队获胜。',
             ],
           },
           {
@@ -165,14 +166,14 @@ export default {
       },
       {
         id: 'clues',
-        title: '什么样的提示算合规',
+        title: '怎么给提示才不算犯规？',
         blocks: [
           {
             ul: [
               '可以：描述、表演、拟声、哼旋律，或者“读音像……”这样的提示。',
               '不可以：说出词里的任何一个字、拆字，或者翻译成别的语言。',
               '在只准做动作的类别里，全程不许出声，只能比划。',
-              '有人不小心说漏了，直接跳过这个词。大多数人都不算分。',
+              '要是有人不小心说出了答案，通常就跳过这个词，不计分。',
             ],
           },
         ],
@@ -210,7 +211,7 @@ export default {
       id: 'in-the-app',
       title: '用吨吨吨玩猜词游戏：12 个类别，5000 多个词',
       intro:
-        '选好类别，把 iPhone 或 iPad 举到额头上，翻一下就计分。不需要联网，也不用注册账号。',
+        '选好类别，把 iPhone 或 iPad 举到额头上，猜对了就往下翻，得一分。想跳过就往上翻。不需要联网，也不用注册账号。',
       steps: [
         { shot: 'round', title: '选类别和时长', body: '在首页点“猜词游戏”，从 12 个类别里选一个，或者选“随机模式”把所有类别混在一起。回合时长可以设 1 到 5 分钟，然后点“开始游戏”。' },
         { shot: 'word', title: '队友给提示', body: '把手机横着举在额头上，屏幕朝向队友。手机立稳后会自动倒数 3、2、1，第一个词出现，队友就可以开始比划了。' },
@@ -238,7 +239,7 @@ export default {
       title: '猜詞遊戲（你比我猜）規則：手機舉到額頭怎麼玩 | ChugChug',
       description:
         '猜詞遊戲完整玩法：猜的人把手機舉在額頭上，隊友描述、表演或哼唱，下翻答對、上翻跳過。附提示規則、分隊方法、常見玩法和得分技巧，以及 ChugChug App 裡 12 個類別、5500 多個詞。',
-      ogDescription: '手機舉到額頭，隊友來比劃，翻一下就得分。手機裡有 5500 多個詞。',
+      ogDescription: '手機舉到額頭，隊友來比劃，猜對往下翻，跳過往上翻。手機裡有 5500 多個詞。',
     },
     h1: '猜詞遊戲規則：手機舉到額頭，隊友來比劃',
     lead:
@@ -262,7 +263,7 @@ export default {
               '隊友給提示：可以描述、比動作，歌名的話還可以哼。不能說出詞裡的任何一個字，也不能翻譯成別的語言。',
               '猜對了，把螢幕朝地面下翻，得一分；卡住了，把螢幕朝天花板上翻，跳過。',
               '時間到，數一數答對幾個，然後換下一個人或者另一隊。',
-              '所有人都輪過之後，答對最多的隊伍獲勝。',
+              '分隊玩時，等每個人都猜過一輪，答對總數最多的隊伍獲勝。',
             ],
           },
           {
@@ -274,14 +275,14 @@ export default {
       },
       {
         id: 'clues',
-        title: '什麼樣的提示算合規',
+        title: '可以怎麼提示？',
         blocks: [
           {
             ul: [
               '可以：描述、表演、擬聲、哼旋律，或者「讀音像……」這樣的提示。',
               '不可以：說出詞裡的任何一個字、拆字，或者翻譯成別的語言。',
               '在只能比動作的類別裡，全程不准出聲，只能比劃。',
-              '有人不小心說溜嘴，直接跳過這個詞。大多數人都不算分。',
+              '如果有人不小心說出答案，通常就跳過這個詞，不計分。',
             ],
           },
         ],
@@ -319,7 +320,7 @@ export default {
       id: 'in-the-app',
       title: '用 ChugChug 玩猜詞遊戲：12 個類別，5500 多個詞',
       intro:
-        '選好類別，把 iPhone 或 iPad 舉到額頭上，翻一下就計分。不需要連網，也不用註冊帳號。',
+        '選好類別，把 iPhone 或 iPad 舉到額頭上，猜對了就往下翻，得一分。想跳過就往上翻。不需要連網，也不用註冊帳號。',
       steps: [
         { shot: 'round', title: '選類別和時長', body: '在首頁點「猜詞遊戲」，從 12 個類別裡選一個，或者選「隨機模式」把所有類別混在一起。回合時長可以設 1 到 5 分鐘，然後點「開始遊戲」。' },
         { shot: 'word', title: '隊友給提示', body: '把手機橫著舉在額頭上，螢幕朝向隊友。手機立穩後會自動倒數 3、2、1，第一個詞出現，隊友就可以開始比劃了。' },
@@ -371,7 +372,7 @@ export default {
               'チームはヒントを出します。説明する、演じる、歌なら鼻歌で。お題そのもの、その一部、別の言語への訳は言ってはいけません。',
               '当たったら画面を床に向けて下に傾けると1点。わからなければ天井に向けて上に傾けてパスします。',
               '時間切れになったら正解の数を数えます。次の回答者か、相手チームの番です。',
-              '全員が回答者をやり終えたら、正解がいちばん多いチームの勝ちです。',
+              'チーム戦では全員が回答者を務めたら、正解の合計がいちばん多いチームの勝ちです。',
             ],
           },
           {
@@ -428,7 +429,7 @@ export default {
       id: 'in-the-app',
       title: 'ChugChugでお題当て：日本語のお題660問・11カテゴリ',
       intro:
-        'カテゴリを選び、iPhoneやiPadをおでこに当てて、傾けて得点。インターネットもアカウントも不要です。',
+        'カテゴリを選び、iPhoneやiPadをおでこに当てて、正解なら下に、パスなら上に傾けましょう。インターネットもアカウントも不要です。',
       steps: [
         { shot: 'round', title: 'カテゴリと時間を選ぶ', body: 'ホームでお題当てをタップし、11のカテゴリから1つ選びます。ごはんとおやつ、いきもの、カラオケ、居酒屋と乾杯など。全部まぜるなら「おまかせ」を。ラウンド時間を1〜5分で決めて「ラウンド開始」をタップします。' },
         { shot: 'word', title: 'チームがヒントを出す', body: 'スマホを横向きにしておでこに当て、画面をチームに向けます。まっすぐ構えると3、2、1のカウントダウンが始まり、最初のお題が表示されます。' },

@@ -4,7 +4,8 @@
 // the frames themselves are the app's own visuals.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'six',
   alternateNames: ['Six-Out One-Pass', '六一', '六一（红蓝对战）', '六一（紅藍對戰）', '6抜き・1渡し'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -40,7 +41,7 @@ export default {
               'Both sides roll all of their dice at the same time.',
               'Every 6 is out: take it off the table for good.',
               'Every 1 changes sides: hand it to your opponent. The 6s come off first, then the 1s move.',
-              'Keep rolling. The first side left with no dice wins. If both sides clear on the same roll, it is a tie.',
+              'After removing the 6s and passing the 1s, check both sides. If one side has no dice left, that side wins. If both are empty, it’s a tie. Otherwise, roll again.',
             ],
           },
           {
@@ -57,7 +58,7 @@ export default {
           {
             ul: [
               'On every roll, each of your dice has a one-in-three chance to leave your side: one in six to come up 6, one in six to come up 1.',
-              'Every 1 your opponent rolls lands on your side, and the side with more dice rolls more 1s. So the side in front keeps getting dice back, and big leads often melt away.',
+              'Every 1 your opponent rolls lands on your side, and the more dice your opponent has, the more likely they are to roll a 1. Even a big lead can disappear in a single roll.',
               'To win, every die you hold has to come up 6 or 1 on the same roll, while your opponent rolls no 1s at all.',
               'Dice only ever leave the table: there are ten at the start, and each 6 takes one away for good. However wild it gets, the game always winds down.',
             ],
@@ -82,7 +83,7 @@ export default {
         { shot: 'roll', title: 'Pick Play on one phone and roll together', body: 'Tap Six-Out One-Pass on the home screen and choose Play on one phone. Both players hold their HOLD TO READY button: the dice shake while you hold, and letting go locks them.' },
         { shot: 'sixes', title: 'The 6s light up and leave', body: 'Once both sides have let go, the round resolves. Every 6 lights up first and is taken off its side.' },
         { shot: 'ones', title: 'The 1s change sides', body: 'Next, every 1 lights up and moves to the other side. The count under RED and BLUE shows how many dice each side has left.' },
-        { shot: 'win', title: 'Clear your side to win', body: 'As soon as a side has no dice, the app announces RED WINS or BLUE WINS, or TIE! if both clear on the same roll. Tap PLAY AGAIN for five fresh dice each.' },
+        { shot: 'win', title: 'Clear your side to win', body: 'After the 1s change sides, the app shows RED WINS or BLUE WINS if one side has cleared its dice. If both sides are empty, it shows TIE! Tap PLAY AGAIN for five fresh dice each.' },
       ],
       note: 'Rather use a phone each? Choose Nearby multiplayer instead: pick an opponent in the same room for a one-on-one duel, and each of you rolls on your own phone without pressing at the same time.',
     },
@@ -126,7 +127,7 @@ export default {
               '双方同时摇自己所有的骰子。',
               '掷到 6 的骰子出局，直接拿走，不再回来。',
               '掷到 1 的骰子换边，交给对方。先移除 6，再转移 1。',
-              '一直摇下去，先没有骰子的一方获胜；同一次摇骰双方同时清空，就是平局。',
+              '每次移除 6、交换 1 后，先清空骰子的一方获胜。双方同时清空就算平局，双方都还有骰子就继续摇。',
             ],
           },
           {
@@ -143,7 +144,7 @@ export default {
           {
             ul: [
               '每摇一次，你的每颗骰子都有三分之一的机会离开你这边：六分之一掷到 6，六分之一掷到 1。',
-              '对方掷到的每个 1 都会送到你这边，而骰子多的一方掷出的 1 也多。所以领先的一方总会被塞回骰子，大比分领先也常常被追回来。',
+              '对方手里的骰子越多，就越容易掷出 1，把骰子送到你这边。哪怕你只剩一颗，也可能一下子又收到好几颗。',
               '想赢，必须在同一次摇骰里让手上每颗骰子都是 6 或 1，同时对方一个 1 都没掷到。',
               '骰子只会离开牌桌，不会增加：开局一共 10 颗，每个 6 都会永久拿走一颗。不管来回多少次，游戏总会结束。',
             ],
@@ -212,7 +213,7 @@ export default {
               '雙方同時搖自己所有的骰子。',
               '擲到 6 的骰子出局，直接拿走，不再回來。',
               '擲到 1 的骰子換邊，交給對方。先移除 6，再轉移 1。',
-              '一直搖下去，先沒有骰子的一方獲勝；同一次搖骰雙方同時清空，就是平局。',
+              '每次移除 6、交換 1 後，先清空骰子的一方獲勝。雙方同時清空就算平手，雙方都還有骰子就繼續搖。',
             ],
           },
           {
@@ -229,7 +230,7 @@ export default {
           {
             ul: [
               '每搖一次，你的每顆骰子都有三分之一的機會離開你這邊：六分之一擲到 6，六分之一擲到 1。',
-              '對方擲到的每個 1 都會送到你這邊，而骰子多的一方擲出的 1 也多。所以領先的一方總會被塞回骰子，大比分領先也常常被追回來。',
+              '對方手上的骰子越多，就越容易擲出 1，把骰子送到你這邊。就算你只剩一顆骰子，也可能一下子又收到好幾顆。',
               '想贏，必須在同一次搖骰裡讓手上每顆骰子都是 6 或 1，同時對方一個 1 都沒擲到。',
               '骰子只會離開牌桌，不會增加：開局一共 10 顆，每個 6 都會永久拿走一顆。不管來回多少次，遊戲總會結束。',
             ],
@@ -298,7 +299,7 @@ export default {
               '両方が同時に、持っているサイコロをすべて振ります。',
               '6が出たら抜く：そのサイコロはテーブルから取り除きます。',
               '1が出たら渡す：そのサイコロを相手に渡します。先に6を取り除き、そのあとで1を渡します。',
-              '振り続けて、先にサイコロがなくなった側の勝ち。同じ回で両方がなくなったら引き分けです。',
+              '6を取り除いて1を渡したあと、先にサイコロがなくなったほうが勝ちです。両方ともなくなれば引き分け、どちらにも残っていればもう一度振ります。',
             ],
           },
           {
@@ -315,7 +316,7 @@ export default {
           {
             ul: [
               '1回振るごとに、どのサイコロも3分の1の確率で自分の側から離れます。6が出る確率が6分の1、1が出る確率が6分の1です。',
-              '相手が出した1はすべて自分の側に来て、サイコロが多い側ほど1もたくさん出ます。だからリードしている側にサイコロが戻ってきて、大きな差もよく縮まります。',
+              '相手が出した1はすべて自分の側に来て、サイコロが多いほど、1が出やすくなります。だからリードしている側にサイコロが戻ってきて、大きな差もよく縮まります。',
               '勝つには、持っているサイコロが同じ回にすべて6か1になり、しかも相手が1を1つも出さないことが必要です。',
               'サイコロはテーブルから減る一方です。最初は10個で、6が出るたびに1個ずつ消えていきます。どれだけ荒れても、ゲームは必ず終わりに近づきます。',
             ],
@@ -340,7 +341,7 @@ export default {
         { shot: 'roll', title: '「1台の端末で遊ぶ」を選んで同時に振る', body: 'ホームで6抜き・1渡しをタップし、「1台の端末で遊ぶ」を選びます。2人とも「長押しで準備」を押し続けるとサイコロが揺れ、指を離すと出目が確定します。' },
         { shot: 'sixes', title: '6が光って抜ける', body: '両方が指を離すと集計が始まります。まず6がすべて光り、それぞれの側から取り除かれます。' },
         { shot: 'ones', title: '1は相手側へ', body: '次に1がすべて光り、相手の側へ移ります。赤と青の下に、それぞれに残っているサイコロの数が表示されます。' },
-        { shot: 'win', title: 'サイコロをなくせば勝ち', body: 'どちらかのサイコロがなくなった瞬間に「赤の勝ち」か「青の勝ち」、同じ回に両方なくなれば「引き分け！」と表示されます。「もう一度」で、また5個ずつから始めます。' },
+        { shot: 'win', title: 'サイコロをなくせば勝ち', body: '6を取り除いて1を渡し終えた時点で、どちらかのサイコロがなくなると「赤の勝ち」か「青の勝ち」、同じ回に両方なくなれば「引き分け！」と表示されます。「もう一度」で、また5個ずつから始めます。' },
       ],
       note: '1人1台で遊びたいなら「近くのマルチプレイ」を選び、同じルームにいる相手を選んで1対1で対戦します。それぞれが自分のスマホで振るので、同時に押す必要はありません。',
     },

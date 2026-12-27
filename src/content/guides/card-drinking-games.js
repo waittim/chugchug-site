@@ -5,7 +5,8 @@
 // each language's screenshots.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'poker',
   alternateNames: ['Playing Cards', '扑克', '撲克', '小姐牌', '陪酒员', '陪酒員', '大姐牌', '猜大小', 'Kings Cup', 'Higher or Lower', 'トランプ', 'キングスカップ', 'ハイ&ロー'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -27,7 +28,7 @@ export default {
     facts: [
       ['Players', '2 or more; 4 to 8 is best for Kings Cup'],
       ['You need', 'One deck of cards, or one phone'],
-      ['Game', 'Until the deck runs out'],
+      ['Length', 'Varies by game'],
       ['Jokers', 'Take them out'],
     ],
     sections: [
@@ -50,7 +51,7 @@ export default {
               '10, Categories: name a category. Going around, everyone names something in it. The first to repeat or get stuck drinks.',
               'Jack, Make a Rule: set a rule for the rest of the game, like drinking only with your left hand. Anyone who breaks it drinks.',
               'Queen, Questions: ask someone a question. They must answer with a question to someone else, and so on. The first to answer normally or hesitate drinks.',
-              'King, King\'s Cup: the first three Kings each pour a little of their drink into the cup in the middle. Whoever draws the fourth King drinks the cup, and the game is over.',
+              'King, King\'s Cup: each time one of the first three Kings appears, the player who drew it pours a little of their drink into the centre cup. Whoever draws the fourth King drinks what’s in the cup, and the game is over.',
             ],
           },
           {
@@ -95,7 +96,7 @@ export default {
             ul: [
               '2, Big Sister: you still drink along with whoever is punished, but you can also make anyone drink with you any way you like, such as arm in arm.',
               '4, Paper Strip: a strip of paper goes around the circle, and each player tears a piece off before passing it on. Whoever can\'t pass it any more drinks.',
-              '7, Say Seven: the opposite of Skip Seven. Count up, but only say 7 and its multiples out loud. Every other number is a clap.',
+              '7, Say Seven: count in turn. Say only multiples of 7 out loud. Clap for every other number.',
               '10, Medusa: whoever meets your eyes drinks.',
               'Jack and Queen swap sides: Jack is now the player on your right, Queen the one on your left.',
             ],
@@ -110,7 +111,7 @@ export default {
             ol: [
               'Turn the top card face up.',
               'The next player calls "higher" or "lower" for the next card, then turns it over.',
-              'A wrong call drinks. Either way, the new card is the one the next player guesses from.',
+              'If you guess wrong, you drink. The next player compares their card with the one you just turned over.',
               'Ace is lowest and King is highest. If the two cards are the same rank, the call counts as wrong.',
             ],
           },
@@ -206,8 +207,8 @@ export default {
           {
             ul: [
               'A 指定：指定任何一个人喝。',
-              '2 小姐：抽到的人成为“小姐”，之后谁被罚，都要陪他一起喝，直到下一个人抽到 2 接班。',
-              '3 逛三园：说一个“园”，比如动物园，其他人轮流说园里有的东西，说错或卡住的人喝。高手会故意出只有三样东西的园，比如“岁寒三友园”，松、竹、梅说完，第四个人就没得说了。',
+              '2 小姐：抽到 2 的人成为“小姐”。之后每当有人受罚，“小姐”都要陪着喝，直到下一张 2 出现。',
+              '3 逛三园：抽到 3 的人先选一个“园”，比如动物园，再从自己开始轮流说园里有什么。说错、重复或接不上就喝。想增加难度，可以选“岁寒三友园”。松、竹、梅说完，第四个人就没得说了。',
               '4 摸鼻子：抽到的人随时可以摸鼻子，大家发现后要跟着摸，最后一个摸的人喝。',
               '5 照相机：抽到的人随时可以喊“照相机”，全场定格不许动，动了的人喝。',
               '6 扭一扭：抽到的人说“一棵柳树扭一扭”，下一个人说“两棵柳树扭两扭”，依次往下接，说错的人喝。',
@@ -229,8 +230,8 @@ export default {
           {
             ul: [
               'J 和 Q 哪边喝：深圳常见 J 左 Q 右，大姐牌反过来，台湾的玩法两种都有。',
-              'K：除了“国王定规则”，常见的还有左右两边一起喝，或者国王杯：前三张 K 各往桌子中间的空杯里倒一点酒，抽到第四张 K 的人把它喝掉。',
-              '3 和 7：3 有的地方玩“拍三”，规则和逢 7 过一样，只是换成 3；7 有的地方把含 7 的数字（比如 17、27、70）也算进去。',
+              'K：有些人约定，抽到 K 就由左右两边的人一起喝。也可以玩国王杯。前 3 次抽到 K 时，抽牌的人都往桌子中间的杯子里倒一点酒。抽到第 4 张 K 的人喝掉杯里的酒。',
+              '3 和 7：有些地方把 3 改成“拍三”，把逢 7 过里的 7 换成 3 就行。玩逢 7 过时，也有人约定，只要数字里有 7 就要跳过，比如 71。',
               '台湾常见版本里，4、5、6、8 是可以收起来留着用的牌：4 变成免死金牌，被罚时拿出来抵一次；6 是摸鼻子。',
             ],
           },
@@ -245,7 +246,7 @@ export default {
             ul: [
               '2 大姐：同样要陪被罚的人喝，但大姐还可以指定任何一个人、用任何方式陪自己喝，比如喝交杯酒。',
               '4 撕纸条：一张纸条轮流传，每人撕掉一截再传给下一个，撕到最后传不下去的人喝。',
-              '7 逢 7 不过：和逢 7 过反过来，轮流数数时只有 7 和 7 的倍数要说出来，其他数字都拍手或喊“过”，错的人喝。',
+              '7 逢 7 不过：轮流数数时，遇到 7 的倍数才念出声，其他数字都拍手或喊“过”，错的人喝。',
               '10 美杜莎：谁和抽到的人对上眼，谁喝。',
               'J 和 Q 换边：J 右边喝，Q 左边喝。',
             ],
@@ -322,7 +323,7 @@ export default {
         blocks: [
           {
             ol: [
-              '拿掉兩張鬼牌，把 52 張牌洗勻，背面朝上放在桌子中間。',
+              '拿掉兩張鬼牌（大小王），把 52 張牌洗勻，背面朝上放在桌子中間。',
               '大家圍成一圈，依序輪流抽一張牌，翻開給所有人看。',
               '照這張牌的規則做，然後輪到下一個人抽。',
               '有些牌要「收著」：先收在自己面前，之後想用的時候再拿出來。',
@@ -367,7 +368,7 @@ export default {
           {
             ul: [
               'J 和 Q 哪邊喝：台灣的玩法兩種都有，大約各半；大姐牌固定是 J 右 Q 左。',
-              'K：有些人玩國王杯，前三張 K 各往桌子中間的空杯倒一點酒，抽到第四張 K 的人把它喝掉；中國大陸常見的則是「國王」，第一個抽到 K 的人定一條規則，之後抽到 K 的人照做。',
+              'K：有些人玩國王杯。前 3 次抽到 K 時，抽牌的人都往桌子中間的杯子裡倒一點酒。抽到第 4 張 K 的人喝掉杯裡的酒。中國大陸常見的玩法是「國王」，由第一個抽到 K 的人訂一條規則，之後抽到 K 的人照做。',
               '3 有人玩「拍三」，規則和拍七一樣，只是換成 3。',
               '深圳常見的版本裡，4 是摸鼻子、6 是扭一扭，7 只算個位是 7 和 7 的倍數；10 神經病則是誰都不能跟他說話。',
             ],
@@ -383,7 +384,7 @@ export default {
             ul: [
               '2 大姐：一樣要陪被罰的人喝，但大姐還可以指定任何一個人、用任何方式陪自己喝，例如喝交杯酒。',
               '4 撕紙條：一張紙條輪流傳，每人撕掉一截再傳給下一個，撕到最後傳不下去的人喝。',
-              '7 逢 7 不過：和拍七反過來，輪流數數時只有 7 和 7 的倍數要說出來，其他數字都拍手或喊「過」，錯的人喝。',
+              '7 逢 7 不過：輪流數數時，只有 7 的倍數要念出來，其他數字都拍手或喊「過」，錯的人喝。',
               '10 美杜莎：誰和抽到的人對到眼，誰喝。',
               'J 和 Q 換邊：J 右邊喝，Q 左邊喝。',
             ],
@@ -424,7 +425,7 @@ export default {
       note: '想要牌上直接寫好懲罰？試試 ChugChug 裡的「Chug牌」：每抽一張，都附帶一條懲罰。',
     },
     faq: [
-      ['小姐牌要不要鬼牌？', '不要，只用 52 張標準牌。在 ChugChug 裡，到設定關掉「加入大小王」就好。'],
+      ['小姐牌要不要鬼牌？', '不用。拿掉兩張鬼牌（大小王），剩下 52 張就能玩。在 ChugChug 裡，到設定關掉「加入大小王」就好。'],
       ['不喝酒能玩嗎？', '可以。「喝」可以換成喝飲料，或者把每次罰酒換成一個真心話或大冒險。'],
       ['ChugChug 要付費嗎？', 'ChugChug 可以在 App Store 免費下載，沒有廣告，也不用註冊帳號。'],
     ],
@@ -445,12 +446,12 @@ export default {
     },
     h1: 'トランプの飲みゲーム：キングスカップ、小姐牌、ハイ&ロー',
     lead:
-      'キングスカップと、その中国版の小姐牌（シャオジエパイ）では、Aから Kまでのカードそれぞれにルールがあります。ハイ&ローはもっとシンプルで、次のカードが前のカードより大きいか小さいかを当てるだけです。',
+      'キングスカップと、その中国版の小姐牌（シャオジエパイ）では、AからKまでのカードそれぞれにルールがあります。ハイ&ローはもっとシンプルで、次のカードが前のカードより大きいか小さいかを当てるだけです。',
     hook: 'トランプがない？ スマホがトランプになります。',
     facts: [
       ['人数', '2人以上、キングスカップは4〜8人がおすすめ'],
       ['道具', 'トランプ1組、またはスマホ1台'],
-      ['時間', '山札がなくなるまで'],
+      ['時間', '遊び方によって異なります'],
       ['ジョーカー', '抜いておく'],
     ],
     sections: [
@@ -488,16 +489,16 @@ export default {
         id: 'xiaojie-pai',
         title: '小姐牌：中国版キングスカップ',
         blocks: [
-          { p: '小姐牌（シャオジエパイ）は、中国本土、香港、台湾で遊ばれているアレンジで、陪酒员（「お酌係」の意味）とも呼ばれます。名前の由来は2のカード。引いた人は、誰かが飲むたびに付き合って飲む役になります。ジョーカーを抜いてよく混ぜ、山札を裏向きで真ん中に置いて、順番に引きます。多くのカードがちょっとしたミニゲームの合図です。中国語版ウィキペディアにも載っている、深圳でよく遊ばれるルールがこちら。' },
+          { p: '小姐牌（シャオジエパイ）は、中国本土、香港、台湾で遊ばれているアレンジで、陪酒员（誰かが飲むときに一緒に飲む役）とも呼ばれます。名前の由来は2のカード。引いた人は、誰かが飲むたびに付き合って飲む役になります。ジョーカーを抜いてよく混ぜ、山札を裏向きで真ん中に置いて、順番に引きます。多くのカードがちょっとしたミニゲームの合図です。中国語版ウィキペディアにも載っている、深圳でよく遊ばれるルールがこちら。' },
           {
             ul: [
               'A、指名：好きな人を指して飲ませます。',
-              '2、お酌係：誰かが飲まなければならないとき、その人はあなたを呼んで一緒に飲ませられます。次の2が出るまで続きます。',
+              '2、一緒に飲む係：誰かが罰ゲームで飲むとき、呼ばれたら一緒に飲みます。次の2が出るまで続きます。',
               '3、三つの園：動物園のような「○○園」を1つ挙げ、順番にそこにありそうなものを言っていきます。同じものを言うか、詰まった人が飲みます。',
               '4、鼻タッチ：好きなタイミングで自分の鼻を触ります。全員がまねをし、最後に気づいた人が飲みます。',
               '5、カメラ：好きなタイミングで「カメラ！」と叫びます。全員がその場で静止し、動いた人が飲みます。',
               '6、柳の木：「柳が1本、1回くねっ」と言ったら、次の人は「柳が2本、2回くねっ」と続けます。最初に間違えた人が飲みます。',
-              '7、7とばし：輪の順に数を数えていき、7のつく数と7の倍数は言わずに手をたたきます。うっかり言ってしまった人が飲みます。',
+              '7、7とばし：輪の順に数を数えていき、一の位が7の数と7の倍数は言わずに手をたたきます。うっかり言ってしまった人が飲みます。',
               '8、トイレ券：1回だけトイレに立てます。このカードがないと、誰もトイレに行けません。',
               '9、飲む：自分が飲みます。',
               '10、変人：誰もあなたに話しかけてはいけません。あなたはみんなに話しかけ、うっかり返事をした人が飲みます。次の10が出るまで続きます。',
@@ -518,7 +519,7 @@ export default {
             ul: [
               '2、お姉さん：罰を受ける人と一緒に飲むのは同じですが、腕を組んで飲むなど、好きな飲み方で誰かを付き合わせることもできます。',
               '4、紙切れ：細長い紙を輪の順に回し、それぞれ少しちぎってから次へ渡します。渡せなくなった人が飲みます。',
-              '7、7を言う：7とばしの逆。数を数えていき、7と7の倍数だけを声に出し、それ以外の数は手をたたきます。',
+              '7、7を言う：順番に数を数え、7の倍数だけを声に出し、それ以外の数は手をたたきます。',
               '10、メデューサ：あなたと目が合った人が飲みます。',
               'JとQの左右が入れ替わります。Jが右隣、Qが左隣です。',
             ],
@@ -572,7 +573,7 @@ export default {
       note: 'カードにルールが書いてあるほうがいい？ ChugChugの「Chugカード」なら、引くカードの1枚1枚に罰ゲームが書かれています。',
     },
     faq: [
-      ['キングスカップと小姐牌の違いは？', 'どちらもカードの数字ごとにルールがあります。キングスカップは真ん中のコップと、8の相棒が特徴。中国本土、香港、台湾で遊ばれる小姐牌は、罰を受ける人と一緒に飲む2の「お酌係」が中心で、カメラや変人などのミニゲームが加わります。'],
+      ['キングスカップと小姐牌の違いは？', 'どちらもカードの数字ごとにルールがあります。キングスカップは真ん中のコップと、8の相棒が特徴。中国本土、香港、台湾で遊ばれる小姐牌は、2の「一緒に飲む係」が中心で、カメラや変人などのミニゲームが加わります。'],
       ['ジョーカーは使う？', '使いません。3つとも普通の52枚で遊びます。ChugChugでは、設定で「ジョーカーを入れる」をオフにしてください。'],
       ['ChugChugは無料？', 'はい。ChugChugはApp Storeから無料でダウンロードでき、広告もアカウント登録もありません。'],
     ],

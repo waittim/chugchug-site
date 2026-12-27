@@ -4,7 +4,8 @@
 // few of the questions, by set; the app has all 36.
 
 export default {
-  updated: '2026-12-13',
+  published: '2026-12-13',
+  updated: '2026-12-26',
   gameId: 'aron36',
   alternateNames: ['36 Questions', '36 Questions to Fall in Love', 'Arthur Aron 36 questions', '36问', '36問', '爱情36问', '愛情36問', '36の質問', '恋に落ちる36の質問'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -47,7 +48,7 @@ export default {
           {
             ol: [
               'Find a quiet spot and put your other phones away. Sit facing each other.',
-              'One of you reads the first question. Both of you answer it, taking turns on who answers first.',
+              'One of you reads the question aloud. You both answer, taking turns going first.',
               'Go in order, set by set. Each of the three sets takes about 15 minutes.',
               'Answer honestly, and listen without judging. If a question is too much, say so and move on.',
               'After question 36, look into each other\'s eyes without talking for a few minutes.',
@@ -82,7 +83,7 @@ export default {
             ul: [
               'Give it the full 45 minutes. Rushing turns it into a quiz.',
               'Ask follow-ups. "Why that person?" is often better than the next question.',
-              'It works for friends and long-term couples too, not only first dates. Couples often hear answers they never asked for.',
+              'Try it with an old friend or a longtime partner. You might hear a story they’ve never told you.',
               'Skipping a question is fine. Being pressured to answer is the fastest way to lose the mood.',
             ],
           },
@@ -148,7 +149,7 @@ export default {
           {
             ol: [
               '找个安静的地方，把别的手机收起来，面对面坐好。',
-              '一个人读出第一个问题，两个人都回答，轮流决定谁先说。',
+              '一个人读题，两个人都回答。下一题换另一个人先答。',
               '按顺序一组一组来。三组问题，每组大约 15 分钟。',
               '真诚回答，认真听，不评判。哪个问题太难，直说就好，跳过它。',
               '问完第 36 个问题后，不说话，看着对方的眼睛几分钟。',
@@ -168,7 +169,7 @@ export default {
           {
             ul: [
               '第 1 组（第 1 到 12 问）热身：想请谁吃饭、想不想成名、完美的一天是什么样。',
-              '第 2 组（第 13 到 24 问）聊价值观和回忆。第 13 问：“如果有一个水晶球可以告诉你关于自己、人生、未来乃至任何事情的真相，你会想知道吗？”',
+              '第 2 组（第 13 到 24 问）聊价值观和回忆。第 13 问：“如果有一个水晶球可以告诉你关于自己、人生、未来乃至任何事情的真相，你会想知道吗？”如果对方说想，可以接着问“你最想知道什么？”',
               '第 3 组（第 25 到 36 问）聊你们两个人。第 25 问请每人用“我们”造三个真实的句子；第 36 问请你说出一个个人问题，听听对方会怎么处理。',
             ],
           },
@@ -183,7 +184,7 @@ export default {
             ul: [
               '留足 45 分钟。赶时间的话，就变成了问答比赛。',
               '多追问。“为什么是这个人？”往往比下一个问题更有意思。',
-              '不只适合第一次约会，老朋友和在一起很久的情侣也适合，常常会听到从没问过的答案。',
+              '第一次约会可以玩，老朋友和相处多年的情侣也可以试试。说不定你会听到对方从没讲过的故事。',
               '跳过问题完全没关系。被逼着回答，最容易破坏气氛。',
             ],
           },
@@ -249,7 +250,7 @@ export default {
           {
             ol: [
               '找個安靜的地方，把別的手機收起來，面對面坐好。',
-              '一個人讀出第一個問題，兩個人都回答，輪流決定誰先說。',
+              '一個人念題目，兩個人都回答。下一題換另一個人先答。',
               '按順序一組一組來。三組問題，每組大約 15 分鐘。',
               '真誠回答，認真聽，不評判。哪個問題太難，直說就好，跳過它。',
               '問完第 36 個問題後，不說話，看著對方的眼睛幾分鐘。',
@@ -269,7 +270,7 @@ export default {
           {
             ul: [
               '第 1 組（第 1 到 12 問）暖身：想請誰吃飯、想不想成名、完美的一天是什麼樣子。',
-              '第 2 組（第 13 到 24 問）聊價值觀和回憶。第 13 問：「如果有一個水晶球可以告訴你關於自己、人生、未來乃至任何事情的真相，你會想知道嗎？」',
+              '第 2 組（第 13 到 24 問）聊價值觀和回憶。第 13 問：「如果有一個水晶球可以告訴你關於自己、人生、未來乃至任何事情的真相，你會想知道嗎？」如果對方說想，可以接著問「你最想知道什麼？」',
               '第 3 組（第 25 到 36 問）聊你們兩個人。第 25 問請每人用「我們」造三個真實的句子；第 36 問請你說出一個個人問題，聽聽對方會怎麼處理。',
             ],
           },
@@ -284,7 +285,7 @@ export default {
             ul: [
               '留足 45 分鐘。趕時間的話，就變成了問答比賽。',
               '多追問。「為什麼是這個人？」往往比下一個問題更有意思。',
-              '不只適合第一次約會，老朋友和在一起很久的情侶也適合，常常會聽到從沒問過的答案。',
+              '第一次約會可以玩，老朋友和交往多年的情侶也可以試試。說不定會聽到對方從沒說過的故事。',
               '跳過問題完全沒關係。被逼著回答，最容易破壞氣氛。',
             ],
           },
@@ -384,7 +385,7 @@ export default {
           {
             ul: [
               '45分しっかり時間をとりましょう。急ぐとただのクイズになってしまいます。',
-              '聞き返しましょう。「どうしてその人なの？」のほうが、次の質問より大切なこともあります。',
+              '相手の答えをもう少し掘り下げてみましょう。「どうしてその人なの？」のほうが、次の質問より大切なこともあります。',
               '初デートだけでなく、友達や付き合いの長いカップルにも向いています。カップルでも、聞いたことのない答えが返ってくるものです。',
               '質問を飛ばすのはかまいません。答えを強要されるのが、雰囲気を壊すいちばんの近道です。',
             ],
@@ -399,7 +400,7 @@ export default {
         'ChugChugは、iPhoneやiPad 1台で36問すべてを1問ずつ案内し、最後の見つめ合いにはタイマーも用意しています。スマホを横向きにして、ふたりの間に置きましょう。インターネットもアカウントも不要です。',
       steps: [
         { shot: 'question', title: '1問ずつ表示', body: 'ホームで36の質問をタップします。質問は画面いっぱいに表示されます。ふたりとも答えたら「次の質問」をタップします。' },
-        { shot: 'sets', title: 'いまどこにいるかを確認', body: '「その他」をタップすると、3つのセットと、質問済みの質問、表示中の質問が見られます。番号をタップすればその質問へ移動でき、前のセットで飛ばした質問はそのままでもかまいません。' },
+        { shot: 'sets', title: '進み具合を確認', body: '「その他」をタップすると、3つのセットのうち、どこまで進んだか、今何問目かを確認できます。番号をタップすればその質問へ移動でき、前のセットで飛ばした質問はそのままでもかまいません。' },
         { shot: 'finish', title: '3分間見つめ合う', body: '最後の質問が終わると、3分間お互いの目を見つめるよう案内されます。「タイマーを開始」をタップして、向き合いましょう。言葉はなくて大丈夫です。' },
       ],
       note: '途中でやめても大丈夫。次に36の質問を開くと、続きから始めるか、最初からやり直すかを選べます。',
