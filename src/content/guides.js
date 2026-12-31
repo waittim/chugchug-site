@@ -8,7 +8,9 @@
 // Per language: name, summary, meta, h1, lead, hook, facts, sections, app, faq, cta.
 // summary is the one line the /games/ index shows; facts run players, what you need,
 // length, then one more (the index shows the first and the third).
-// Section blocks: { p }, { ol: [] }, { ul: [] }, { example, shot? } (shot links to that app step).
+// titleAccent (optional) is the start of h1 to show in gold when that is not the name.
+// Section blocks: { p, shot? }, { h3 }, { ol: [] }, { ul: [] }, { table: { head: [2 labels],
+// rows: [[label, name, text]] } }, { example, shot? } (shot links to that app step).
 // App: { id, title, intro, steps, note } or, for a game with two ways to play,
 // { id, title, intro, groups: [{ title, intro?, steps }], note }.
 // App steps reference screenshots in public/screenshot/guides/<slug>/<dir>/<shot>.{webp,jpg},

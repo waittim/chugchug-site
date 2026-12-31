@@ -385,6 +385,75 @@ html[data-page="guide"] {
   white-space: nowrap;
 }
 
+/* A small title over one group of a long list. */
+
+.guide-section h3.guide-subhead {
+  margin: 30px 0 8px;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Two-column rule table: the card on the left, its name and rule on the right. */
+
+.guide-table {
+  width: 100%;
+  max-width: var(--guide-measure);
+  margin: 0 0 24px;
+  border-collapse: collapse;
+  color: var(--muted-strong);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-table th {
+  color: var(--gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.guide-table thead th {
+  padding-top: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* As narrow as its longest label: the rules get the rest of the line. */
+.guide-table th:first-child {
+  width: 1%;
+  padding-right: 18px;
+}
+
+.guide-table tbody th {
+  font-family: "ChugChug Rounded", ui-rounded, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.guide-table td span {
+  display: block;
+}
+
+.guide-table td span::first-letter {
+  text-transform: uppercase;
+}
+
+.guide-table td strong {
+  display: block;
+  color: var(--paper);
+  font-weight: 650;
+}
+
 /* In-app steps: a 3-column gallery in the text column, a swipe row on phones. */
 
 .guide-steps__hint {
@@ -983,6 +1052,10 @@ html[data-page="guide"] {
   .guide-section p,
   .guide-section ul,
   .guide-section ol {
+    font-size: 15px;
+  }
+
+  .guide-table {
     font-size: 15px;
   }
 

@@ -1152,7 +1152,7 @@ const App = ({ initialLang } = {}) => {
   const [gamesRef, gamesInView] = useInView({ threshold: 0.1 });
   const [downloadRef, downloadInView] = useInView({ threshold: 0.12 });
 
-  const track = (event, url) => {
+  const track = (event, url, params) => {
     if (typeof window.gtag !== 'function') return;
     window.gtag('event', event, {
       event_category: event === 'app_store_click' ? 'outbound' : 'navigation',
@@ -1160,11 +1160,13 @@ const App = ({ initialLang } = {}) => {
       link_url: url,
       language: lang,
       transport_type: 'beacon',
+      ...params,
     });
   };
 
-  const handleDownloadClick = (event) => {
-    track('app_store_click', APP_STORE_URL);
+  // placement says which button was used: hero or end.
+  const handleDownloadClick = (placement) => (event) => {
+    track('app_store_click', APP_STORE_URL, { placement });
     if (isInAppBrowser()) {
       if (event && event.preventDefault) {
         event.preventDefault();
@@ -1225,7 +1227,7 @@ const App = ({ initialLang } = {}) => {
               label={currentText.btn_download}
               lead={currentText.store_badge_lead}
               className="store-button--hero"
-              onClick={handleDownloadClick}
+              onClick={handleDownloadClick('hero')}
             />
           </div>
         </section>
@@ -1318,7 +1320,7 @@ const App = ({ initialLang } = {}) => {
               <StoreButton
                 label={currentText.btn_download}
                 lead={currentText.store_badge_lead}
-                onClick={handleDownloadClick}
+                onClick={handleDownloadClick('end')}
               />
               <AppStoreQRCode label={currentText.qr_prompt} />
             </div>

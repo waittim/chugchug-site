@@ -61,32 +61,60 @@ const withBrand = (text, name) => {
   return [text.slice(0, at), <span key="brand" className="guide-brand">{name}</span>, text.slice(at + name.length)];
 };
 
-const Blocks = ({ blocks, exampleLink }) => blocks.map((block, index) => {
+// Jumps down to the app step that shows this screen.
+const StepLink = ({ shot, label, onClick }) => shot && label && (
+  <>
+    {' '}
+    <a href={`#step-${shot}`} onClick={onClick}>
+      {label}
+      <span aria-hidden="true"> ↓</span>
+    </a>
+  </>
+);
+
+const Blocks = ({ blocks, exampleLink, onAppLink }) => blocks.map((block, index) => {
   if (block.ol) return <ol key={index}>{block.ol.map((item) => <li key={item}>{item}</li>)}</ol>;
   if (block.ul) return <ul key={index}>{block.ul.map((item) => <li key={item}>{item}</li>)}</ul>;
+  if (block.h3) return <h3 key={index} className="guide-subhead">{block.h3}</h3>;
+  if (block.table) {
+    return (
+      <table key={index} className="guide-table">
+        <thead>
+          <tr>{block.table.head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr>
+        </thead>
+        <tbody>
+          {block.table.rows.map(([label, name, text]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>
+                <strong>{name}</strong> <span>{text}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
   if (block.example) {
     return (
       <p key={index} className="guide-example">
         {block.example}
-        {block.shot && exampleLink && (
-          <>
-            {' '}
-            <a href={`#step-${block.shot}`}>
-              {exampleLink}
-              <span aria-hidden="true"> ↓</span>
-            </a>
-          </>
-        )}
+        <StepLink shot={block.shot} label={exampleLink} onClick={onAppLink} />
       </p>
     );
   }
-  return <p key={index}>{block.p}</p>;
+  return (
+    <p key={index}>
+      {block.p}
+      <StepLink shot={block.shot} label={exampleLink} onClick={onAppLink} />
+    </p>
+  );
 });
 
-const Section = ({ section, exampleLink }) => (
+const Section = ({ section, exampleLink, onAppLink }) => (
   <section id={section.id} className="guide-section">
     <h2>{section.title}</h2>
-    <Blocks blocks={section.blocks} exampleLink={exampleLink} />
+    <Blocks blocks={section.blocks} exampleLink={exampleLink} onAppLink={onAppLink} />
   </section>
 );
 
@@ -169,7 +197,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
   const stepGroups = content.app.groups || [{ steps: content.app.steps }];
   const steps = stepGroups.flatMap((group) => group.steps);
   const heroStep = steps.find((step) => step.shot === guide.heroShot) || steps[steps.length - 1];
-  const title = splitTitle(content.h1, content.name);
+  const title = splitTitle(content.h1, content.titleAccent ?? content.name);
   // Rules first; how to play it in the app comes after the tips, then the FAQ.
   const contents = [...content.sections, content.app, { id: 'faq', title: ui.faq_title }];
   const [contentIds] = useState(() => contents.map((item) => item.id));
@@ -180,18 +208,22 @@ const GuidePage = ({ initialLang, slug, guide }) => {
     document.title = content.meta.title;
   }, [content]);
 
+  const track = (event, params) => {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', event, {
+      event_label: `guide_${slug}`,
+      language: lang,
+      transport_type: 'beacon',
+      ...params,
+    });
+  };
+
+  // A jump from the rules down to the app steps. placement: hero, or the section's id.
+  const trackAppLink = (placement) => () => track('app_intro_click', { event_category: 'navigation', placement });
+
   // placement says which button was used: hero or end.
   const downloadHandler = (placement) => (event) => {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'app_store_click', {
-        event_category: 'outbound',
-        event_label: `guide_${slug}`,
-        placement,
-        link_url: APP_STORE_URL,
-        language: lang,
-        transport_type: 'beacon',
-      });
-    }
+    track('app_store_click', { event_category: 'outbound', placement, link_url: APP_STORE_URL });
     if (isInAppBrowser()) {
       event?.preventDefault?.();
       setShowInAppGuide(true);
@@ -259,7 +291,7 @@ const GuidePage = ({ initialLang, slug, guide }) => {
             <div className="guide-hero__cta">
               <p className="guide-hook">
                 <strong>{content.hook}</strong>{' '}
-                <a href={`#${content.app.id}`}>
+                <a href={`#${content.app.id}`} onClick={trackAppLink('hero')}>
                   {ui.see_how}
                   <span aria-hidden="true"> ↓</span>
                 </a>
@@ -322,7 +354,12 @@ const GuidePage = ({ initialLang, slug, guide }) => {
 
           <div className="guide-body">
             {content.sections.map((section) => (
-              <Section key={section.id} section={section} exampleLink={ui.example_shot} />
+              <Section
+                key={section.id}
+                section={section}
+                exampleLink={ui.example_shot}
+                onAppLink={trackAppLink(section.id)}
+              />
             ))}
 
             <section id={content.app.id} className="guide-section guide-app">
