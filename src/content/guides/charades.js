@@ -6,7 +6,7 @@
 
 export default {
   published: '2026-12-13',
-  updated: '2026-12-26',
+  updated: '2026-12-30',
   gameId: 'charades',
   alternateNames: ['Heads Up', 'Charades', 'Forehead charades', '猜词游戏', '猜詞遊戲', '你比我猜', 'お題当て', 'ヘッズアップ'],
   shotDir: { en: 'en', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' },
@@ -18,25 +18,25 @@ export default {
     name: 'Heads Up charades',
     summary: 'Hold the phone to your forehead while your team gives clues, and tilt it down when you guess the word.',
     meta: {
-      title: 'Heads Up Rules: How to Play Charades with Your Phone | ChugChug',
+      title: 'Phone on Your Forehead Game: How to Play Heads Up Charades | ChugChug',
       description:
-        'How to play Heads Up style charades: hold the phone to your forehead, your team gives clues, tilt down for correct and up to pass. Clue rules, team play, variants and tips, plus over 5,600 words in 12 categories in the ChugChug iPhone app.',
-      ogDescription: 'Your team gives clues. Tilt the phone down to score or up to pass. Over 5,600 words on your phone.',
+        'How to play the game where you put your phone on your forehead and friends give you clues, also called Heads Up or forehead charades. Rules, fair clues, team play and tips, plus over 5,600 words in 12 categories in the ChugChug iPhone app.',
+      ogDescription: 'Put your phone on your forehead and guess the word from your friends’ clues. Tilt down to score, up to pass.',
     },
-    h1: 'Heads Up Rules: Charades with the Phone on Your Forehead',
+    h1: 'The Phone on Your Forehead Game: How to Play Heads Up Charades',
     lead:
-      'In Heads Up style charades, the guesser holds a phone to their forehead with the word facing out. Everyone else can see it; the guesser can\'t. Your team describes, acts or hums it, you shout guesses, and you tilt the phone down to score or up to pass before the timer runs out.',
+      'This is the game where you put your phone on your forehead and your friends give you clues. Everyone can see the word except you. Shout your guesses, and tilt the phone down to score or up to pass before time runs out. You may know it as Heads Up or forehead charades.',
     hook: 'Hold the phone to your forehead. Over 5,600 words to guess.',
     facts: [
       ['Players', '2 or more, best in teams'],
       ['You need', 'One phone'],
       ['Round', '1 to 5 minutes'],
-      ['Also called', 'Forehead charades, 你比我猜'],
+      ['Also called', 'Heads Up, forehead charades, 你比我猜'],
     ],
     sections: [
       {
         id: 'rules',
-        title: 'The rules in one minute',
+        title: 'How to play charades on your phone',
         blocks: [
           {
             ol: [
